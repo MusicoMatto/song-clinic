@@ -1,0 +1,2316 @@
+<!DOCTYPE html>
+<html lang="it" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>SONG - CLINIC</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
+          },
+          colors: {
+            gold: {
+              DEFAULT: '#D4AF37',
+              light: '#F3D98B',
+              dark: '#9E7B1B',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    * { -webkit-tap-highlight-color: transparent; box-sizing: border-box; }
+    :root {
+      --bg: #000000;
+      --card: #0a0a0c;
+      --elevated: #121216;
+      --border: rgba(212, 175, 55, 0.16);
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --text: #f4f4f5;
+      --muted: #a1a1aa;
+      --input-bg: #050507;
+      --gold: #D4AF37;
+      --gold-light: #F3D98B;
+    }
+    html.light {
+      --bg: #f4f4f5;
+      --card: #ffffff;
+      --elevated: #f8fafc;
+      --border: rgba(158, 123, 27, 0.25);
+      --border-subtle: rgba(0, 0, 0, 0.1);
+      --text: #09090b;
+      --muted: #52525b;
+      --input-bg: #ffffff;
+      --gold: #9E7B1B;
+      --gold-light: #785D12;
+    }
+    html, body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+    .clinic-card {
+      background-color: var(--card);
+      border: 1px solid var(--border-subtle);
+    }
+    .clinic-gold-card {
+      background-color: var(--card);
+      border: 1px solid var(--border);
+    }
+    .clinic-elevated {
+      background-color: var(--elevated);
+      border: 1px solid var(--border-subtle);
+    }
+    html.light input,
+    html.light select,
+    html.light textarea {
+      background-color: var(--input-bg) !important;
+      color: #09090b !important;
+      border-color: rgba(0, 0, 0, 0.18) !important;
+    }
+    html.light .text-white { color: #09090b !important; }
+    html.light .text-zinc-100, html.light .text-zinc-200 { color: #18181b !important; }
+    html.light .text-zinc-300 { color: #3f3f46 !important; }
+    html.light .text-zinc-400, html.light .text-zinc-500 { color: #52525b !important; }
+    html.light header, html.light .bottom-nav { background-color: rgba(255, 255, 255, 0.96) !important; border-color: rgba(0,0,0,0.1) !important; }
+    html.light .bg-black { background-color: #f4f4f5 !important; }
+    html.light .bg-black\/95, html.light .bg-black\/80 { background-color: rgba(255, 255, 255, 0.95) !important; }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .safe-bottom { padding-bottom: max(0.5rem, env(safe-area-inset-bottom)); }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .view-enter { animation: fadeIn 0.18s ease-out forwards; }
+    @keyframes recPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7); }
+      50% { box-shadow: 0 0 0 14px rgba(239, 68, 68, 0); }
+    }
+    .rec-pulsing { animation: recPulse 1.4s infinite; }
+    input[type="range"].clinic-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      background: #27272a;
+      height: 6px;
+      border-radius: 999px;
+      outline: none;
+    }
+    input[type="range"].clinic-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #D4AF37;
+      border: 2px solid #000;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-amber-500/30">
+
+  <!-- Shared Inline SVG Gradients -->
+  <svg width="0" height="0" class="absolute pointer-events-none" aria-hidden="true">
+    <defs>
+      <linearGradient id="scGoldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#F3D98B" />
+        <stop offset="50%" stop-color="#D4AF37" />
+        <stop offset="100%" stop-color="#9E7B1B" />
+      </linearGradient>
+    </defs>
+  </svg>
+
+  <!-- ===================================================================== -->
+  <!-- STICKY HEADER (Exact order: Profilo, Generatore chiavi, Tools, Impostazioni) -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-0 z-30 bg-black/95 backdrop-blur-md border-b border-white/[0.08]">
+    <div class="max-w-6xl mx-auto px-3 sm:px-4 h-14 sm:h-16 flex items-center justify-between gap-2">
+      <!-- Left: Custom SONG CLINIC Inline SVG Logo & Band Switcher -->
+      <button type="button" onclick="openBandSwitcherModal()" class="flex items-center gap-2.5 min-w-0 text-left group shrink">
+        <div class="w-9 h-9 rounded-xl bg-[#0b0b0d] border border-[#D4AF37]/45 flex items-center justify-center shrink-0 overflow-hidden shadow-[0_0_12px_rgba(212,175,55,0.22)]">
+          <svg viewBox="0 0 240 240" class="w-full h-full" role="img" aria-label="SONG CLINIC">
+            <rect x="8" y="8" width="224" height="224" rx="44" fill="#0b0b0d" />
+            <circle cx="120" cy="116" r="82" fill="none" stroke="url(#scGoldGrad)" stroke-width="4" />
+            <circle cx="120" cy="116" r="66" fill="none" stroke="#D4AF37" stroke-opacity="0.45" stroke-width="2" />
+            <circle cx="120" cy="116" r="50" fill="none" stroke="#D4AF37" stroke-opacity="0.3" stroke-width="2" />
+            <circle cx="120" cy="116" r="32" fill="#050507" stroke="url(#scGoldGrad)" stroke-width="3" />
+            <rect x="111" y="92" width="18" height="48" rx="3" fill="url(#scGoldGrad)" />
+            <rect x="96" y="107" width="48" height="18" rx="3" fill="url(#scGoldGrad)" />
+            <path d="M 22 116 L 62 116 L 73 96 L 84 140 L 96 80 L 107 134 L 116 116 L 126 116 L 135 100 L 144 132 L 155 86 L 166 142 L 177 96 L 188 116 L 218 116"
+                  fill="none" stroke="url(#scGoldGrad)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <div class="text-[9px] font-extrabold uppercase tracking-[0.2em] text-[#D4AF37] leading-none">SONG - CLINIC</div>
+          <div class="flex items-center gap-1 mt-0.5">
+            <span id="headerBandName" class="text-xs sm:text-sm font-extrabold text-white truncate max-w-[115px] sm:max-w-[180px]">SONG - CLINIC</span>
+            <svg class="w-3.5 h-3.5 text-zinc-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m6 9 6 6 6-6"/></svg>
+          </div>
+        </div>
+      </button>
+
+      <!-- Center: Desktop Navigation -->
+      <nav class="hidden lg:flex items-center gap-1 bg-[#0a0a0c] p-1 rounded-xl border border-white/[0.08]">
+        <button type="button" data-tab="home" onclick="switchTab('home')" class="desk-nav-btn px-2.5 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5 border transition">
+          <span data-i18n="navHome">Home</span>
+        </button>
+        <button type="button" data-tab="prove" onclick="switchTab('prove')" class="desk-nav-btn px-2.5 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5 border transition">
+          <span data-i18n="navRehearsals">Prove</span>
+        </button>
+        <button type="button" data-tab="scaletta" onclick="switchTab('scaletta')" class="desk-nav-btn px-2.5 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5 border transition">
+          <span data-i18n="navSetlist">Scaletta</span>
+        </button>
+        <button type="button" data-tab="live" onclick="switchTab('live')" class="desk-nav-btn px-2.5 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5 border transition">
+          <span data-i18n="navLive">Live</span>
+        </button>
+        <button type="button" data-tab="inediti" onclick="switchTab('inediti')" class="desk-nav-btn px-2.5 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5 border transition">
+          <span data-i18n="navOriginals">Inediti</span>
+        </button>
+        <button type="button" data-tab="chat" onclick="switchTab('chat')" class="desk-nav-btn px-2.5 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5 border transition">
+          <span data-i18n="navChat">Chat</span>
+        </button>
+        <button type="button" data-tab="personale" onclick="switchTab('personale')" class="desk-nav-btn px-2.5 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5 border transition">
+          <span data-i18n="navPersonal">Personale</span>
+        </button>
+      </nav>
+
+      <!-- Right: Exact Order -> 1) Profilo 2) Generatore chiavi 3) Tools 4) Impostazioni -->
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button type="button" onclick="openProfileModal()" class="p-2 rounded-xl clinic-elevated text-zinc-200 hover:text-[#F3D98B] transition active:scale-95" title="Profilo Personale" aria-label="Profilo Personale">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        </button>
+        <button type="button" onclick="openAccessModal()" class="p-2 rounded-xl bg-[#D4AF37]/15 hover:bg-[#D4AF37]/25 border border-[#D4AF37]/40 text-[#F3D98B] transition active:scale-95" title="Generatore di chiavi" aria-label="Generatore di chiavi">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/></svg>
+        </button>
+        <button type="button" onclick="openToolsModal('metronome')" class="p-2 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/40 text-amber-300 transition active:scale-95" title="Tools" aria-label="Tools">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+        </button>
+        <button type="button" onclick="openSettingsModal()" class="p-2 rounded-xl clinic-elevated text-zinc-200 hover:text-white transition active:scale-95" title="Impostazioni" aria-label="Impostazioni">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- MAIN CONTENT                                                          -->
+  <!-- ===================================================================== -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-3 sm:px-4 pt-4 pb-24 lg:pb-12">
+
+    <!-- 1. HOME (Direct launch, NO splash screen) -->
+    <section id="view-home" class="tab-view space-y-4 view-enter">
+      <!-- Hero Card with Custom Inline SVG Logo -->
+      <div class="clinic-gold-card rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div class="flex items-center gap-4 min-w-0">
+          <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl bg-[#0b0b0d] border border-[#D4AF37]/50 flex items-center justify-center shrink-0 shadow-[0_0_24px_rgba(212,175,55,0.22)] overflow-hidden">
+            <svg viewBox="0 0 240 240" class="w-full h-full" role="img" aria-label="SONG CLINIC Logo">
+              <rect x="8" y="8" width="224" height="224" rx="44" fill="#0b0b0d" />
+              <circle cx="120" cy="112" r="82" fill="none" stroke="url(#scGoldGrad)" stroke-width="3" />
+              <circle cx="120" cy="112" r="70" fill="none" stroke="#D4AF37" stroke-opacity="0.4" stroke-width="1.4" />
+              <circle cx="120" cy="112" r="58" fill="none" stroke="#D4AF37" stroke-opacity="0.32" stroke-width="1.4" />
+              <circle cx="120" cy="112" r="46" fill="none" stroke="#D4AF37" stroke-opacity="0.24" stroke-width="1.4" />
+              <circle cx="120" cy="112" r="30" fill="#050507" stroke="url(#scGoldGrad)" stroke-width="2.4" />
+              <rect x="112" y="88" width="16" height="48" rx="3" fill="url(#scGoldGrad)" />
+              <rect x="96" y="104" width="48" height="16" rx="3" fill="url(#scGoldGrad)" />
+              <path d="M 24 112 L 64 112 L 74 94 L 84 136 L 95 78 L 106 130 L 115 112 L 125 112 L 134 98 L 143 128 L 154 84 L 164 140 L 175 94 L 185 112 L 216 112"
+                    fill="none" stroke="url(#scGoldGrad)" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" />
+              <text x="120" y="216" text-anchor="middle" fill="url(#scGoldGrad)" font-family="Inter, sans-serif" font-size="16" font-weight="800" letter-spacing="4">SONG CLINIC</text>
+            </svg>
+          </div>
+          <div class="min-w-0 space-y-1">
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#D4AF37]/15 border border-[#D4AF37]/35 text-[#F3D98B] text-[10px] font-bold uppercase tracking-wider">
+              Studio & Live OS
+            </span>
+            <h1 id="homeBandTitle" class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight truncate">SONG - CLINIC</h1>
+            <p id="homeBandMeta" class="text-xs text-zinc-400 truncate">Pronto soccorso operativo per musicisti</p>
+          </div>
+        </div>
+        <div class="flex flex-wrap gap-2 shrink-0">
+          <button type="button" onclick="openBandFormModal(activeBand()?.id || null)" id="homeEditBandBtn" class="hidden px-3.5 py-2.5 rounded-xl clinic-elevated text-zinc-200 hover:text-[#F3D98B] text-xs font-bold transition">
+            <span data-i18n="btnEdit">Modifica</span>
+          </button>
+          <button type="button" onclick="openBandFormModal(null)" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-[#D4AF37] to-[#F3D98B] text-black text-xs font-extrabold transition active:scale-95">
+            + <span data-i18n="btnNewBand">Nuova Band</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Home: Band Pills & Members Roster -->
+      <div id="homeBandsCard" class="clinic-card rounded-2xl p-4 space-y-3">
+        <div class="flex items-center justify-between">
+          <span class="text-[10px] font-bold uppercase tracking-wider text-zinc-400" data-i18n="lblYourBands">Le tue Band</span>
+          <span id="homeBandMemberBadge" class="text-[10px] font-mono font-bold text-[#F3D98B]"></span>
+        </div>
+        <div id="homeBandPills" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1"></div>
+        <div id="homeBandRosterWrap" class="hidden pt-2 border-t border-white/[0.06] space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-[10px] font-bold uppercase tracking-wider text-[#D4AF37]" data-i18n="lblMembersRoster">Membri & Strumenti</span>
+            <button type="button" onclick="openBandFormModal(activeBand()?.id)" class="text-[11px] font-bold text-[#F3D98B] underline" data-i18n="btnManageMembers">Gestisci Membri</button>
+          </div>
+          <div id="homeBandRoster" class="flex flex-wrap gap-1.5"></div>
+        </div>
+      </div>
+
+      <!-- Home: Quick Stats Cards -->
+      <div id="homeStatsGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+        <button type="button" onclick="switchTab('prove')" class="clinic-card rounded-2xl p-4 text-left hover:border-cyan-500/40 transition">
+          <div class="flex items-center justify-between mb-2"><span class="text-[10px] font-bold uppercase tracking-wider text-cyan-400" data-i18n="navRehearsals">Prove</span><span class="w-2 h-2 rounded-full bg-cyan-400"></span></div>
+          <div id="homeRehCount" class="text-2xl font-extrabold font-mono text-white">0</div>
+        </button>
+        <button type="button" onclick="switchTab('scaletta')" class="clinic-card rounded-2xl p-4 text-left hover:border-emerald-500/40 transition">
+          <div class="flex items-center justify-between mb-2"><span class="text-[10px] font-bold uppercase tracking-wider text-emerald-400" data-i18n="navSetlist">Scaletta</span><span class="w-2 h-2 rounded-full bg-emerald-400"></span></div>
+          <div id="homeSetCount" class="text-2xl font-extrabold font-mono text-white">0</div>
+        </button>
+        <button type="button" onclick="switchTab('live')" class="clinic-card rounded-2xl p-4 text-left hover:border-teal-500/40 transition">
+          <div class="flex items-center justify-between mb-2"><span class="text-[10px] font-bold uppercase tracking-wider text-teal-400" data-i18n="navLive">Live</span><span class="w-2 h-2 rounded-full bg-teal-400"></span></div>
+          <div id="homeLiveCount" class="text-2xl font-extrabold font-mono text-white">0</div>
+        </button>
+        <button type="button" onclick="switchTab('inediti')" class="clinic-card rounded-2xl p-4 text-left hover:border-rose-500/40 transition">
+          <div class="flex items-center justify-between mb-2"><span class="text-[10px] font-bold uppercase tracking-wider text-rose-400" data-i18n="navOriginals">Inediti</span><span class="w-2 h-2 rounded-full bg-rose-400"></span></div>
+          <div id="homeOrigCount" class="text-2xl font-extrabold font-mono text-white">0</div>
+        </button>
+      </div>
+
+      <!-- Home: Shared Band Notes -->
+      <div id="homeNotesCard" class="clinic-card rounded-2xl p-4 space-y-2.5">
+        <div class="flex items-center justify-between">
+          <h2 class="text-sm font-bold text-[#F3D98B]" data-i18n="sharedNotesTitle">Note Condivise Band</h2>
+          <span class="text-[10px] font-bold uppercase text-zinc-500" data-i18n="autoSave">Salvataggio automatico</span>
+        </div>
+        <textarea id="bandNotesInput" rows="3" oninput="saveBandNotes(this.value)" placeholder="Appunti rapidi visibili a tutta la band..." class="w-full rounded-xl bg-black border border-white/[0.09] px-3.5 py-2.5 text-sm text-zinc-100 placeholder-zinc-500 focus:outline-none focus:border-[#D4AF37] resize-y"></textarea>
+      </div>
+    </section>
+
+    <!-- 2. PROVE (WITH RSVP) -->
+    <section id="view-prove" class="tab-view hidden space-y-4 view-enter">
+      <div class="clinic-card rounded-2xl p-3.5 border-cyan-500/25 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+        <div class="flex items-center gap-2 flex-1 min-w-0">
+          <span class="text-[10px] font-bold uppercase tracking-wider text-cyan-400 shrink-0" data-i18n="lblBand">Band:</span>
+          <select id="rehBandFilter" onchange="setFilterBand('prove', this.value)" class="flex-1 sm:max-w-xs rounded-xl bg-black border border-cyan-500/35 px-3 py-2 text-xs sm:text-sm font-bold text-white focus:outline-none cursor-pointer"></select>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <div class="flex p-0.5 rounded-xl bg-black border border-white/10">
+            <button type="button" id="rehViewListBtn" onclick="setSectionView('prove','list')" class="px-3 py-1.5 rounded-lg text-xs font-bold transition" data-i18n="viewList">Lista</button>
+            <button type="button" id="rehViewCalBtn" onclick="setSectionView('prove','calendar')" class="px-3 py-1.5 rounded-lg text-xs font-bold transition" data-i18n="viewCal">Calendario</button>
+          </div>
+          <button type="button" onclick="openRehearsalModal(null)" class="px-3.5 py-2 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-black text-xs font-extrabold shrink-0 transition">
+            + <span data-i18n="btnNewRehearsal">Nuova Prova</span>
+          </button>
+        </div>
+      </div>
+      <div id="rehCalendarWrap" class="hidden clinic-card rounded-2xl p-4 border-cyan-500/20 space-y-3"></div>
+      <div id="rehearsalsList" class="space-y-3"></div>
+    </section>
+
+    <!-- 3. SCALETTA (DURATION, BUFFER, STATUS, STAGE MODE) -->
+    <section id="view-scaletta" class="tab-view hidden space-y-4 view-enter">
+      <div class="clinic-card rounded-2xl p-3.5 border-emerald-500/25 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+        <div class="flex items-center gap-2 flex-1 min-w-0">
+          <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-400 shrink-0" data-i18n="lblBand">Band:</span>
+          <select id="setlistBandFilter" onchange="setFilterBand('scaletta', this.value)" class="flex-1 sm:max-w-xs rounded-xl bg-black border border-emerald-500/35 px-3 py-2 text-xs sm:text-sm font-bold text-white focus:outline-none cursor-pointer"></select>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <div class="flex p-0.5 rounded-xl bg-black border border-white/10">
+            <button type="button" id="setViewListBtn" onclick="setSectionView('scaletta','list')" class="px-3 py-1.5 rounded-lg text-xs font-bold transition" data-i18n="viewList">Lista</button>
+            <button type="button" id="setViewCalBtn" onclick="setSectionView('scaletta','calendar')" class="px-3 py-1.5 rounded-lg text-xs font-bold transition" data-i18n="viewCal">Calendario</button>
+          </div>
+          <button type="button" onclick="openStageMode(0)" class="px-3 py-2 rounded-xl bg-gradient-to-r from-[#D4AF37] to-[#F3D98B] text-black text-xs font-extrabold transition">
+            <span data-i18n="btnStageMode">Modalità Stage</span>
+          </button>
+          <button type="button" onclick="openSetlistModal(null)" class="px-3.5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-black text-xs font-extrabold transition">
+            + <span data-i18n="btnAddSong">Aggiungi</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Setlist Total Duration Bar -->
+      <div class="clinic-gold-card rounded-2xl px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-4">
+          <div>
+            <div class="text-[10px] font-bold uppercase text-zinc-400">Durata Totale Set</div>
+            <div id="setTotalDuration" class="text-lg font-extrabold font-mono text-[#F3D98B]">0 min</div>
+          </div>
+          <div class="h-7 w-px bg-white/10"></div>
+          <div>
+            <div class="text-[10px] font-bold uppercase text-zinc-400">Brani</div>
+            <div id="setTotalSongs" class="text-lg font-extrabold font-mono text-white">0</div>
+          </div>
+        </div>
+        <div class="flex items-center gap-2 text-xs">
+          <span class="text-zinc-400 font-semibold">Buffer tra brani:</span>
+          <input type="number" id="setBufferInput" min="0" max="15" step="0.5" value="1" onchange="setSetlistBuffer(this.value)" class="w-16 rounded-lg bg-black border border-white/15 px-2 py-1 text-center font-mono font-bold text-[#F3D98B]" />
+          <span class="text-zinc-400">min</span>
+        </div>
+      </div>
+
+      <div id="setlistCalendarWrap" class="hidden clinic-card rounded-2xl p-4 border-emerald-500/20 space-y-3"></div>
+      <div id="setlistContainer" class="space-y-2.5"></div>
+    </section>
+
+    <!-- 4. LIVE & EVENTI -->
+    <section id="view-live" class="tab-view hidden space-y-4 view-enter">
+      <div class="clinic-card rounded-2xl p-3.5 border-teal-500/25 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+        <div class="flex items-center gap-2 flex-1 min-w-0">
+          <span class="text-[10px] font-bold uppercase tracking-wider text-teal-400 shrink-0" data-i18n="lblBand">Band:</span>
+          <select id="liveBandFilter" onchange="setFilterBand('live', this.value)" class="flex-1 sm:max-w-xs rounded-xl bg-black border border-teal-500/35 px-3 py-2 text-xs sm:text-sm font-bold text-white focus:outline-none cursor-pointer"></select>
+        </div>
+        <div class="flex items-center gap-2">
+          <div class="flex p-0.5 rounded-xl bg-black border border-white/10">
+            <button type="button" id="liveViewListBtn" onclick="setSectionView('live','list')" class="px-3 py-1.5 rounded-lg text-xs font-bold transition" data-i18n="viewList">Lista</button>
+            <button type="button" id="liveViewCalBtn" onclick="setSectionView('live','calendar')" class="px-3 py-1.5 rounded-lg text-xs font-bold transition" data-i18n="viewCal">Calendario</button>
+          </div>
+          <button type="button" onclick="openEventModal(null)" class="px-3.5 py-2 rounded-xl bg-teal-500 hover:bg-teal-400 text-black text-xs font-extrabold shrink-0 transition">
+            + <span data-i18n="btnNewEvent">Nuovo Evento</span>
+          </button>
+        </div>
+      </div>
+      <div id="liveCalendarWrap" class="hidden clinic-card rounded-2xl p-4 border-teal-500/20 space-y-3"></div>
+      <div id="liveEventsList" class="space-y-3"></div>
+    </section>
+
+    <!-- 5. INEDITI (SONGWRITERS STUDIO) -->
+    <section id="view-inediti" class="tab-view hidden space-y-4 view-enter">
+      <div class="clinic-card rounded-2xl p-4 border-rose-500/25 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <span class="text-[10px] font-bold uppercase tracking-wider text-rose-400">Songwriters Studio</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-white" data-i18n="navOriginals">Inediti</h2>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button type="button" onclick="copyOriginalSheet()" class="px-3 py-2 rounded-xl clinic-elevated text-[#F3D98B] text-xs font-bold">Esporta / Copia Testo & Struttura</button>
+          <button type="button" onclick="openOriginalModal(null)" class="px-4 py-2 rounded-xl bg-rose-500 hover:bg-rose-400 text-white text-xs font-extrabold">
+            + <span data-i18n="btnNewOriginal">Nuovo Brano</span>
+          </button>
+        </div>
+      </div>
+      <div id="originalsWorkspace" class="space-y-4"></div>
+    </section>
+
+    <!-- 6. CHAT BAND -->
+    <section id="view-chat" class="tab-view hidden space-y-4 view-enter">
+      <div class="clinic-card rounded-2xl p-4 border-blue-500/25 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <span class="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-blue-400">
+            <span class="w-2 h-2 rounded-full bg-blue-400 inline-block"></span>
+            <span id="chatStatusText" data-i18n="chatLocal">Chat Locale</span>
+          </span>
+          <h2 class="text-xl font-extrabold text-white" data-i18n="chatTitle">Chat Band</h2>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" onclick="openAccessModal()" class="px-3 py-1.5 rounded-xl bg-[#D4AF37]/15 border border-[#D4AF37]/35 text-[#F3D98B] text-xs font-mono font-bold">
+            <span id="chatCodeBadge">NO CODE</span>
+          </button>
+          <button type="button" onclick="promptChatDisplayName(true)" class="px-3 py-1.5 rounded-xl clinic-elevated text-zinc-200 text-xs font-bold">
+            @<span id="chatDisplayNameLabel">Nome</span>
+          </button>
+          <button type="button" onclick="openImportEventModal()" class="px-3 py-1.5 rounded-xl clinic-elevated text-teal-300 text-xs font-bold">
+            Importa SC-EVT
+          </button>
+        </div>
+      </div>
+
+      <!-- Quick Slash Hints -->
+      <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+        <button type="button" onclick="sendQuickChat('Confermate presenza alle prove?')" class="px-3 py-1.5 rounded-xl clinic-elevated text-blue-300 text-[11px] font-bold whitespace-nowrap">/prove</button>
+        <button type="button" onclick="sendQuickChat('Ricordatevi cavi, accordatore e backup')" class="px-3 py-1.5 rounded-xl clinic-elevated text-amber-300 text-[11px] font-bold whitespace-nowrap">/gear</button>
+        <button type="button" onclick="sendQuickChat('Controllate la scaletta aggiornata!')" class="px-3 py-1.5 rounded-xl clinic-elevated text-emerald-300 text-[11px] font-bold whitespace-nowrap">/scaletta</button>
+      </div>
+
+      <div id="chatNamePromptCard" class="hidden clinic-card rounded-2xl p-4 border-blue-500/40 space-y-2.5">
+        <div class="text-xs font-bold text-blue-300">Scegli o scrivi il tuo nome in Chat</div>
+        <div id="chatRosterPickerWrap" class="hidden flex flex-wrap gap-1.5"></div>
+        <form onsubmit="saveChatDisplayName(event)" class="flex gap-2">
+          <input type="text" id="chatNamePromptInput" required placeholder="Nome Membro" class="flex-1 rounded-xl bg-black border border-blue-500/40 px-3.5 py-2 text-sm text-white focus:outline-none" />
+          <button type="submit" class="px-4 py-2 rounded-xl bg-blue-500 text-white text-xs font-extrabold">Salva</button>
+        </form>
+      </div>
+
+      <div class="clinic-card rounded-2xl border-blue-500/20 flex flex-col overflow-hidden" style="min-height: 360px; max-height: 58vh;">
+        <div id="chatMessagesContainer" class="flex-1 overflow-y-auto p-4 space-y-3"></div>
+        <form onsubmit="handleChatSubmit(event)" class="p-3 border-t border-white/[0.08] bg-black/80 flex items-center gap-2">
+          <input type="text" id="chatInput" placeholder="Scrivi un messaggio o incolla SC-EVT:..." autocomplete="off" class="flex-1 rounded-xl bg-[#0a0a0c] border border-white/10 px-3.5 py-2.5 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-blue-400" />
+          <button type="submit" class="px-4 py-2.5 rounded-xl bg-blue-500 hover:bg-blue-400 text-white text-xs font-extrabold shrink-0">Invia</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- 7. AREA PERSONALE (CONTATORE CACHET, APPUNTAMENTI, WISHLIST, APPUNTI) -->
+    <section id="view-personale" class="tab-view hidden space-y-4 view-enter">
+      <div class="clinic-gold-card rounded-2xl p-4 flex items-center justify-between">
+        <div>
+          <span class="text-[10px] font-bold uppercase tracking-wider text-[#D4AF37]" data-i18n="privBadge">Zona Privata</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-white" data-i18n="privTitle">Area Personale</h2>
+        </div>
+        <button type="button" onclick="openBandFormModal(null)" class="px-3 py-2 rounded-xl clinic-elevated text-[#F3D98B] text-xs font-bold">+ Band</button>
+      </div>
+
+      <!-- A. CONTATORE CACHET AVANZATO -->
+      <div class="clinic-card rounded-2xl p-4 sm:p-5 border-emerald-500/25 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-sm font-extrabold text-emerald-400" data-i18n="earningsTitle">Contatore Cachet & Netto Reale</h3>
+          <button type="button" onclick="exportEarningsCSV()" class="px-3 py-1.5 rounded-xl bg-[#D4AF37]/15 border border-[#D4AF37]/40 text-[#F3D98B] text-[11px] font-extrabold">Esporta CSV</button>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+          <div>
+            <label class="block text-[10px] font-bold uppercase text-zinc-400 mb-1" data-i18n="lblBand">Band:</label>
+            <select id="earnBandSelect" onchange="setEarnFilterBand(this.value)" class="w-full rounded-xl bg-black border border-[#D4AF37]/35 px-3 py-2 text-xs font-bold text-white cursor-pointer"></select>
+          </div>
+          <div>
+            <label class="block text-[10px] font-bold uppercase text-zinc-400 mb-1" data-i18n="lblSelectMonth">Mese</label>
+            <select id="earnMonthSelect" onchange="setEarnFilterMonth(this.value)" class="w-full rounded-xl bg-black border border-emerald-500/30 px-3 py-2 text-xs font-bold text-white cursor-pointer"></select>
+          </div>
+          <div>
+            <label class="block text-[10px] font-bold uppercase text-zinc-400 mb-1" data-i18n="lblSelectYear">Anno</label>
+            <select id="earnYearSelect" onchange="setEarnFilterYear(this.value)" class="w-full rounded-xl bg-black border border-cyan-500/30 px-3 py-2 text-xs font-mono font-bold text-white cursor-pointer"></select>
+          </div>
+        </div>
+
+        <!-- 6 Summary Cards -->
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+          <div class="rounded-xl bg-black border border-white/[0.08] p-3">
+            <div class="text-[10px] font-bold uppercase text-zinc-400">Totale Lordo</div>
+            <div id="earnGrossVal" class="text-lg font-extrabold font-mono text-white mt-0.5">€ 0</div>
+          </div>
+          <div class="rounded-xl bg-black border border-emerald-500/25 p-3">
+            <div class="text-[10px] font-bold uppercase text-emerald-400">Incassato</div>
+            <div id="earnPaidVal" class="text-lg font-extrabold font-mono text-emerald-300 mt-0.5">€ 0</div>
+          </div>
+          <div class="rounded-xl bg-black border border-amber-500/25 p-3">
+            <div class="text-[10px] font-bold uppercase text-amber-400">Da incassare</div>
+            <div id="earnPendingVal" class="text-lg font-extrabold font-mono text-amber-300 mt-0.5">€ 0</div>
+          </div>
+          <div class="rounded-xl bg-black border border-rose-500/25 p-3">
+            <div class="text-[10px] font-bold uppercase text-rose-400">Spese Totali</div>
+            <div id="earnExpensesVal" class="text-lg font-extrabold font-mono text-rose-300 mt-0.5">€ 0</div>
+          </div>
+          <div class="rounded-xl bg-black border border-[#D4AF37]/40 p-3">
+            <div class="text-[10px] font-bold uppercase text-[#F3D98B]">Netto Reale</div>
+            <div id="earnNetVal" class="text-lg font-extrabold font-mono text-[#F3D98B] mt-0.5">€ 0</div>
+          </div>
+          <div class="rounded-xl bg-black border border-cyan-500/25 p-3">
+            <div class="flex items-center justify-between gap-1">
+              <span class="text-[10px] font-bold uppercase text-cyan-400">Quota Membro</span>
+              <input type="number" id="earnCustomDivider" min="1" max="50" placeholder="Auto" onchange="renderPersonal()" class="w-12 rounded bg-[#0a0a0c] border border-white/10 px-1 py-0.5 text-[10px] font-mono text-center text-white" title="Divisore personalizzato" />
+            </div>
+            <div id="earnShareVal" class="text-lg font-extrabold font-mono text-cyan-300 mt-0.5">€ 0</div>
+          </div>
+        </div>
+
+        <div class="pt-2 border-t border-white/[0.06] space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-[10px] font-bold uppercase tracking-wider text-zinc-400">Dettaglio guadagni & spese</span>
+            <span id="earnDetailsCount" class="text-[10px] font-mono text-zinc-500">0</span>
+          </div>
+          <div id="earnDetailsList" class="space-y-2 max-h-64 overflow-y-auto pr-0.5"></div>
+        </div>
+      </div>
+
+      <!-- B. APPUNTAMENTI PERSONALI MULTI-BAND -->
+      <div class="clinic-card rounded-2xl p-4 sm:p-5 border-teal-500/25 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-sm font-extrabold text-teal-300" data-i18n="apptTitle">Appuntamenti Personali</h3>
+          <div class="flex flex-wrap items-center gap-1.5">
+            <div class="flex p-0.5 rounded-xl bg-black border border-white/10">
+              <button type="button" id="apptViewListBtn" onclick="setSectionView('appt','list')" class="px-2.5 py-1 rounded-lg text-[11px] font-bold" data-i18n="viewList">Lista</button>
+              <button type="button" id="apptViewCalBtn" onclick="setSectionView('appt','calendar')" class="px-2.5 py-1 rounded-lg text-[11px] font-bold" data-i18n="viewCal">Calendario</button>
+            </div>
+            <button type="button" onclick="openImportEventModal()" class="px-2.5 py-1.5 rounded-xl clinic-elevated text-teal-300 text-[11px] font-bold">Importa SC-EVT</button>
+            <button type="button" onclick="openApptModal(null)" class="px-3 py-1.5 rounded-xl bg-teal-500 text-black text-[11px] font-extrabold">+ Aggiungi</button>
+          </div>
+        </div>
+        <select id="apptBandFilter" onchange="setFilterBand('appt', this.value)" class="w-full sm:max-w-xs rounded-xl bg-black border border-teal-500/30 px-3 py-2 text-xs font-bold text-white cursor-pointer"></select>
+        <div id="apptCalendarWrap" class="hidden space-y-3"></div>
+        <div id="apptListContainer" class="space-y-2.5"></div>
+      </div>
+
+      <!-- C. WISHLIST -->
+      <div class="clinic-card rounded-2xl p-4 sm:p-5 border-[#D4AF37]/20 space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <h3 class="text-sm font-extrabold text-[#F3D98B]" data-i18n="wishTitle">Lista dei Desideri</h3>
+          <button type="button" onclick="openWishlistModal(null)" class="px-3 py-1.5 rounded-xl bg-[#D4AF37] text-black text-xs font-extrabold">+ Aggiungi</button>
+        </div>
+        <div id="wishlistContainer" class="space-y-2.5"></div>
+      </div>
+
+      <!-- D. APPUNTI PERSONALI -->
+      <div class="clinic-card rounded-2xl p-4 sm:p-5 border-slate-500/20 space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <h3 class="text-sm font-extrabold text-slate-200" data-i18n="personalNotesTitle">Appunti Personali</h3>
+          <button type="button" onclick="openPersonalNoteModal(null)" class="px-3 py-1.5 rounded-xl bg-slate-600 text-white text-xs font-extrabold">+ Nuova Nota</button>
+        </div>
+        <div id="personalNotesList" class="space-y-2.5"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- MOBILE BOTTOM NAV (7 TABS) -->
+  <nav class="bottom-nav lg:hidden fixed bottom-0 inset-x-0 z-30 bg-black/95 backdrop-blur-md border-t border-white/[0.08] safe-bottom">
+    <div class="grid grid-cols-7 gap-0.5 px-1 pt-1.5">
+      <button type="button" data-tab="home" onclick="switchTab('home')" class="mob-nav-btn py-2 rounded-lg text-[9px] font-bold border border-transparent text-center">Home</button>
+      <button type="button" data-tab="prove" onclick="switchTab('prove')" class="mob-nav-btn py-2 rounded-lg text-[9px] font-bold border border-transparent text-center">Prove</button>
+      <button type="button" data-tab="scaletta" onclick="switchTab('scaletta')" class="mob-nav-btn py-2 rounded-lg text-[9px] font-bold border border-transparent text-center">Scal.</button>
+      <button type="button" data-tab="live" onclick="switchTab('live')" class="mob-nav-btn py-2 rounded-lg text-[9px] font-bold border border-transparent text-center">Live</button>
+      <button type="button" data-tab="inediti" onclick="switchTab('inediti')" class="mob-nav-btn py-2 rounded-lg text-[9px] font-bold border border-transparent text-center">Ined.</button>
+      <button type="button" data-tab="chat" onclick="switchTab('chat')" class="mob-nav-btn py-2 rounded-lg text-[9px] font-bold border border-transparent text-center">Chat</button>
+      <button type="button" data-tab="personale" onclick="switchTab('personale')" class="mob-nav-btn py-2 rounded-lg text-[9px] font-bold border border-transparent text-center">Pers.</button>
+    </div>
+  </nav>
+
+  <!-- ===================================================================== -->
+  <!-- STAGE MODE OVERLAY (WITH WAKE LOCK + PROGRESS BAR)                    -->
+  <!-- ===================================================================== -->
+  <div id="stageModeOverlay" class="fixed inset-0 z-50 hidden flex-col bg-black text-white">
+    <div class="px-5 py-4 border-b border-white/10 flex items-center justify-between gap-2">
+      <div>
+        <span class="text-[10px] font-extrabold uppercase tracking-[0.2em] text-[#F3D98B]">Modalità Stage</span>
+        <div class="flex items-center gap-3">
+          <span id="stageModeCounter" class="text-xs font-mono text-zinc-400">1 / 1</span>
+          <span id="wakeLockBadge" class="text-[10px] font-mono px-2 py-0.5 rounded bg-zinc-900 text-zinc-400">Schermo attivo: off</span>
+        </div>
+      </div>
+      <button type="button" onclick="closeStageMode()" class="px-4 py-2 rounded-xl bg-zinc-900 border border-white/15 text-xs font-bold text-white">Esci</button>
+    </div>
+    <div class="w-full h-1.5 bg-zinc-900">
+      <div id="stageProgressBar" class="h-full bg-gradient-to-r from-[#D4AF37] to-[#F3D98B] transition-all duration-300" style="width: 0%;"></div>
+    </div>
+    <div id="stageModeContent" class="flex-1 flex flex-col items-center justify-center p-6 text-center max-w-3xl mx-auto w-full space-y-5"></div>
+    <div class="px-5 py-5 border-t border-white/10 flex items-center justify-between gap-3 max-w-3xl mx-auto w-full">
+      <button type="button" id="stagePrevBtn" onclick="stepStageSong(-1)" class="flex-1 py-4 rounded-2xl bg-zinc-900 border border-white/15 text-base font-bold text-white disabled:opacity-30">← Precedente</button>
+      <button type="button" id="stageNextBtn" onclick="stepStageSong(1)" class="flex-1 py-4 rounded-2xl bg-gradient-to-r from-[#D4AF37] to-[#F3D98B] text-black text-base font-extrabold disabled:opacity-30">Successivo →</button>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- TOOLS MODAL                                                           -->
+  <!-- ===================================================================== -->
+  <div id="toolsModal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-black/85 backdrop-blur-sm p-0 sm:p-4">
+    <div class="w-full sm:max-w-2xl clinic-card rounded-t-3xl sm:rounded-2xl p-5 space-y-4 max-h-[92vh] overflow-y-auto border-[#D4AF37]/30">
+      <div class="flex items-center justify-between border-b border-white/[0.08] pb-3">
+        <div>
+          <span class="text-[10px] font-bold uppercase tracking-wider text-[#D4AF37]">Tools</span>
+          <h3 class="text-lg font-extrabold text-white">Strumenti da Palco</h3>
+        </div>
+        <button type="button" onclick="closeModal('toolsModal')" class="px-3 py-1.5 rounded-xl clinic-elevated text-zinc-300 text-xs font-bold">✕</button>
+      </div>
+
+      <div class="grid grid-cols-4 gap-1 p-1 rounded-xl bg-black border border-white/10">
+        <button type="button" data-wtab="metronome" onclick="switchWidgetTab('metronome')" class="widget-tab-btn py-2 rounded-lg text-[10px] sm:text-xs font-bold">Metronomo</button>
+        <button type="button" data-wtab="tuner" onclick="switchWidgetTab('tuner')" class="widget-tab-btn py-2 rounded-lg text-[10px] sm:text-xs font-bold">Accordatore</button>
+        <button type="button" data-wtab="recorder" onclick="switchWidgetTab('recorder')" class="widget-tab-btn py-2 rounded-lg text-[10px] sm:text-xs font-bold">Registratore</button>
+        <button type="button" data-wtab="chords" onclick="switchWidgetTab('chords')" class="widget-tab-btn py-2 rounded-lg text-[10px] sm:text-xs font-bold">Accordi</button>
+      </div>
+
+      <!-- Metronome -->
+      <div id="wpanel-metronome" class="widget-panel rounded-2xl bg-black border border-[#D4AF37]/25 p-5 space-y-4">
+        <div class="flex items-center justify-between">
+          <h4 class="text-sm font-extrabold text-[#F3D98B]">Metronomo</h4>
+          <span id="metroBeatLabel" class="text-xs font-mono font-bold text-zinc-400">4/4</span>
+        </div>
+        <div class="flex items-center justify-center gap-5">
+          <button type="button" onclick="adjustBpm(-1)" class="w-11 h-11 rounded-xl clinic-elevated text-xl font-bold text-white">−</button>
+          <div class="text-center min-w-[96px]">
+            <div id="metroBpmDisplay" class="text-5xl font-extrabold font-mono text-white">120</div>
+            <div class="text-[10px] font-bold uppercase tracking-widest text-[#D4AF37]">BPM</div>
+          </div>
+          <button type="button" onclick="adjustBpm(1)" class="w-11 h-11 rounded-xl clinic-elevated text-xl font-bold text-white">+</button>
+        </div>
+        <input type="range" id="metroBpmSlider" min="40" max="240" value="120" oninput="setBpm(this.value)" class="w-full clinic-slider" />
+        <div id="metroLeds" class="flex items-center justify-center gap-2.5 py-2 flex-wrap"></div>
+        <div class="grid grid-cols-4 gap-2">
+          <button type="button" onclick="setMetroSig('4/4', 4)" class="metro-sig-btn py-2.5 rounded-xl border text-xs font-mono font-bold" data-sig="4/4">4/4</button>
+          <button type="button" onclick="setMetroSig('2/4', 2)" class="metro-sig-btn py-2.5 rounded-xl border text-xs font-mono font-bold" data-sig="2/4">2/4</button>
+          <button type="button" onclick="setMetroSig('3/4', 3)" class="metro-sig-btn py-2.5 rounded-xl border text-xs font-mono font-bold" data-sig="3/4">3/4</button>
+          <button type="button" onclick="setMetroSig('6/8', 6)" class="metro-sig-btn py-2.5 rounded-xl border text-xs font-mono font-bold" data-sig="6/8">6/8</button>
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <button type="button" id="metroToggleBtn" onclick="toggleMetronome()" class="py-3.5 rounded-xl bg-gradient-to-r from-[#D4AF37] to-[#F3D98B] text-black text-xs font-extrabold">Avvia</button>
+          <button type="button" onclick="handleTapTempo()" class="py-3.5 rounded-xl clinic-elevated text-[#F3D98B] text-xs font-extrabold">Tap Tempo</button>
+        </div>
+      </div>
+
+      <!-- Tuner -->
+      <div id="wpanel-tuner" class="widget-panel hidden rounded-2xl bg-black border border-[#D4AF37]/25 p-5 space-y-4">
+        <div class="flex items-center justify-between gap-2">
+          <h4 class="text-sm font-extrabold text-[#F3D98B]">Accordatore</h4>
+          <div class="flex p-0.5 rounded-xl bg-[#0a0a0c] border border-white/10">
+            <button type="button" id="tunerGuitarBtn" onclick="setTunerInstrument('guitar')" class="px-3 py-1.5 rounded-lg text-[11px] font-bold bg-[#D4AF37] text-black">Chitarra</button>
+            <button type="button" id="tunerBassBtn" onclick="setTunerInstrument('bass')" class="px-3 py-1.5 rounded-lg text-[11px] font-bold text-zinc-400">Basso</button>
+          </div>
+        </div>
+        <div class="rounded-xl bg-[#0a0a0c] border border-white/10 p-4 text-center space-y-2">
+          <div id="tunerNoteDisplay" class="text-5xl font-extrabold font-mono text-white">—</div>
+          <div id="tunerFreqDisplay" class="text-[11px] font-mono text-zinc-400">Tocca una corda o attiva il microfono</div>
+        </div>
+        <button type="button" id="tunerMicBtn" onclick="toggleTunerMic()" class="w-full py-3 rounded-xl bg-[#D4AF37]/20 border border-[#D4AF37]/40 text-[#F3D98B] text-xs font-extrabold">Attiva Microfono</button>
+        <div id="tunerStringsGrid" class="grid grid-cols-3 sm:grid-cols-6 gap-1.5"></div>
+      </div>
+
+      <!-- Recorder -->
+      <div id="wpanel-recorder" class="widget-panel hidden rounded-2xl bg-black border border-rose-500/25 p-5 space-y-4">
+        <div class="flex items-center justify-between">
+          <h4 class="text-sm font-extrabold text-rose-400">Registratore Riff</h4>
+          <span id="recTimerDisplay" class="text-sm font-mono font-bold text-zinc-300 bg-[#0a0a0c] border border-white/10 px-2.5 py-1 rounded-lg">00:00</span>
+        </div>
+        <div class="flex flex-col items-center gap-3 py-2">
+          <button type="button" id="recMainBtn" onclick="toggleRecording()" class="w-20 h-20 rounded-full bg-rose-600 text-white font-extrabold text-xs flex items-center justify-center border-4 border-black ring-2 ring-rose-500/50 transition active:scale-95">REC</button>
+          <div id="recStatusLabel" class="text-xs font-semibold text-zinc-400">Premi per registrare</div>
+        </div>
+        <input type="text" id="recClipTitleInput" placeholder="Titolo clip (opzionale)" class="w-full rounded-xl bg-[#0a0a0c] border border-white/10 px-3.5 py-2.5 text-sm text-white" />
+        <div id="recClipsList" class="space-y-2 max-h-48 overflow-y-auto"></div>
+      </div>
+
+      <!-- Guitar Chords Library -->
+      <div id="wpanel-chords" class="widget-panel hidden rounded-2xl bg-black border border-[#D4AF37]/25 p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h4 class="text-sm font-extrabold text-[#F3D98B]">Libreria Accordi Chitarra</h4>
+          <div class="flex gap-1.5">
+            <select id="chordRootSelect" onchange="renderChordLibrary()" class="rounded-lg bg-[#0a0a0c] border border-[#D4AF37]/30 px-2.5 py-1.5 text-xs font-mono font-bold text-white"></select>
+            <select id="chordTypeSelect" onchange="renderChordLibrary()" class="rounded-lg bg-[#0a0a0c] border border-[#D4AF37]/30 px-2.5 py-1.5 text-xs font-bold text-[#F3D98B]">
+              <option value="all">Tutti</option>
+              <option value="maj">Maggiore</option>
+              <option value="min">Minore</option>
+              <option value="7">7</option>
+              <option value="maj7">Maj7</option>
+            </select>
+          </div>
+        </div>
+        <div id="chordsGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-3"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODALS                                                                -->
+  <!-- ===================================================================== -->
+  <!-- 1. Profilo Personale -->
+  <div id="profileModal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-black/80 backdrop-blur-sm p-0 sm:p-4">
+    <div class="w-full sm:max-w-md clinic-card rounded-t-3xl sm:rounded-2xl p-5 space-y-4 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between"><h3 class="text-base font-extrabold text-white">Profilo Personale</h3><button type="button" onclick="closeModal('profileModal')" class="px-2.5 py-1 text-zinc-400">✕</button></div>
+      <div class="p-3.5 rounded-xl bg-black border border-white/10 space-y-2.5">
+        <div class="text-[11px] font-bold uppercase text-[#D4AF37]">Identità Musicista</div>
+        <input type="text" id="profMemberName" placeholder="Nome Membro" class="w-full rounded-xl clinic-elevated px-3 py-2 text-sm text-white" />
+        <input type="text" id="profMemberInst" placeholder="Strumento" class="w-full rounded-xl clinic-elevated px-3 py-2 text-sm text-[#F3D98B]" />
+        <button type="button" onclick="saveProfileIdentity()" class="w-full py-2.5 rounded-xl bg-[#D4AF37] text-black text-xs font-extrabold">Salva Profilo</button>
+      </div>
+      <div class="p-3.5 rounded-xl bg-black border border-white/10 space-y-3">
+        <div class="grid grid-cols-3 gap-1 p-1 rounded-xl bg-[#0a0a0c] border border-white/10">
+          <button type="button" onclick="setAuthTab('login')" id="authTabLogin" class="py-1.5 rounded-lg text-[11px] font-bold bg-[#D4AF37] text-black">Accedi</button>
+          <button type="button" onclick="setAuthTab('register')" id="authTabRegister" class="py-1.5 rounded-lg text-[11px] font-bold text-zinc-400">Registrati</button>
+          <button type="button" onclick="setAuthTab('recover')" id="authTabRecover" class="py-1.5 rounded-lg text-[11px] font-bold text-zinc-400">Recupero</button>
+        </div>
+        <form onsubmit="handleAuthSubmit(event)" class="space-y-2.5">
+          <input type="email" id="authEmailInput" required placeholder="Email" class="w-full rounded-xl clinic-elevated px-3 py-2 text-sm text-white" />
+          <input type="password" id="authPassInput" placeholder="Password" class="w-full rounded-xl clinic-elevated px-3 py-2 text-sm text-white" />
+          <button type="submit" id="authSubmitBtn" class="w-full py-2.5 rounded-xl bg-[#D4AF37]/20 border border-[#D4AF37]/40 text-[#F3D98B] text-xs font-extrabold">Accedi</button>
+        </form>
+        <div id="authStatusMsg" class="hidden text-xs text-emerald-400 bg-emerald-500/10 border border-emerald-500/30 rounded-xl px-3 py-2"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. Impostazioni (+ BACKUP & RESTORE JSON) -->
+  <div id="settingsModal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-black/80 backdrop-blur-sm p-0 sm:p-4">
+    <div class="w-full sm:max-w-md clinic-card rounded-t-3xl sm:rounded-2xl p-5 space-y-4 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between"><h3 class="text-base font-extrabold text-white" data-i18n="settingsTitle">Impostazioni</h3><button type="button" onclick="closeModal('settingsModal')" class="px-2.5 py-1 text-zinc-400">✕</button></div>
+      <div class="space-y-1.5">
+        <label class="text-[11px] font-bold uppercase text-zinc-400" data-i18n="lblLang">Lingua</label>
+        <select id="settingsLangSelect" onchange="setLanguage(this.value)" class="w-full rounded-xl bg-black border border-white/15 px-3 py-2.5 text-sm font-bold text-white">
+          <option value="it">Italiano</option>
+          <option value="en">English</option>
+          <option value="es">Español</option>
+        </select>
+      </div>
+      <div class="space-y-1.5">
+        <label class="text-[11px] font-bold uppercase text-zinc-400" data-i18n="lblTheme">Tema</label>
+        <select id="settingsThemeSelect" onchange="setTheme(this.value)" class="w-full rounded-xl bg-black border border-white/15 px-3 py-2.5 text-sm font-bold text-white">
+          <option value="dark">Nero (Dark)</option>
+          <option value="light">Bianco (Light)</option>
+          <option value="auto">Automatico (Sistema)</option>
+        </select>
+      </div>
+      <div class="space-y-2 pt-2 border-t border-white/[0.08]">
+        <div class="text-[11px] font-bold uppercase text-[#D4AF37]">Edit Home Screen</div>
+        <label class="flex items-center justify-between text-xs p-2.5 rounded-xl bg-black border border-white/10"><span>Mostra Band & Membri</span><input type="checkbox" id="homeToggleBands" onchange="toggleHomeWidget('showBands', this.checked)" class="accent-[#D4AF37] w-4 h-4" /></label>
+        <label class="flex items-center justify-between text-xs p-2.5 rounded-xl bg-black border border-white/10"><span>Mostra Griglia Riepilogo</span><input type="checkbox" id="homeToggleStats" onchange="toggleHomeWidget('showStats', this.checked)" class="accent-[#D4AF37] w-4 h-4" /></label>
+        <label class="flex items-center justify-between text-xs p-2.5 rounded-xl bg-black border border-white/10"><span>Mostra Note Condivise</span><input type="checkbox" id="homeToggleNotes" onchange="toggleHomeWidget('showNotes', this.checked)" class="accent-[#D4AF37] w-4 h-4" /></label>
+      </div>
+      <div class="space-y-2 pt-2 border-t border-white/[0.08]">
+        <div class="text-[11px] font-bold uppercase text-emerald-400">Backup & Restore Completo JSON</div>
+        <div class="grid grid-cols-2 gap-2">
+          <button type="button" onclick="exportFullBackupJSON()" class="py-2.5 rounded-xl bg-emerald-500/15 border border-emerald-500/35 text-emerald-300 text-xs font-bold">Esporta JSON</button>
+          <label class="py-2.5 rounded-xl bg-cyan-500/15 border border-cyan-500/35 text-cyan-300 text-xs font-bold text-center cursor-pointer">
+            Importa JSON
+            <input type="file" accept="application/json,.json" onchange="importFullBackupJSON(event)" class="hidden" />
+          </label>
+        </div>
+      </div>
+      <button type="button" onclick="shareApp()" class="w-full py-3 rounded-xl bg-gradient-to-r from-[#D4AF37] to-[#F3D98B] text-black text-xs font-extrabold">Share App</button>
+    </div>
+  </div>
+
+  <!-- 3. Band Switcher -->
+  <div id="bandSwitcherModal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-black/80 backdrop-blur-sm p-0 sm:p-4">
+    <div class="w-full sm:max-w-md clinic-card rounded-t-3xl sm:rounded-2xl p-5 space-y-4 max-h-[80vh] flex flex-col">
+      <div class="flex items-center justify-between"><h3 class="text-base font-extrabold text-[#F3D98B]">Seleziona Band</h3><button type="button" onclick="closeModal('bandSwitcherModal')" class="px-2.5 py-1 text-zinc-400">✕</button></div>
+      <div id="bandSwitcherList" class="space-y-2 overflow-y-auto flex-1"></div>
+      <button type="button" onclick="closeModal('bandSwitcherModal'); openBandFormModal(null);" class="w-full py-3 rounded-xl bg-[#D4AF37] text-black text-xs font-extrabold">+ Nuova Band</button>
+    </div>
+  </div>
+
+  <!-- 4. Band Form (Numero Membri + Auto-save typed member) -->
+  <div id="bandFormModal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-black/80 backdrop-blur-sm p-0 sm:p-4">
+    <div class="w-full sm:max-w-lg clinic-card rounded-t-3xl sm:rounded-2xl p-5 space-y-4 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between"><h3 id="bandFormTitle" class="text-base font-extrabold text-[#F3D98B]">Nuova Band</h3><button type="button" onclick="closeModal('bandFormModal')" class="px-2.5 py-1 text-zinc-400">✕</button></div>
+      <form onsubmit="handleBandSubmit(event)" class="space-y-3">
+        <input type="hidden" id="bandEditId" />
+        <div>
+          <label class="block text-[10px] font-bold uppercase text-zinc-400 mb-1">Nome Band</label>
+          <input type="text" id="bandNameInput" required class="w-full rounded-xl bg-black border border-white/10 px-3.5 py-2.5 text-sm text-white" />
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <div>
+            <label class="block text-[10px] font-bold uppercase text-zinc-400 mb-1">Genere</label>
+            <input type="text" id="bandGenreInput" class="w-full rounded-xl bg-black border border-white/10 px-3.5 py-2.5 text-sm text-white" />
+          </div>
+          <div>
+            <label class="block text-[10px] font-bold uppercase text-zinc-400 mb-1">Numero Membri</label>
+            <input type="number" min="1" max="50" id="bandMemberCountInput" class="w-full rounded-xl bg-black border border-white/10 px-3.5 py-2.5 text-sm font-mono text-[#F3D98B]" />
+          </div>
+        </div>
+        <div class="rounded-xl bg-black border border-[#D4AF37]/25 p-3 space-y-2.5">
+          <div class="flex justify-between text-[11px] font-bold uppercase text-[#D4AF37]"><span>Membri & Strumenti</span><span id="draftMembersCountBadge" class="font-mono text-zinc-400">0</span></div>
+          <div id="bandMembersDraftList" class="space-y-1.5 max-h-36 overflow-y-auto"></div>
+          <div class="grid grid-cols-1 sm:grid-cols-[1fr_1fr_auto] gap-1.5 pt-1 border-t border-white/[0.06]">
+            <input type="text" id="newMemberNameInput" placeholder="Nome Membro" class="rounded-lg bg-[#0a0a0c] border border-white/10 px-2.5 py-2 text-xs text-white" />
+            <input type="text" id="newMemberInstInput" placeholder="Strumento" class="rounded-lg bg-[#0a0a0c] border border-white/10 px-2.5 py-2 text-xs text-[#F3D98B]" />
+            <button type="button" onclick="addDraftMember()" class="px-3 py-2 rounded-lg bg-[#D4AF37]/20 border border-[#D4AF37]/40 text-[#F3D98B] text-xs font-bold">+ Add</button>
+          </div>
+        </div>
+        <div class="flex items-center justify-between gap-2 pt-1">
+          <button type="button" id="deleteBandBtn" onclick="deleteActiveBand()" class="hidden px-3.5 py-2.5 rounded-xl bg-rose-500/15 border border-rose-500/35 text-rose-300 text-xs font-bold">Elimina Band</button>
+          <div class="flex gap-2 ml-auto">
+            <button type="button" onclick="closeModal('bandFormModal')" class="px-4 py-2.5 rounded-xl clinic-elevated text-xs font-bold text-zinc-300">Annulla</button>
+            <button type="submit" class="px-5 py-2.5 rounded-xl bg-[#D4AF37] text-black text-xs font-extrabold">Salva</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 5. Generatore di chiavi -->
+  <div id="accessModal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-black/80 backdrop-blur-sm p-0 sm:p-4">
+    <div class="w-full sm:max-w-md clinic-card rounded-t-3xl sm:rounded-2xl p-5 space-y-4">
+      <div class="flex items-center justify-between"><h3 class="text-base font-extrabold text-[#F3D98B]">Generatore di chiavi</h3><button type="button" onclick="closeModal('accessModal')" class="px-2.5 py-1 text-zinc-400">✕</button></div>
+      <div class="flex gap-2">
+        <input type="text" id="accessCodeInput" class="flex-1 rounded-xl bg-black border border-[#D4AF37]/30 px-3 py-2 text-sm font-mono font-bold text-[#F3D98B] uppercase" />
+        <button type="button" onclick="generateAccessCode()" class="px-3 py-2 rounded-xl clinic-elevated text-xs font-bold text-zinc-200">Genera</button>
+        <button type="button" onclick="saveAccessCode()" class="px-3 py-2 rounded-xl bg-[#D4AF37] text-black text-xs font-extrabold">Salva</button>
+      </div>
+      <button type="button" onclick="shareBandInvite()" class="w-full py-3 rounded-xl bg-gradient-to-r from-[#D4AF37] to-[#F3D98B] text-black text-xs font-extrabold">Copia / Condividi Chiave</button>
+    </div>
+  </div>
+
+  <!-- 6. Rehearsal Modal -->
+  <div id="rehearsalModal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-black/80 backdrop-blur-sm p-0 sm:p-4">
+    <div class="w-full sm:max-w-lg clinic-card rounded-t-3xl sm:rounded-2xl p-5 space-y-4">
+      <div class="flex items-center justify-between"><h3 class="text-base font-extrabold text-cyan-400">Prova</h3><button type="button" onclick="closeModal('rehearsalModal')" class="px-2.5 py-1 text-zinc-400">✕</button></div>
+      <form onsubmit="handleRehearsalSubmit(event)" class="space-y-3">
+        <input type="hidden" id="rehEditId" />
+        <select id="rehBandSelect" class="w-full rounded-xl bg-black border border-cyan-500/30 px-3 py-2.5 text-sm font-bold text-white"></select>
+        <div><label class="block text-[10px] font-bold uppercase text-zinc-400 mb-1">Titolo (opzionale)</label><input type="text" id="rehTitleInput" class="w-full rounded-xl bg-black border border-white/10 px-3.5 py-2.5 text-sm text-white" /></div>
+        <div class="grid grid-cols-2 gap-2">
+          <input type="date" id="rehDateInput" required class="w-full rounded-xl bg-black border border-white/10 px-3 py-2.5 text-sm text-white" />
+          <input type="time" id="rehTimeInput" required class="w-full rounded-xl bg-black border border-white/10 px-3 py-2.5 text-sm text-white" />
+        </div>
+        <div><label class="block text-[10px] font-bold uppercase text-zinc-400 mb-1">Luogo</label><input type="text" id="rehLocationInput" class="w-full rounded-xl bg-black border border-white/10 px-3.5 py-2.5 text-sm text-white" /></div>
+        <div><label class="block text-[10px] font-bold uppercase text-zinc-400 mb-1">Note</label><textarea id="rehNotesInput" rows="2" class="w-full rounded-xl bg-black border border-white/10 px-3.5 py-2 text-sm text-white"></textarea></div>
+        <div class="flex gap-2">
+          <button type="button" onclick="closeModal('rehearsalModal')" class="flex-1 py-2.5 rounded-xl clinic-elevated text-xs font-bold text-zinc-300">Annulla</button>
+          <button type="submit" class="flex-1 py-2.5 rounded-xl bg-cyan-500 text-black text-xs font-extrabold">Salva</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 7. Setlist Modal (with Durata, Capotasto, Stato) -->
+  <div id="setlistModal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-black/80 backdrop-blur-sm p-0 sm:p-4">
+    <div class="w-full sm:max-w-lg clinic-card rounded-t-3xl sm:rounded-2xl p-5 space-y-4 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between"><h3 class="text-base font-extrabold text-emerald-400">Brano Scaletta</h3><button type="button" onclick="closeModal('setlistModal')" class="px-2.5 py-1 text-zinc-400">✕</button></div>
+      <form onsubmit="handleSetlistSubmit(event)" class="space-y-3">
+        <input type="hidden" id="setEditId" />
+        <select id="setBandSelect" class="w-full rounded-xl bg-black border border-emerald-500/30 px-3 py-2.5 text-sm font-bold text-white"></select>
+        <div><label class="block text-[10px] font-bold uppercase text-zinc-400 mb-1">Titolo (opzionale)</label><input type="text" id="setTitleInput" class="w-full rounded-xl bg-black border border-white/10 px-3.5 py-2.5 text-sm text-white" /></div>
+        <div class="grid grid-cols-3 gap-2">
+          <div><label class="block text-[10px] font-bold uppercase text-zinc-400 mb-1">Tonalità</label><input type="text" id="setKeyInput" class="w-full rounded-xl bg-black border border-white/10 px-3 py-2 text-sm font-mono text-white" /></div>
+          <div><label class="block text-[10px] font-bold uppercase text-zinc-400 mb-1">BPM</label><input type="number" id="setBpmInput" class="w-full rounded-xl bg-black border border-white/10 px-3 py-2 text-sm font-mono text-white" /></div>
+          <div><label class="block text-[10px] font-bold uppercase text-zinc-400 mb-1">Durata (min)</label><input type="number" step="0.5" min="0" id="setDurInput" class="w-full rounded-xl bg-black border border-white/10 px-3 py-2 text-sm font-mono text-[#F3D98B]" /></div>
+        </div>
+        <div class="grid grid-cols-3 gap-2">
+          <div><label class="block text-[10px] font-bold uppercase text-zinc-400 mb-1">Capotasto</label><input type="text" id="setCapoInput" class="w-full rounded-xl bg-black border border-white/10 px-3 py-2 text-sm font-mono text-white" /></div>
+          <div>
+            <label class="block text-[10px] font-bold uppercase text-zinc-400 mb-1">Stato</label>
+            <select id="setStatusInput" class="w-full rounded-xl bg-black border border-white/10 px-2 py-2 text-xs font-bold text-white">
+              <option value="pronto">Pronto</option>
+              <option value="ripassare">Da ripassare</option>
+              <option value="nuovo">Nuovo</option>
+            </select>
+          </div>
+          <div><label class="block text-[10px] font-bold uppercase text-zinc-400 mb-1">Data</label><input type="date" id="setDateInput" class="w-full rounded-xl bg-black border border-white/10 px-2 py-2 text-xs text-white" /></div>
+        </div>
+        <div><label class="block text-[10px] font-bold uppercase text-zinc-400 mb-1">Note</label><textarea id="setNotesInput" rows="2" class="w-full rounded-xl bg-black border border-white/10 px-3.5 py-2 text-sm text-white"></textarea></div>
+        <div class="flex gap-2">
+          <button type="button" onclick="closeModal('setlistModal')" class="flex-1 py-2.5 rounded-xl clinic-elevated text-xs font-bold text-zinc-300">Annulla</button>
+          <button type="submit" class="flex-1 py-2.5 rounded-xl bg-emerald-500 text-black text-xs font-extrabold">Salva</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 8. Live Event Modal (with Spese €) -->
+  <div id="eventModal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-black/80 backdrop-blur-sm p-0 sm:p-4">
+    <div class="w-full sm:max-w-lg clinic-card rounded-t-3xl sm:rounded-2xl p-5 space-y-4 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between"><h3 class="text-base font-extrabold text-teal-400">Evento Live</h3><button type="button" onclick="closeModal('eventModal')" class="px-2.5 py-1 text-zinc-400">✕</button></div>
+      <form onsubmit="handleEventSubmit(event)" class="space-y-3">
+        <input type="hidden" id="evEditId" />
+        <select id="evBandSelect" onchange="syncEvBandName()" class="w-full rounded-xl bg-black border border-teal-500/30 px-3 py-2.5 text-sm font-bold text-white"></select>
+        <div><label class="block text-[10px] font-bold uppercase text-zinc-400 mb-1">Nome Band</label><input type="text" id="evBandInput" class="w-full rounded-xl bg-black border border-white/10 px-3.5 py-2.5 text-sm text-white" /></div>
+        <div><label class="block text-[10px] font-bold uppercase text-zinc-400 mb-1">Locale / Titolo (opzionale)</label><input type="text" id="evVenueInput" class="w-full rounded-xl bg-black border border-white/10 px-3.5 py-2.5 text-sm text-white" /></div>
+        <div class="grid grid-cols-2 gap-2">
+          <input type="date" id="evDateInput" required class="w-full rounded-xl bg-black border border-white/10 px-3 py-2.5 text-sm text-white" />
+          <input type="time" id="evTimeInput" required class="w-full rounded-xl bg-black border border-white/10 px-3 py-2.5 text-sm text-white" />
+        </div>
+        <div><label class="block text-[10px] font-bold uppercase text-zinc-400 mb-1">Luogo</label><input type="text" id="evLocationInput" class="w-full rounded-xl bg-black border border-white/10 px-3.5 py-2.5 text-sm text-white" /></div>
+        <div class="grid grid-cols-2 gap-2">
+          <div><label class="block text-[10px] font-bold uppercase text-zinc-400 mb-1">Cachet (€)</label><input type="number" step="0.01" min="0" id="evCachetInput" class="w-full rounded-xl bg-black border border-white/10 px-3.5 py-2.5 text-sm font-mono text-emerald-300" /></div>
+          <div><label class="block text-[10px] font-bold uppercase text-zinc-400 mb-1">Spese (€)</label><input type="number" step="0.01" min="0" id="evExpensesInput" class="w-full rounded-xl bg-black border border-white/10 px-3.5 py-2.5 text-sm font-mono text-rose-300" /></div>
+        </div>
+        <div><label class="block text-[10px] font-bold uppercase text-zinc-400 mb-1">Note</label><textarea id="evNotesInput" rows="2" class="w-full rounded-xl bg-black border border-white/10 px-3.5 py-2 text-sm text-white"></textarea></div>
+        <div class="flex gap-2">
+          <button type="button" onclick="closeModal('eventModal')" class="flex-1 py-2.5 rounded-xl clinic-elevated text-xs font-bold text-zinc-300">Annulla</button>
+          <button type="submit" class="flex-1 py-2.5 rounded-xl bg-teal-500 text-black text-xs font-extrabold">Salva</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 9. Original Modal -->
+  <div id="originalModal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-black/80 backdrop-blur-sm p-0 sm:p-4">
+    <div class="w-full sm:max-w-lg clinic-card rounded-t-3xl sm:rounded-2xl p-5 space-y-4">
+      <div class="flex items-center justify-between"><h3 class="text-base font-extrabold text-rose-400">Brano Inedito</h3><button type="button" onclick="closeModal('originalModal')" class="px-2.5 py-1 text-zinc-400">✕</button></div>
+      <form onsubmit="handleOriginalSubmit(event)" class="space-y-3">
+        <input type="hidden" id="origEditId" />
+        <div><label class="block text-[10px] font-bold uppercase text-zinc-400 mb-1">Band / Artista</label><input type="text" id="origArtistInput" class="w-full rounded-xl bg-black border border-white/10 px-3.5 py-2.5 text-sm text-white" /></div>
+        <div><label class="block text-[10px] font-bold uppercase text-zinc-400 mb-1">Titolo (opzionale)</label><input type="text" id="origTitleInput" class="w-full rounded-xl bg-black border border-white/10 px-3.5 py-2.5 text-sm text-white" /></div>
+        <div class="grid grid-cols-3 gap-2">
+          <div><label class="block text-[10px] font-bold uppercase text-zinc-400 mb-1">Tonalità</label><input type="text" id="origKeyInput" class="w-full rounded-xl bg-black border border-white/10 px-3 py-2 text-sm font-mono text-white" /></div>
+          <div><label class="block text-[10px] font-bold uppercase text-zinc-400 mb-1">BPM</label><input type="number" id="origBpmInput" class="w-full rounded-xl bg-black border border-white/10 px-3 py-2 text-sm font-mono text-white" /></div>
+          <div><label class="block text-[10px] font-bold uppercase text-zinc-400 mb-1">Tempo</label><select id="origTimeSigInput" class="w-full rounded-xl bg-black border border-white/10 px-2.5 py-2 text-sm font-mono text-white"><option value="4/4">4/4</option><option value="3/4">3/4</option><option value="2/4">2/4</option><option value="6/8">6/8</option><option value="5/4">5/4</option><option value="7/8">7/8</option><option value="12/8">12/8</option></select></div>
+        </div>
+        <div class="flex gap-2">
+          <button type="button" onclick="closeModal('originalModal')" class="flex-1 py-2.5 rounded-xl clinic-elevated text-xs font-bold text-zinc-300">Annulla</button>
+          <button type="submit" class="flex-1 py-2.5 rounded-xl bg-rose-500 text-white text-xs font-extrabold">Salva</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 10. Personal Appointment Modal -->
+  <div id="apptModal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-black/80 backdrop-blur-sm p-0 sm:p-4">
+    <div class="w-full sm:max-w-md clinic-card rounded-t-3xl sm:rounded-2xl p-5 space-y-4">
+      <div class="flex items-center justify-between"><h3 class="text-base font-extrabold text-teal-300">Appuntamento Personale</h3><button type="button" onclick="closeModal('apptModal')" class="px-2.5 py-1 text-zinc-400">✕</button></div>
+      <form onsubmit="handleApptSubmit(event)" class="space-y-3">
+        <input type="hidden" id="apptEditId" />
+        <select id="apptBandSelect" class="w-full rounded-xl bg-black border border-teal-500/30 px-3 py-2.5 text-sm font-bold text-white"></select>
+        <div><label class="block text-[10px] font-bold uppercase text-zinc-400 mb-1">Nome Band</label><input type="text" id="apptBandInput" class="w-full rounded-xl bg-black border border-white/10 px-3.5 py-2.5 text-sm text-white" /></div>
+        <div class="grid grid-cols-2 gap-2">
+          <input type="date" id="apptDateInput" required class="w-full rounded-xl bg-black border border-white/10 px-3 py-2.5 text-sm text-white" />
+          <input type="time" id="apptTimeInput" required class="w-full rounded-xl bg-black border border-white/10 px-3 py-2.5 text-sm text-white" />
+        </div>
+        <div><label class="block text-[10px] font-bold uppercase text-zinc-400 mb-1">Ora / Luogo</label><input type="text" id="apptLocationInput" class="w-full rounded-xl bg-black border border-white/10 px-3.5 py-2.5 text-sm text-white" /></div>
+        <div><label class="block text-[10px] font-bold uppercase text-zinc-400 mb-1">Note</label><textarea id="apptNotesInput" rows="2" class="w-full rounded-xl bg-black border border-white/10 px-3.5 py-2 text-sm text-white"></textarea></div>
+        <div class="flex gap-2">
+          <button type="button" onclick="closeModal('apptModal')" class="flex-1 py-2.5 rounded-xl clinic-elevated text-xs font-bold text-zinc-300">Annulla</button>
+          <button type="submit" class="flex-1 py-2.5 rounded-xl bg-teal-500 text-black text-xs font-extrabold">Salva</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 11. Import SC-EVT Modal WITH PREVIEW CONFIRMATION -->
+  <div id="importEventModal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-black/80 backdrop-blur-sm p-0 sm:p-4">
+    <div class="w-full sm:max-w-md clinic-card rounded-t-3xl sm:rounded-2xl p-5 space-y-4">
+      <div class="flex items-center justify-between"><h3 class="text-base font-extrabold text-teal-300">Importa Evento (SC-EVT)</h3><button type="button" onclick="closeModal('importEventModal')" class="px-2.5 py-1 text-zinc-400">✕</button></div>
+      <textarea id="importEvtInput" rows="3" oninput="previewImportEvent()" placeholder="Incolla stringa SC-EVT:..." class="w-full rounded-xl bg-black border border-teal-500/30 px-3 py-2 text-xs font-mono text-white"></textarea>
+      <div id="importEvtPreview" class="hidden rounded-xl bg-black border border-[#D4AF37]/35 p-3 text-xs space-y-1"></div>
+      <button type="button" onclick="confirmImportEvent()" class="w-full py-3 rounded-xl bg-teal-500 text-black text-xs font-extrabold">Conferma e Importa in Appuntamenti</button>
+    </div>
+  </div>
+
+  <!-- 12. Wishlist Modal -->
+  <div id="wishlistModal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-black/80 backdrop-blur-sm p-0 sm:p-4">
+    <div class="w-full sm:max-w-md clinic-card rounded-t-3xl sm:rounded-2xl p-5 space-y-4">
+      <div class="flex items-center justify-between"><h3 class="text-base font-extrabold text-[#F3D98B]">Wishlist</h3><button type="button" onclick="closeModal('wishlistModal')" class="px-2.5 py-1 text-zinc-400">✕</button></div>
+      <form onsubmit="handleWishlistSubmit(event)" class="space-y-3">
+        <input type="hidden" id="wlEditId" />
+        <div><label class="block text-[10px] font-bold uppercase text-zinc-400 mb-1">Oggetto (opzionale)</label><input type="text" id="wlNameInput" class="w-full rounded-xl bg-black border border-white/10 px-3.5 py-2.5 text-sm text-white" /></div>
+        <div class="grid grid-cols-2 gap-2">
+          <div><label class="block text-[10px] font-bold uppercase text-zinc-400 mb-1">Prezzo (€)</label><input type="number" step="0.01" min="0" id="wlPriceInput" class="w-full rounded-xl bg-black border border-white/10 px-3.5 py-2.5 text-sm font-mono text-[#F3D98B]" /></div>
+          <div><label class="block text-[10px] font-bold uppercase text-zinc-400 mb-1">Link</label><input type="url" id="wlLinkInput" class="w-full rounded-xl bg-black border border-white/10 px-3.5 py-2.5 text-sm text-sky-300" /></div>
+        </div>
+        <div class="flex gap-2">
+          <button type="button" onclick="closeModal('wishlistModal')" class="flex-1 py-2.5 rounded-xl clinic-elevated text-xs font-bold text-zinc-300">Annulla</button>
+          <button type="submit" class="flex-1 py-2.5 rounded-xl bg-[#D4AF37] text-black text-xs font-extrabold">Salva</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 13. Personal Note Modal -->
+  <div id="personalNoteModal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-black/80 backdrop-blur-sm p-0 sm:p-4">
+    <div class="w-full sm:max-w-lg clinic-card rounded-t-3xl sm:rounded-2xl p-5 space-y-4">
+      <div class="flex items-center justify-between"><h3 class="text-base font-extrabold text-slate-200">Nota Personale</h3><button type="button" onclick="closeModal('personalNoteModal')" class="px-2.5 py-1 text-zinc-400">✕</button></div>
+      <form onsubmit="handlePersonalNoteSubmit(event)" class="space-y-3">
+        <input type="hidden" id="pnEditId" />
+        <div><label class="block text-[10px] font-bold uppercase text-zinc-400 mb-1">Titolo (opzionale)</label><input type="text" id="pnTitleInput" class="w-full rounded-xl bg-black border border-white/10 px-3.5 py-2.5 text-sm text-white" /></div>
+        <div><label class="block text-[10px] font-bold uppercase text-zinc-400 mb-1">Appunto</label><textarea id="pnBodyInput" rows="4" class="w-full rounded-xl bg-black border border-white/10 px-3.5 py-2.5 text-sm text-white"></textarea></div>
+        <div class="flex gap-2">
+          <button type="button" onclick="closeModal('personalNoteModal')" class="flex-1 py-2.5 rounded-xl clinic-elevated text-xs font-bold text-zinc-300">Annulla</button>
+          <button type="submit" class="flex-1 py-2.5 rounded-xl bg-slate-500 text-white text-xs font-extrabold">Salva</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" class="fixed top-16 left-1/2 -translate-x-1/2 z-[90] hidden pointer-events-none">
+    <div id="toastMsg" class="px-4 py-2 rounded-xl bg-zinc-900 border border-[#D4AF37]/40 text-xs font-bold text-[#F3D98B] shadow-2xl"></div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- APPLICATION LOGIC                                                     -->
+  <!-- ===================================================================== -->
+  <script>
+    const STORAGE_KEY = 'song_clinic_os_v3';
+    const CHAT_LOCAL_KEY = 'song_clinic_chat_v3_';
+    const TIME_SIGS = ['4/4', '3/4', '2/4', '6/8', '5/4', '7/8', '12/8'];
+    const BLOCK_LABELS = ['Intro', 'Verse / Strofa', 'Pre-Chorus', 'Chorus / Ritornello', 'Break', 'Special', 'Bridge', 'Solo', 'Outro'];
+
+    let bandMembersDraft = [];
+    let confirmDeleteOrigId = null;
+    let confirmDeleteTimer = null;
+    let stageIndex = 0;
+    let wakeLock = null;
+    let authTab = 'login';
+    let earnFilterMonth = new Date().getMonth() + 1;
+    let earnFilterYear = new Date().getFullYear();
+    let earnFilterBand = 'ALL';
+    let pendingImportObj = null;
+    let calCursor = {
+      prove: { y: new Date().getFullYear(), m: new Date().getMonth() },
+      scaletta: { y: new Date().getFullYear(), m: new Date().getMonth() },
+      live: { y: new Date().getFullYear(), m: new Date().getMonth() },
+      appt: { y: new Date().getFullYear(), m: new Date().getMonth() },
+    };
+
+    const I18N = {
+      it: {
+        navHome: 'Home', navRehearsals: 'Prove', navSetlist: 'Scaletta', navLive: 'Live', navOriginals: 'Inediti', navChat: 'Chat', navPersonal: 'Personale',
+        btnNewBand: 'Nuova Band', btnEdit: 'Modifica', lblYourBands: 'Le tue Band', lblMembersRoster: 'Membri & Strumenti', btnManageMembers: 'Gestisci Membri',
+        sharedNotesTitle: 'Note Condivise Band', autoSave: 'Salvataggio automatico',
+        lblBand: 'Band:', allBands: 'Tutte le band', viewList: 'Lista', viewCal: 'Calendario',
+        btnNewRehearsal: 'Nuova Prova', btnStageMode: 'Modalità Stage', btnAddSong: 'Aggiungi', btnNewEvent: 'Nuovo Evento', btnNewOriginal: 'Nuovo Brano',
+        chatLocal: 'Chat Locale', chatTitle: 'Chat Band', privBadge: 'Zona Privata', privTitle: 'Area Personale',
+        earningsTitle: 'Contatore Cachet & Netto Reale', lblSelectMonth: 'Mese', lblSelectYear: 'Anno',
+        apptTitle: 'Appuntamenti Personali', wishTitle: 'Lista dei Desideri', personalNotesTitle: 'Appunti Personali',
+        settingsTitle: 'Impostazioni', lblLang: 'Lingua', lblTheme: 'Tema',
+      },
+      en: {
+        navHome: 'Home', navRehearsals: 'Rehearsals', navSetlist: 'Setlist', navLive: 'Live', navOriginals: 'Originals', navChat: 'Chat', navPersonal: 'Personal',
+        btnNewBand: 'New Band', btnEdit: 'Edit', lblYourBands: 'Your Bands', lblMembersRoster: 'Members & Instruments', btnManageMembers: 'Manage Members',
+        sharedNotesTitle: 'Shared Band Notes', autoSave: 'Auto-save',
+        lblBand: 'Band:', allBands: 'All bands', viewList: 'List', viewCal: 'Calendar',
+        btnNewRehearsal: 'New Rehearsal', btnStageMode: 'Stage Mode', btnAddSong: 'Add', btnNewEvent: 'New Event', btnNewOriginal: 'New Song',
+        chatLocal: 'Local Chat', chatTitle: 'Band Chat', privBadge: 'Private Area', privTitle: 'Personal Area',
+        earningsTitle: 'Earnings & Net Counter', lblSelectMonth: 'Month', lblSelectYear: 'Year',
+        apptTitle: 'Personal Appointments', wishTitle: 'Wishlist', personalNotesTitle: 'Personal Notes',
+        settingsTitle: 'Settings', lblLang: 'Language', lblTheme: 'Theme',
+      },
+      es: {
+        navHome: 'Inicio', navRehearsals: 'Ensayos', navSetlist: 'Setlist', navLive: 'Live', navOriginals: 'Originales', navChat: 'Chat', navPersonal: 'Personal',
+        btnNewBand: 'Nueva Banda', btnEdit: 'Editar', lblYourBands: 'Tus Bandas', lblMembersRoster: 'Miembros e Instrumentos', btnManageMembers: 'Gestionar Miembros',
+        sharedNotesTitle: 'Notas Compartidas', autoSave: 'Auto-guardado',
+        lblBand: 'Banda:', allBands: 'Todas las bandas', viewList: 'Lista', viewCal: 'Calendario',
+        btnNewRehearsal: 'Nuevo Ensayo', btnStageMode: 'Modo Stage', btnAddSong: 'Añadir', btnNewEvent: 'Nuevo Evento', btnNewOriginal: 'Nuevo Tema',
+        chatLocal: 'Chat Local', chatTitle: 'Chat Banda', privBadge: 'Zona Privada', privTitle: 'Área Personal',
+        earningsTitle: 'Contador de Caché y Neto', lblSelectMonth: 'Mes', lblSelectYear: 'Año',
+        apptTitle: 'Citas Personales', wishTitle: 'Lista de Deseos', personalNotesTitle: 'Notas Personales',
+        settingsTitle: 'Ajustes', lblLang: 'Idioma', lblTheme: 'Tema',
+      },
+    };
+
+    function defaultState() {
+      return {
+        lang: 'it',
+        theme: 'dark',
+        activeTab: 'home',
+        activeBandId: null,
+        activeOriginalId: null,
+        chatDisplayName: '',
+        setlistBufferMin: 1,
+        profile: { name: '', instrument: '', email: '' },
+        homeWidgets: { showBands: true, showStats: true, showNotes: true },
+        filters: { prove: 'ALL', scaletta: 'ALL', live: 'ALL', appt: 'ALL' },
+        views: { prove: 'list', scaletta: 'list', live: 'list', appt: 'list' },
+        bands: [],
+        events: [],
+        appointments: [],
+        wishlist: [],
+        personalNotes: [],
+      };
+    }
+
+    let state = (() => {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? { ...defaultState(), ...JSON.parse(raw) } : defaultState();
+      } catch {
+        return defaultState();
+      }
+    })();
+
+    function saveState() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {} }
+    function uid(p = 'id') { return `${p}_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`; }
+    function esc(s) { return s == null ? '' : String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+    function t(k) { return I18N[state.lang]?.[k] || I18N.it[k] || k; }
+    function fmtEur(n) { return `€ ${Number(n || 0).toLocaleString('it-IT', { minimumFractionDigits: 0, maximumFractionDigits: 2 })}`; }
+    function fmtDate(iso) {
+      if (!iso) return '—';
+      const [y, m, d] = iso.split('-').map(Number);
+      const dt = new Date(y, m - 1, d);
+      return isNaN(dt) ? iso : dt.toLocaleDateString(state.lang === 'en' ? 'en-US' : state.lang === 'es' ? 'es-ES' : 'it-IT', { weekday: 'short', day: 'numeric', month: 'short' });
+    }
+    function randCode() {
+      const c = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+      let o = 'SC-'; for (let i = 0; i < 4; i++) o += c[Math.floor(Math.random() * c.length)];
+      return o;
+    }
+    function activeBand() {
+      if (!state.bands.length) return null;
+      let b = state.bands.find((x) => x.id === state.activeBandId);
+      if (!b) { b = state.bands[0]; state.activeBandId = b.id; }
+      return b;
+    }
+    function toast(msg) {
+      const el = document.getElementById('toast');
+      document.getElementById('toastMsg').textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(window.__tt);
+      window.__tt = setTimeout(() => el.classList.add('hidden'), 2400);
+    }
+    async function shareText(title, text) {
+      if (navigator.share) { try { await navigator.share({ title, text }); return; } catch {} }
+      const ta = document.createElement('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); toast('Copiato negli appunti!'); } catch {}
+      document.body.removeChild(ta);
+    }
+
+    // THEME & LANGUAGE
+    function applyTheme() {
+      const html = document.documentElement;
+      let eff = state.theme;
+      if (eff === 'auto') eff = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+      html.classList.toggle('light', eff === 'light');
+      html.classList.toggle('dark', eff !== 'light');
+      const sel = document.getElementById('settingsThemeSelect');
+      if (sel) sel.value = state.theme;
+    }
+    function setTheme(m) { state.theme = m; saveState(); applyTheme(); }
+    function setLanguage(l) { state.lang = l; document.documentElement.lang = l; saveState(); applyI18n(); renderAll(); }
+    function applyI18n() {
+      document.querySelectorAll('[data-i18n]').forEach((el) => { const k = el.getAttribute('data-i18n'); if (I18N[state.lang]?.[k]) el.textContent = I18N[state.lang][k]; });
+      const ls = document.getElementById('settingsLangSelect'); if (ls) ls.value = state.lang;
+    }
+
+    // BACKUP & RESTORE JSON
+    function exportFullBackupJSON() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `SONG-CLINIC_Backup_${new Date().toISOString().slice(0,10)}.json`;
+      a.click();
+      toast('Backup JSON esportato!');
+    }
+    function importFullBackupJSON(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          if (typeof parsed !== 'object' || !parsed) throw new Error('Invalid JSON');
+          state = { ...defaultState(), ...parsed };
+          saveState();
+          applyTheme();
+          applyI18n();
+          renderAll();
+          closeModal('settingsModal');
+          toast('Backup ripristinato con successo!');
+        } catch {
+          toast('File JSON non valido');
+        }
+      };
+      reader.readAsText(file);
+      event.target.value = '';
+    }
+
+    // MODALS & NAV
+    function openModal(id) { const e = document.getElementById(id); if (e) { e.classList.remove('hidden'); e.classList.add('flex'); } }
+    function closeModal(id) { const e = document.getElementById(id); if (e) { e.classList.add('hidden'); e.classList.remove('flex'); } }
+    document.addEventListener('click', (e) => { if (e.target.id && e.target.id.endsWith('Modal')) closeModal(e.target.id); });
+
+    function switchTab(tab) { state.activeTab = tab; saveState(); renderAll(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+    function setFilterBand(sec, val) { state.filters[sec] = val; saveState(); renderAll(); }
+    function setSectionView(sec, mode) { state.views[sec] = mode; saveState(); renderAll(); }
+
+    function populateBandFilter(elId, currentVal) {
+      const el = document.getElementById(elId); if (!el) return;
+      el.innerHTML = `<option value="ALL">${t('allBands')}</option>` + state.bands.map((b) => `<option value="${b.id}" ${currentVal === b.id ? 'selected' : ''}>${esc(b.name)}</option>`).join('');
+    }
+    function populateBandSelectModal(elId, selectedId) {
+      const el = document.getElementById(elId); if (!el) return;
+      el.innerHTML = `<option value="">${t('allBands')} / —</option>` + state.bands.map((b) => `<option value="${b.id}" ${selectedId === b.id ? 'selected' : ''}>${esc(b.name)}</option>`).join('');
+    }
+
+    // PROFILE & SETTINGS
+    function openProfileModal() {
+      document.getElementById('profMemberName').value = state.profile.name || '';
+      document.getElementById('profMemberInst').value = state.profile.instrument || '';
+      document.getElementById('authEmailInput').value = state.profile.email || '';
+      document.getElementById('authStatusMsg').classList.add('hidden');
+      openModal('profileModal');
+    }
+    function saveProfileIdentity() {
+      state.profile.name = document.getElementById('profMemberName').value.trim();
+      state.profile.instrument = document.getElementById('profMemberInst').value.trim();
+      if (state.profile.name) state.chatDisplayName = state.profile.instrument ? `${state.profile.name} • ${state.profile.instrument}` : state.profile.name;
+      saveState(); toast('Profilo salvato'); renderAll();
+    }
+    function setAuthTab(m) {
+      authTab = m;
+      ['login', 'register', 'recover'].forEach((k) => {
+        const b = document.getElementById(`authTab${k.charAt(0).toUpperCase() + k.slice(1)}`);
+        if (b) b.className = `py-1.5 rounded-lg text-[11px] font-bold ${m === k ? 'bg-[#D4AF37] text-black' : 'text-zinc-400'}`;
+      });
+      document.getElementById('authPassInput').classList.toggle('hidden', m === 'recover');
+      document.getElementById('authSubmitBtn').textContent = m === 'login' ? 'Accedi' : m === 'register' ? 'Registrati' : 'Invia Recupero Password';
+    }
+    function handleAuthSubmit(e) {
+      e.preventDefault();
+      const email = document.getElementById('authEmailInput').value.trim();
+      state.profile.email = email; saveState();
+      const msg = document.getElementById('authStatusMsg');
+      msg.classList.remove('hidden');
+      msg.textContent = authTab === 'recover' ? `Link di recupero inviato a ${email}` : (authTab === 'register' ? 'Account registrato in locale!' : 'Accesso effettuato!');
+    }
+
+    function openSettingsModal() {
+      document.getElementById('settingsLangSelect').value = state.lang;
+      document.getElementById('settingsThemeSelect').value = state.theme;
+      document.getElementById('homeToggleBands').checked = state.homeWidgets.showBands;
+      document.getElementById('homeToggleStats').checked = state.homeWidgets.showStats;
+      document.getElementById('homeToggleNotes').checked = state.homeWidgets.showNotes;
+      openModal('settingsModal');
+    }
+    function toggleHomeWidget(key, val) { state.homeWidgets[key] = val; saveState(); renderHome(); }
+    function shareApp() { shareText('SONG - CLINIC', 'SONG - CLINIC — App all-in-one per musicisti e band.'); }
+
+    // BANDS
+    function switchBand(id) { state.activeBandId = id; saveState(); closeModal('bandSwitcherModal'); renderAll(); }
+    function openBandSwitcherModal() {
+      document.getElementById('bandSwitcherList').innerHTML = state.bands.map((b) => `
+        <button type="button" onclick="switchBand('${b.id}')" class="w-full p-3 rounded-xl border text-left flex items-center justify-between ${b.id === state.activeBandId ? 'bg-[#D4AF37]/15 border-[#D4AF37]/45 text-white' : 'bg-black border-white/10 text-zinc-300'}">
+          <span class="text-sm font-bold truncate">${esc(b.name)}</span>
+          <span class="text-[10px] font-mono text-[#F3D98B]">${esc(b.accessCode || '')}</span>
+        </button>`).join('') || `<div class="text-xs text-zinc-500 text-center py-4">Nessuna band</div>`;
+      openModal('bandSwitcherModal');
+    }
+    function renderBandMembersDraft() {
+      document.getElementById('draftMembersCountBadge').textContent = String(bandMembersDraft.length);
+      document.getElementById('bandMembersDraftList').innerHTML = bandMembersDraft.map((m, i) => `
+        <div class="flex items-center justify-between px-2.5 py-1.5 rounded-lg bg-[#0a0a0c] border border-white/10 text-xs">
+          <span class="truncate"><b class="text-white">${esc(m.name)}</b>${m.instrument ? ` <span class="text-[#F3D98B]">• ${esc(m.instrument)}</span>` : ''}</span>
+          <button type="button" onclick="bandMembersDraft.splice(${i},1);renderBandMembersDraft()" class="text-zinc-500 hover:text-rose-400">✕</button>
+        </div>`).join('');
+    }
+    function addDraftMember() {
+      const n = document.getElementById('newMemberNameInput').value.trim();
+      const inst = document.getElementById('newMemberInstInput').value.trim();
+      if (!n) return;
+      bandMembersDraft.push({ id: uid('m'), name: n, instrument: inst });
+      document.getElementById('newMemberNameInput').value = '';
+      document.getElementById('newMemberInstInput').value = '';
+      renderBandMembersDraft();
+    }
+    function openBandFormModal(id) {
+      document.getElementById('bandEditId').value = id || '';
+      document.getElementById('newMemberNameInput').value = '';
+      document.getElementById('newMemberInstInput').value = '';
+      const del = document.getElementById('deleteBandBtn');
+      if (id) {
+        const b = state.bands.find((x) => x.id === id);
+        document.getElementById('bandFormTitle').textContent = 'Modifica Band';
+        document.getElementById('bandNameInput').value = b.name;
+        document.getElementById('bandGenreInput').value = b.genre || '';
+        document.getElementById('bandMemberCountInput').value = b.memberCount || '';
+        bandMembersDraft = (b.members || []).map((m) => ({ ...m }));
+        del.classList.remove('hidden');
+      } else {
+        document.getElementById('bandFormTitle').textContent = 'Nuova Band';
+        document.getElementById('bandNameInput').value = '';
+        document.getElementById('bandGenreInput').value = '';
+        document.getElementById('bandMemberCountInput').value = '';
+        bandMembersDraft = [];
+        del.classList.add('hidden');
+      }
+      renderBandMembersDraft();
+      openModal('bandFormModal');
+    }
+    function handleBandSubmit(e) {
+      e.preventDefault();
+      const pendingName = document.getElementById('newMemberNameInput').value.trim();
+      const pendingInst = document.getElementById('newMemberInstInput').value.trim();
+      if (pendingName) bandMembersDraft.push({ id: uid('m'), name: pendingName, instrument: pendingInst });
+      const id = document.getElementById('bandEditId').value;
+      const mc = parseInt(document.getElementById('bandMemberCountInput').value, 10) || 0;
+      const data = {
+        name: document.getElementById('bandNameInput').value.trim(),
+        genre: document.getElementById('bandGenreInput').value.trim(),
+        memberCount: Math.max(mc, bandMembersDraft.length),
+        members: bandMembersDraft,
+      };
+      if (id) Object.assign(state.bands.find((x) => x.id === id), data);
+      else {
+        const nb = { id: uid('b'), ...data, accessCode: randCode(), notes: '', rehearsals: [], setlist: [], originals: [] };
+        state.bands.push(nb); state.activeBandId = nb.id;
+      }
+      saveState(); closeModal('bandFormModal'); renderAll();
+    }
+    function deleteActiveBand() {
+      const b = activeBand(); if (!b) return;
+      state.bands = state.bands.filter((x) => x.id !== b.id);
+      state.activeBandId = state.bands[0]?.id || null;
+      saveState(); closeModal('bandFormModal'); renderAll();
+    }
+    function saveBandNotes(v) { const b = activeBand(); if (b) { b.notes = v; saveState(); } }
+    function openAccessModal() {
+      const b = activeBand(); if (!b) { toast('Crea prima una band'); return; }
+      document.getElementById('accessCodeInput').value = b.accessCode || randCode();
+      openModal('accessModal');
+    }
+    function generateAccessCode() { document.getElementById('accessCodeInput').value = randCode(); }
+    function saveAccessCode() {
+      const b = activeBand(); if (!b) return;
+      const v = document.getElementById('accessCodeInput').value.trim().toUpperCase();
+      if (v) { b.accessCode = v; saveState(); renderAll(); toast(v); }
+    }
+    function shareBandInvite() { const b = activeBand(); if (b) shareText(b.name, `SONG - CLINIC\nBand: ${b.name}\nChiave: ${b.accessCode}`); }
+
+    // MINI CALENDAR
+    function renderMiniCalendar(wrapId, secKey, datesSet, onDateClickName) {
+      const wrap = document.getElementById(wrapId); if (!wrap) return;
+      const cur = calCursor[secKey];
+      const loc = state.lang === 'en' ? 'en-US' : state.lang === 'es' ? 'es-ES' : 'it-IT';
+      const label = new Date(cur.y, cur.m, 1).toLocaleDateString(loc, { month: 'long', year: 'numeric' });
+      const firstDay = (new Date(cur.y, cur.m, 1).getDay() + 6) % 7;
+      const days = new Date(cur.y, cur.m + 1, 0).getDate();
+      let cells = '';
+      for (let i = 0; i < firstDay; i++) cells += `<div class="h-9"></div>`;
+      for (let d = 1; d <= days; d++) {
+        const iso = `${cur.y}-${String(cur.m + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+        const has = datesSet.has(iso);
+        cells += `<button type="button" onclick="${onDateClickName}('${iso}')" class="h-9 rounded-lg border text-xs font-mono font-bold flex items-center justify-center ${has ? 'bg-[#D4AF37]/25 border-[#D4AF37] text-[#F3D98B]' : 'bg-black border-white/[0.06] text-zinc-400'}">${d}</button>`;
+      }
+      wrap.innerHTML = `
+        <div class="flex items-center justify-between">
+          <button type="button" onclick="shiftCal('${secKey}',-1)" class="px-2.5 py-1 rounded-lg clinic-elevated text-xs font-bold">←</button>
+          <span class="text-xs sm:text-sm font-extrabold capitalize text-white">${label}</span>
+          <button type="button" onclick="shiftCal('${secKey}',1)" class="px-2.5 py-1 rounded-lg clinic-elevated text-xs font-bold">→</button>
+        </div>
+        <div class="grid grid-cols-7 gap-1 text-center text-[10px] font-bold text-zinc-500"><span>L</span><span>M</span><span>M</span><span>G</span><span>V</span><span>S</span><span>D</span></div>
+        <div class="grid grid-cols-7 gap-1">${cells}</div>`;
+    }
+    function shiftCal(sec, d) {
+      calCursor[sec].m += d;
+      if (calCursor[sec].m < 0) { calCursor[sec].m = 11; calCursor[sec].y--; }
+      if (calCursor[sec].m > 11) { calCursor[sec].m = 0; calCursor[sec].y++; }
+      renderAll();
+    }
+
+    // PROVE + RSVP
+    function findRehearsal(id) {
+      for (const b of state.bands) { const item = (b.rehearsals || []).find((r) => r.id === id); if (item) return { band: b, item }; }
+      return null;
+    }
+    function openRehearsalModal(id, prefillDate) {
+      populateBandSelectModal('rehBandSelect', activeBand()?.id || '');
+      document.getElementById('rehEditId').value = id || '';
+      if (id) {
+        const f = findRehearsal(id);
+        if (f) {
+          document.getElementById('rehBandSelect').value = f.band.id;
+          document.getElementById('rehTitleInput').value = f.item.title || '';
+          document.getElementById('rehDateInput').value = f.item.date || '';
+          document.getElementById('rehTimeInput').value = f.item.time || '20:30';
+          document.getElementById('rehLocationInput').value = f.item.location || '';
+          document.getElementById('rehNotesInput').value = f.item.notes || '';
+        }
+      } else {
+        document.getElementById('rehTitleInput').value = '';
+        document.getElementById('rehDateInput').value = prefillDate || new Date().toISOString().slice(0, 10);
+        document.getElementById('rehTimeInput').value = '20:30';
+        document.getElementById('rehLocationInput').value = '';
+        document.getElementById('rehNotesInput').value = '';
+      }
+      openModal('rehearsalModal');
+    }
+    function handleRehearsalSubmit(e) {
+      e.preventDefault();
+      let band = state.bands.find((b) => b.id === document.getElementById('rehBandSelect').value) || activeBand();
+      if (!band) { toast('Crea prima una band'); return; }
+      const id = document.getElementById('rehEditId').value;
+      const d = {
+        title: document.getElementById('rehTitleInput').value.trim(),
+        date: document.getElementById('rehDateInput').value,
+        time: document.getElementById('rehTimeInput').value,
+        location: document.getElementById('rehLocationInput').value.trim(),
+        notes: document.getElementById('rehNotesInput').value.trim(),
+      };
+      if (id) {
+        const f = findRehearsal(id);
+        if (f) { f.band.rehearsals = f.band.rehearsals.filter((r) => r.id !== id); band.rehearsals.push({ ...f.item, ...d }); }
+      } else {
+        band.rehearsals.push({ id: uid('reh'), rsvp: { yes: 0, maybe: 0, no: 0, mine: null }, ...d });
+      }
+      saveState(); closeModal('rehearsalModal'); renderAll();
+    }
+    function setRehearsalRSVP(id, status) {
+      const f = findRehearsal(id);
+      if (!f) return;
+      if (!f.item.rsvp) f.item.rsvp = { yes: 0, maybe: 0, no: 0, mine: null };
+      const prev = f.item.rsvp.mine;
+      if (prev && f.item.rsvp[prev] > 0) f.item.rsvp[prev]--;
+      if (prev === status) {
+        f.item.rsvp.mine = null;
+      } else {
+        f.item.rsvp.mine = status;
+        f.item.rsvp[status] = (f.item.rsvp[status] || 0) + 1;
+      }
+      saveState(); renderProve();
+    }
+    function deleteRehearsal(id) {
+      const f = findRehearsal(id); if (f) { f.band.rehearsals = f.band.rehearsals.filter((r) => r.id !== id); saveState(); renderAll(); }
+    }
+
+    // SCALETTA + DURATION + STAGE MODE (WAKE LOCK)
+    function findSetItem(id) {
+      for (const b of state.bands) { const item = (b.setlist || []).find((s) => s.id === id); if (item) return { band: b, item }; }
+      return null;
+    }
+    function setSetlistBuffer(v) { state.setlistBufferMin = Math.max(0, parseFloat(v) || 0); saveState(); renderScaletta(); }
+    function openSetlistModal(id, prefillDate) {
+      populateBandSelectModal('setBandSelect', activeBand()?.id || '');
+      document.getElementById('setEditId').value = id || '';
+      if (id) {
+        const f = findSetItem(id);
+        if (f) {
+          document.getElementById('setBandSelect').value = f.band.id;
+          document.getElementById('setTitleInput').value = f.item.title || '';
+          document.getElementById('setKeyInput').value = f.item.key || '';
+          document.getElementById('setBpmInput').value = f.item.bpm || '';
+          document.getElementById('setDurInput').value = f.item.duration || '';
+          document.getElementById('setCapoInput').value = f.item.capo || '';
+          document.getElementById('setStatusInput').value = f.item.status || 'pronto';
+          document.getElementById('setDateInput').value = f.item.date || '';
+          document.getElementById('setNotesInput').value = f.item.notes || '';
+        }
+      } else {
+        ['setTitleInput','setKeyInput','setBpmInput','setDurInput','setCapoInput','setNotesInput'].forEach(k => document.getElementById(k).value = '');
+        document.getElementById('setStatusInput').value = 'pronto';
+        document.getElementById('setDateInput').value = prefillDate || '';
+      }
+      openModal('setlistModal');
+    }
+    function handleSetlistSubmit(e) {
+      e.preventDefault();
+      let band = state.bands.find((b) => b.id === document.getElementById('setBandSelect').value) || activeBand();
+      if (!band) { toast('Crea prima una band'); return; }
+      const id = document.getElementById('setEditId').value;
+      const d = {
+        title: document.getElementById('setTitleInput').value.trim(),
+        key: document.getElementById('setKeyInput').value.trim(),
+        bpm: document.getElementById('setBpmInput').value.trim(),
+        duration: parseFloat(document.getElementById('setDurInput').value) || 0,
+        capo: document.getElementById('setCapoInput').value.trim(),
+        status: document.getElementById('setStatusInput').value || 'pronto',
+        date: document.getElementById('setDateInput').value,
+        notes: document.getElementById('setNotesInput').value.trim(),
+      };
+      if (id) {
+        const f = findSetItem(id);
+        if (f) { f.band.setlist = f.band.setlist.filter((s) => s.id !== id); band.setlist.push({ ...f.item, ...d }); }
+      } else {
+        band.setlist.push({ id: uid('sl'), ...d });
+      }
+      saveState(); closeModal('setlistModal'); renderAll();
+    }
+    function deleteSetItem(id) { const f = findSetItem(id); if (f) { f.band.setlist = f.band.setlist.filter((s) => s.id !== id); saveState(); renderAll(); } }
+    function getFilteredSetlist() {
+      const fid = state.filters.scaletta;
+      const out = [];
+      state.bands.forEach((b) => {
+        if (fid === 'ALL' || fid === b.id) (b.setlist || []).forEach((s) => out.push({ ...s, bandName: b.name, bandId: b.id }));
+      });
+      return out;
+    }
+
+    async function requestWakeLock() {
+      const badge = document.getElementById('wakeLockBadge');
+      try {
+        if ('wakeLock' in navigator) {
+          wakeLock = await navigator.wakeLock.request('screen');
+          badge.textContent = 'Schermo attivo: ON';
+          badge.className = 'text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300';
+        }
+      } catch {
+        badge.textContent = 'Schermo attivo: N/D';
+      }
+    }
+    function releaseWakeLock() {
+      if (wakeLock) { wakeLock.release().catch(()=>{}); wakeLock = null; }
+    }
+    function openStageMode(i = 0) {
+      const list = getFilteredSetlist(); if (!list.length) { toast('Aggiungi almeno un brano in Scaletta'); return; }
+      stageIndex = Math.max(0, Math.min(i, list.length - 1));
+      renderStageSlide();
+      const o = document.getElementById('stageModeOverlay'); o.classList.remove('hidden'); o.classList.add('flex');
+      requestWakeLock();
+    }
+    function closeStageMode() {
+      releaseWakeLock();
+      const o = document.getElementById('stageModeOverlay'); o.classList.add('hidden'); o.classList.remove('flex');
+    }
+    function stepStageSong(d) { const list = getFilteredSetlist(); stageIndex = Math.max(0, Math.min(stageIndex + d, list.length - 1)); renderStageSlide(); }
+    function renderStageSlide() {
+      const list = getFilteredSetlist(), s = list[stageIndex]; if (!s) return;
+      document.getElementById('stageModeCounter').textContent = `${stageIndex + 1} / ${list.length}`;
+      document.getElementById('stageProgressBar').style.width = `${((stageIndex + 1) / list.length) * 100}%`;
+      document.getElementById('stageModeContent').innerHTML = `
+        <div class="text-[#D4AF37] font-mono text-2xl font-extrabold">#${stageIndex + 1}</div>
+        <h2 class="text-4xl sm:text-6xl font-extrabold text-white tracking-tight">${esc(s.title || 'Senza titolo')}</h2>
+        <div class="flex flex-wrap justify-center gap-3 font-mono text-sm sm:text-base">
+          ${s.key ? `<span class="px-3.5 py-1.5 rounded-xl bg-[#D4AF37]/20 border border-[#D4AF37]/40 text-[#F3D98B] font-bold">KEY: ${esc(s.key)}</span>` : ''}
+          ${s.bpm ? `<span class="px-3.5 py-1.5 rounded-xl bg-cyan-500/20 border border-cyan-500/40 text-cyan-300 font-bold">${esc(s.bpm)} BPM</span>` : ''}
+          ${s.capo ? `<span class="px-3.5 py-1.5 rounded-xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 font-bold">CAPO: ${esc(s.capo)}</span>` : ''}
+        </div>
+        ${s.notes ? `<p class="text-lg sm:text-xl text-zinc-200 max-w-xl leading-relaxed">${esc(s.notes)}</p>` : ''}`;
+      document.getElementById('stagePrevBtn').disabled = stageIndex === 0;
+      document.getElementById('stageNextBtn').disabled = stageIndex === list.length - 1;
+    }
+
+    // LIVE EVENTS
+    function syncEvBandName() {
+      const bid = document.getElementById('evBandSelect').value;
+      const b = state.bands.find((x) => x.id === bid);
+      if (b) document.getElementById('evBandInput').value = b.name;
+    }
+    function openEventModal(id, prefillDate) {
+      populateBandSelectModal('evBandSelect', activeBand()?.id || '');
+      document.getElementById('evEditId').value = id || '';
+      if (id) {
+        const ev = state.events.find((x) => x.id === id);
+        document.getElementById('evBandSelect').value = ev.bandId || '';
+        document.getElementById('evBandInput').value = ev.bandName || '';
+        document.getElementById('evVenueInput').value = ev.venue || '';
+        document.getElementById('evDateInput').value = ev.date || '';
+        document.getElementById('evTimeInput').value = ev.time || '21:30';
+        document.getElementById('evLocationInput').value = ev.location || '';
+        document.getElementById('evCachetInput').value = ev.cachet || '';
+        document.getElementById('evExpensesInput').value = ev.expenses || '';
+        document.getElementById('evNotesInput').value = ev.notes || '';
+      } else {
+        document.getElementById('evBandInput').value = activeBand()?.name || '';
+        ['evVenueInput','evLocationInput','evCachetInput','evExpensesInput','evNotesInput'].forEach(k => document.getElementById(k).value = '');
+        document.getElementById('evDateInput').value = prefillDate || new Date().toISOString().slice(0, 10);
+        document.getElementById('evTimeInput').value = '21:30';
+      }
+      openModal('eventModal');
+    }
+    function handleEventSubmit(e) {
+      e.preventDefault();
+      const id = document.getElementById('evEditId').value;
+      const bid = document.getElementById('evBandSelect').value;
+      const d = {
+        bandId: bid,
+        bandName: document.getElementById('evBandInput').value.trim() || state.bands.find((b) => b.id === bid)?.name || 'Band',
+        venue: document.getElementById('evVenueInput').value.trim(),
+        date: document.getElementById('evDateInput').value,
+        time: document.getElementById('evTimeInput').value,
+        location: document.getElementById('evLocationInput').value.trim(),
+        cachet: parseFloat(document.getElementById('evCachetInput').value) || 0,
+        expenses: parseFloat(document.getElementById('evExpensesInput').value) || 0,
+        notes: document.getElementById('evNotesInput').value.trim(),
+      };
+      if (id) Object.assign(state.events.find((x) => x.id === id), d);
+      else state.events.push({ id: uid('ev'), paid: false, ...d });
+      state.events.sort((a, b) => `${a.date} ${a.time}`.localeCompare(`${b.date} ${b.time}`));
+      saveState(); closeModal('eventModal'); renderAll();
+    }
+    function deleteEvent(id) { state.events = state.events.filter((x) => x.id !== id); saveState(); renderAll(); }
+    function toggleEventPaid(id) {
+      const ev = state.events.find((x) => x.id === id);
+      if (ev) { ev.paid = !ev.paid; saveState(); renderAll(); }
+    }
+    function quickEditExpense(id) {
+      const ev = state.events.find((x) => x.id === id);
+      if (!ev) return;
+      openEventModal(id);
+    }
+    function encodeEvent(obj) { return 'SC-EVT:' + btoa(unescape(encodeURIComponent(JSON.stringify(obj)))); }
+    function shareEvent(ev) { shareText('SONG - CLINIC Evento', encodeEvent({ bandName: ev.bandName || 'Band', date: ev.date, time: ev.time, location: ev.location || ev.venue || '', notes: ev.notes || '' })); }
+    function sendEventToChat(ev) {
+      const code = activeBand()?.accessCode || 'LOCAL';
+      const msgs = loadChat(code);
+      msgs.push({ id: uid('m'), senderName: state.chatDisplayName || state.profile.name || 'Me', text: encodeEvent({ bandName: ev.bandName || 'Band', date: ev.date, time: ev.time, location: ev.location || ev.venue || '', notes: ev.notes || '' }), createdAt: Date.now() });
+      saveChat(code, msgs); toast('Evento inviato in Chat!');
+    }
+
+    // CSV EXPORT
+    function exportEarningsCSV() {
+      const rows = [['Data', 'Band', 'Locale', 'Luogo', 'Cachet (EUR)', 'Spese (EUR)', 'Netto (EUR)', 'Stato']];
+      state.events.forEach((ev) => {
+        if (earnFilterBand !== 'ALL' && ev.bandId !== earnFilterBand) return;
+        const [ey, em] = (ev.date || '').split('-').map(Number);
+        if (ey !== earnFilterYear || em !== earnFilterMonth) return;
+        const c = Number(ev.cachet) || 0, s = Number(ev.expenses) || 0;
+        rows.push([ev.date, ev.bandName, ev.venue || 'Live', ev.location || '', c, s, c - s, ev.paid ? 'Pagato' : 'In attesa']);
+      });
+      const csv = rows.map(r => r.map(x => `"${String(x).replace(/"/g,'""')}"`).join(',')).join('\n');
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8;' }));
+      a.download = `SONG-CLINIC_Cachet_${earnFilterYear}-${String(earnFilterMonth).padStart(2,'0')}.csv`;
+      a.click();
+      toast('CSV esportato!');
+    }
+
+    // APPUNTAMENTI PERSONALI + SC-EVT PREVIEW IMPORT
+    function openApptModal(id, prefillDate) {
+      populateBandSelectModal('apptBandSelect', activeBand()?.id || '');
+      document.getElementById('apptEditId').value = id || '';
+      if (id) {
+        const a = state.appointments.find((x) => x.id === id);
+        document.getElementById('apptBandInput').value = a.bandName || '';
+        document.getElementById('apptDateInput').value = a.date || '';
+        document.getElementById('apptTimeInput').value = a.time || '20:30';
+        document.getElementById('apptLocationInput').value = a.location || '';
+        document.getElementById('apptNotesInput').value = a.notes || '';
+      } else {
+        document.getElementById('apptBandInput').value = activeBand()?.name || '';
+        document.getElementById('apptDateInput').value = prefillDate || new Date().toISOString().slice(0, 10);
+        document.getElementById('apptTimeInput').value = '20:30';
+        document.getElementById('apptLocationInput').value = '';
+        document.getElementById('apptNotesInput').value = '';
+      }
+      openModal('apptModal');
+    }
+    function handleApptSubmit(e) {
+      e.preventDefault();
+      const id = document.getElementById('apptEditId').value;
+      const bid = document.getElementById('apptBandSelect').value;
+      const d = {
+        bandId: bid,
+        bandName: document.getElementById('apptBandInput').value.trim() || state.bands.find((b) => b.id === bid)?.name || 'Band',
+        date: document.getElementById('apptDateInput').value,
+        time: document.getElementById('apptTimeInput').value,
+        location: document.getElementById('apptLocationInput').value.trim(),
+        notes: document.getElementById('apptNotesInput').value.trim(),
+      };
+      if (id) Object.assign(state.appointments.find((x) => x.id === id), d);
+      else state.appointments.push({ id: uid('ap'), ...d });
+      state.appointments.sort((a, b) => `${a.date} ${a.time}`.localeCompare(`${b.date} ${b.time}`));
+      saveState(); closeModal('apptModal'); renderAll();
+    }
+    function deleteAppt(id) { state.appointments = state.appointments.filter((x) => x.id !== id); saveState(); renderAll(); }
+    function openImportEventModal(prefill) {
+      document.getElementById('importEvtInput').value = prefill || '';
+      previewImportEvent();
+      openModal('importEventModal');
+    }
+    function previewImportEvent() {
+      const raw = (document.getElementById('importEvtInput').value || '').trim();
+      const prev = document.getElementById('importEvtPreview');
+      const idx = raw.indexOf('SC-EVT:');
+      if (idx < 0) { pendingImportObj = null; prev.classList.add('hidden'); return; }
+      try {
+        const obj = JSON.parse(decodeURIComponent(escape(atob(raw.slice(idx + 7).trim()))));
+        pendingImportObj = obj;
+        prev.classList.remove('hidden');
+        prev.innerHTML = `<div class="font-bold text-[#F3D98B]">Anteprima Evento:</div><div><b>Band:</b> ${esc(obj.bandName || '—')}</div><div><b>Data/Ora:</b> ${esc(obj.date || '—')} ${esc(obj.time || '')}</div><div><b>Luogo:</b> ${esc(obj.location || '—')}</div>${obj.notes ? `<div><b>Note:</b> ${esc(obj.notes)}</div>` : ''}`;
+      } catch {
+        pendingImportObj = null; prev.classList.add('hidden');
+      }
+    }
+    function confirmImportEvent() {
+      if (!pendingImportObj) { toast('Incolla una stringa SC-EVT valida'); return; }
+      state.appointments.push({ id: uid('ap'), bandId: '', bandName: pendingImportObj.bandName || 'Band', date: pendingImportObj.date || '', time: pendingImportObj.time || '', location: pendingImportObj.location || '', notes: pendingImportObj.notes || '' });
+      pendingImportObj = null;
+      saveState(); closeModal('importEventModal'); renderAll(); toast('Evento importato!');
+    }
+
+    // INEDITI (SONGWRITERS STUDIO + AUDIO MEMO + EXPORT SHEET)
+    function activeOriginal() {
+      const b = activeBand(); if (!b?.originals?.length) return null;
+      let o = b.originals.find((x) => x.id === state.activeOriginalId);
+      if (!o) { o = b.originals[0]; state.activeOriginalId = o.id; }
+      return o;
+    }
+    function openOriginalModal(id) {
+      const b = activeBand(); if (!b) { toast('Crea prima una band'); return; }
+      document.getElementById('origEditId').value = id || '';
+      if (id) {
+        const o = b.originals.find((x) => x.id === id);
+        document.getElementById('origArtistInput').value = o.artistName || b.name;
+        document.getElementById('origTitleInput').value = o.title || '';
+        document.getElementById('origKeyInput').value = o.key || '';
+        document.getElementById('origBpmInput').value = o.bpm || '';
+        document.getElementById('origTimeSigInput').value = o.timeSig || '4/4';
+      } else {
+        document.getElementById('origArtistInput').value = b.name;
+        ['origTitleInput','origKeyInput','origBpmInput'].forEach(k => document.getElementById(k).value = '');
+        document.getElementById('origTimeSigInput').value = '4/4';
+      }
+      openModal('originalModal');
+    }
+    function handleOriginalSubmit(e) {
+      e.preventDefault(); const b = activeBand(); if (!b) return;
+      const id = document.getElementById('origEditId').value;
+      const d = {
+        artistName: document.getElementById('origArtistInput').value.trim() || b.name,
+        title: document.getElementById('origTitleInput').value.trim(),
+        key: document.getElementById('origKeyInput').value.trim(),
+        bpm: document.getElementById('origBpmInput').value.trim(),
+        timeSig: document.getElementById('origTimeSigInput').value || '4/4',
+      };
+      if (id) Object.assign(b.originals.find((x) => x.id === id), d);
+      else { const o = { id: uid('orig'), ...d, sections: [] }; b.originals.push(o); state.activeOriginalId = o.id; }
+      saveState(); closeModal('originalModal'); renderAll();
+    }
+    function deleteOriginal(id) {
+      if (confirmDeleteOrigId !== id) {
+        confirmDeleteOrigId = id; clearTimeout(confirmDeleteTimer);
+        confirmDeleteTimer = setTimeout(() => { confirmDeleteOrigId = null; renderInediti(); }, 4000);
+        renderInediti(); return;
+      }
+      const b = activeBand(); if (!b) return;
+      b.originals = b.originals.filter((x) => x.id !== id);
+      state.activeOriginalId = b.originals[0]?.id || null;
+      confirmDeleteOrigId = null; saveState(); renderAll();
+    }
+    function copyOriginalSheet() {
+      const o = activeOriginal(); if (!o) { toast('Nessun brano selezionato'); return; }
+      let txt = `${o.title || 'Senza titolo'} — ${o.artistName}\nTonalità: ${o.key || '-'} | BPM: ${o.bpm || '-'} | Tempo: ${o.timeSig || '4/4'}\n\n`;
+      (o.sections || []).forEach(s => {
+        txt += `[${s.label}] (${s.bars} battute - ${s.timeSig})\n`;
+        if (s.body) txt += `${s.body}\n`;
+        if (s.audioMemo) txt += `Memo audio: ${s.audioMemo}\n`;
+        txt += `\n`;
+      });
+      shareText(o.title || 'Inedito', txt);
+    }
+    function addBlock(label) { const o = activeOriginal(); if (!o) return; o.sections.push({ id: uid('sec'), label, bars: 8, timeSig: o.timeSig || '4/4', body: '', audioMemo: '' }); saveState(); renderInediti(); }
+    function addCustomBlock() { const inp = document.getElementById('customBlockInput'); const v = inp?.value.trim(); if (!v) return; addBlock(v); inp.value = ''; }
+    function dupBlock(id) { const o = activeOriginal(); if (!o) return; const i = o.sections.findIndex((s) => s.id === id); if (i < 0) return; o.sections.splice(i + 1, 0, { ...o.sections[i], id: uid('sec') }); saveState(); renderInediti(); }
+    function moveBlock(id, dir) { const o = activeOriginal(); if (!o) return; const i = o.sections.findIndex((s) => s.id === id), n = i + dir; if (i < 0 || n < 0 || n >= o.sections.length) return; [o.sections[i], o.sections[n]] = [o.sections[n], o.sections[i]]; saveState(); renderInediti(); }
+    function delBlock(id) { const o = activeOriginal(); if (!o) return; o.sections = o.sections.filter((s) => s.id !== id); saveState(); renderInediti(); }
+    function adjBars(id, d) { const s = activeOriginal()?.sections.find((x) => x.id === id); if (s) { s.bars = Math.max(1, Math.min(128, (Number(s.bars) || 4) + d)); saveState(); renderInediti(); } }
+    function updBlock(id, f, v) { const s = activeOriginal()?.sections.find((x) => x.id === id); if (s) { s[f] = v; saveState(); if (f === 'timeSig') renderInediti(); } }
+
+    // WISHLIST & NOTES
+    function openWishlistModal(id) {
+      document.getElementById('wlEditId').value = id || '';
+      if (id) {
+        const w = state.wishlist.find((x) => x.id === id);
+        document.getElementById('wlNameInput').value = w.name || '';
+        document.getElementById('wlPriceInput').value = w.price || '';
+        document.getElementById('wlLinkInput').value = w.link || '';
+      } else { ['wlNameInput','wlPriceInput','wlLinkInput'].forEach(k => document.getElementById(k).value = ''); }
+      openModal('wishlistModal');
+    }
+    function handleWishlistSubmit(e) {
+      e.preventDefault(); const id = document.getElementById('wlEditId').value;
+      const d = { name: document.getElementById('wlNameInput').value.trim(), price: parseFloat(document.getElementById('wlPriceInput').value) || 0, link: document.getElementById('wlLinkInput').value.trim() };
+      if (id) Object.assign(state.wishlist.find((x) => x.id === id), d);
+      else state.wishlist.push({ id: uid('wl'), ...d, purchased: false });
+      saveState(); closeModal('wishlistModal'); renderPersonal();
+    }
+    function toggleWishlistItem(id) { const w = state.wishlist.find((x) => x.id === id); if (w) { w.purchased = !w.purchased; saveState(); renderPersonal(); } }
+    function deleteWishlistItem(id) { state.wishlist = state.wishlist.filter((x) => x.id !== id); saveState(); renderPersonal(); }
+
+    function openPersonalNoteModal(id) {
+      document.getElementById('pnEditId').value = id || '';
+      if (id) { const n = state.personalNotes.find((x) => x.id === id); document.getElementById('pnTitleInput').value = n.title || ''; document.getElementById('pnBodyInput').value = n.body || ''; }
+      else { document.getElementById('pnTitleInput').value = ''; document.getElementById('pnBodyInput').value = ''; }
+      openModal('personalNoteModal');
+    }
+    function handlePersonalNoteSubmit(e) {
+      e.preventDefault(); const id = document.getElementById('pnEditId').value;
+      const d = { title: document.getElementById('pnTitleInput').value.trim(), body: document.getElementById('pnBodyInput').value.trim() };
+      if (id) Object.assign(state.personalNotes.find((x) => x.id === id), d);
+      else state.personalNotes.unshift({ id: uid('pn'), ...d });
+      saveState(); closeModal('personalNoteModal'); renderPersonal();
+    }
+    function deletePersonalNote(id) { state.personalNotes = state.personalNotes.filter((x) => x.id !== id); saveState(); renderPersonal(); }
+
+    function setEarnFilterMonth(m) { earnFilterMonth = Number(m) || 1; renderPersonal(); }
+    function setEarnFilterYear(y) { earnFilterYear = Number(y) || new Date().getFullYear(); renderPersonal(); }
+    function setEarnFilterBand(bId) { earnFilterBand = bId || 'ALL'; renderPersonal(); }
+
+    // CHAT
+    function loadChat(code) { try { return JSON.parse(localStorage.getItem(CHAT_LOCAL_KEY + code) || '[]'); } catch { return []; } }
+    function saveChat(code, msgs) { try { localStorage.setItem(CHAT_LOCAL_KEY + code, JSON.stringify(msgs.slice(-100))); } catch {} }
+    function sendQuickChat(text) {
+      const code = activeBand()?.accessCode || 'LOCAL';
+      const sender = state.chatDisplayName || state.profile.name || 'Musicista';
+      const msgs = loadChat(code); msgs.push({ id: uid('m'), senderName: sender, text, createdAt: Date.now() });
+      saveChat(code, msgs); renderChat();
+    }
+    function promptChatDisplayName(show) {
+      const card = document.getElementById('chatNamePromptCard');
+      card.classList.toggle('hidden', !show);
+      if (show) {
+        document.getElementById('chatNamePromptInput').value = state.chatDisplayName || '';
+        const b = activeBand(), wrap = document.getElementById('chatRosterPickerWrap');
+        if (b?.members?.length) {
+          wrap.classList.remove('hidden');
+          wrap.innerHTML = b.members.map((m) => {
+            const lbl = m.instrument ? `${m.name} • ${m.instrument}` : m.name;
+            return `<button type="button" onclick="state.chatDisplayName='${esc(lbl)}';saveState();promptChatDisplayName(false);renderChat()" class="px-2.5 py-1 rounded-lg bg-blue-500/15 border border-blue-500/35 text-blue-200 text-[11px] font-bold">${esc(lbl)}</button>`;
+          }).join('');
+        } else wrap.classList.add('hidden');
+      }
+    }
+    function saveChatDisplayName(e) { e.preventDefault(); state.chatDisplayName = document.getElementById('chatNamePromptInput').value.trim(); saveState(); promptChatDisplayName(false); renderChat(); }
+    function handleChatSubmit(e) {
+      e.preventDefault();
+      const inp = document.getElementById('chatInput'), txt = inp.value.trim(); if (!txt) return;
+      const code = activeBand()?.accessCode || 'LOCAL';
+      const sender = state.chatDisplayName || state.profile.name || 'Musicista';
+      const msgs = loadChat(code); msgs.push({ id: uid('m'), senderName: sender, text: txt, createdAt: Date.now() });
+      saveChat(code, msgs); inp.value = ''; renderChat();
+    }
+    function renderChat() {
+      const b = activeBand(), code = b?.accessCode || 'LOCAL';
+      document.getElementById('chatCodeBadge').textContent = code;
+      document.getElementById('chatDisplayNameLabel').textContent = state.chatDisplayName || state.profile.name || 'Nome';
+      const msgs = loadChat(code), box = document.getElementById('chatMessagesContainer');
+      if (!msgs.length) { box.innerHTML = `<div class="text-xs text-zinc-500 text-center py-10">Nessun messaggio. Invia un promemoria o un evento SC-EVT!</div>`; return; }
+      const me = state.chatDisplayName || state.profile.name || 'Musicista';
+      box.innerHTML = msgs.map((m) => {
+        const mine = m.senderName === me;
+        const isEvt = m.text.startsWith('SC-EVT:');
+        return `<div class="flex flex-col ${mine ? 'items-end' : 'items-start'}"><span class="text-[10px] font-bold text-zinc-400 mb-0.5 px-1">${esc(m.senderName)}</span><div class="max-w-[85%] rounded-2xl px-3.5 py-2 text-sm ${mine ? 'bg-blue-500 text-white' : 'clinic-elevated text-zinc-100'}">${isEvt ? `<div class="space-y-1.5"><div class="text-xs font-mono text-[#F3D98B]">Evento Condiviso</div><button type="button" onclick="openImportEventModal('${esc(m.text)}')" class="px-2.5 py-1 rounded-lg bg-teal-500 text-black text-[11px] font-extrabold">Anteprima & Importa</button></div>` : esc(m.text)}</div></div>`;
+      }).join('');
+      box.scrollTop = box.scrollHeight;
+    }
+
+    // TOOLS: METRONOME, TUNER, RECORDER, GUITAR CHORDS
+    function openToolsModal(tab = 'metronome') { switchWidgetTab(tab); openModal('toolsModal'); renderChordLibrary(); }
+    function switchWidgetTab(tab) {
+      document.querySelectorAll('.widget-tab-btn').forEach((b) => {
+        const on = b.dataset.wtab === tab;
+        b.className = `widget-tab-btn py-2 rounded-lg text-[10px] sm:text-xs font-bold ${on ? 'bg-[#D4AF37] text-black' : 'text-zinc-400'}`;
+      });
+      document.querySelectorAll('.widget-panel').forEach((p) => p.classList.toggle('hidden', p.id !== `wpanel-${tab}`));
+    }
+
+    let metroCtx = null, metroRunning = false, metroBpm = 120, metroBeats = 4, metroSig = '4/4', metroBeat = 0, metroTimer = null, tapTimes = [];
+    function renderMetroLeds(ai = -1) {
+      document.getElementById('metroLeds').innerHTML = Array.from({ length: metroBeats }).map((_, i) => `<div class="w-4 h-4 rounded-full border ${i === ai ? (i === 0 ? 'bg-[#F3D98B] scale-125' : 'bg-[#D4AF37] scale-110') : 'bg-zinc-900 border-white/10'}"></div>`).join('');
+      document.querySelectorAll('.metro-sig-btn').forEach((b) => { b.className = `metro-sig-btn py-2.5 rounded-xl border text-xs font-mono font-bold ${b.dataset.sig === metroSig ? 'bg-[#D4AF37]/20 border-[#D4AF37] text-[#F3D98B]' : 'bg-black border-white/10 text-zinc-400'}`; });
+      document.getElementById('metroBeatLabel').textContent = metroSig;
+    }
+    function setBpm(v) { metroBpm = Math.max(40, Math.min(240, Number(v) || 120)); document.getElementById('metroBpmDisplay').textContent = metroBpm; document.getElementById('metroBpmSlider').value = metroBpm; if (metroRunning) { stopMetronome(); startMetronome(); } }
+    function adjustBpm(d) { setBpm(metroBpm + d); }
+    function setMetroSig(s, b) { metroSig = s; metroBeats = b; metroBeat = 0; renderMetroLeds(-1); }
+    function playClick(acc) {
+      try {
+        if (!metroCtx) metroCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (metroCtx.state === 'suspended') metroCtx.resume();
+        const o = metroCtx.createOscillator(), g = metroCtx.createGain();
+        o.type = 'triangle'; o.frequency.value = acc ? 1200 : 800;
+        g.gain.setValueAtTime(acc ? 0.35 : 0.2, metroCtx.currentTime);
+        g.gain.exponentialRampToValueAtTime(0.001, metroCtx.currentTime + 0.06);
+        o.connect(g); g.connect(metroCtx.destination); o.start(); o.stop(metroCtx.currentTime + 0.07);
+      } catch {}
+    }
+    function startMetronome() {
+      metroRunning = true; metroBeat = 0;
+      const tick = () => { playClick(metroBeat === 0); renderMetroLeds(metroBeat); metroBeat = (metroBeat + 1) % metroBeats; };
+      tick(); metroTimer = setInterval(tick, (60 / metroBpm) * 1000);
+      document.getElementById('metroToggleBtn').textContent = 'Stop';
+    }
+    function stopMetronome() { metroRunning = false; clearInterval(metroTimer); renderMetroLeds(-1); document.getElementById('metroToggleBtn').textContent = 'Avvia'; }
+    function toggleMetronome() { metroRunning ? stopMetronome() : startMetronome(); }
+    function handleTapTempo() {
+      const now = Date.now();
+      if (tapTimes.length && now - tapTimes[tapTimes.length - 1] > 2000) tapTimes = [];
+      tapTimes.push(now); if (tapTimes.length > 5) tapTimes.shift();
+      if (tapTimes.length >= 2) {
+        let s = 0; for (let i = 1; i < tapTimes.length; i++) s += tapTimes[i] - tapTimes[i - 1];
+        setBpm(Math.round(60000 / (s / (tapTimes.length - 1))));
+      }
+    }
+
+    const TUNINGS = { guitar: [{ l: 'E2', f: 82.41 }, { l: 'A2', f: 110 }, { l: 'D3', f: 146.83 }, { l: 'G3', f: 196 }, { l: 'B3', f: 246.94 }, { l: 'E4', f: 329.63 }], bass: [{ l: 'E1', f: 41.2 }, { l: 'A1', f: 55 }, { l: 'D2', f: 73.42 }, { l: 'G2', f: 98 }] };
+    let tunerInst = 'guitar', tunerCtx = null, tunerStream = null, tunerOn = false;
+    function setTunerInstrument(i) {
+      tunerInst = i;
+      document.getElementById('tunerGuitarBtn').className = `px-3 py-1.5 rounded-lg text-[11px] font-bold ${i === 'guitar' ? 'bg-[#D4AF37] text-black' : 'text-zinc-400'}`;
+      document.getElementById('tunerBassBtn').className = `px-3 py-1.5 rounded-lg text-[11px] font-bold ${i === 'bass' ? 'bg-[#D4AF37] text-black' : 'text-zinc-400'}`;
+      renderTunerStrings();
+    }
+    function renderTunerStrings() {
+      const g = document.getElementById('tunerStringsGrid');
+      g.className = `grid gap-1.5 ${tunerInst === 'guitar' ? 'grid-cols-3 sm:grid-cols-6' : 'grid-cols-4'}`;
+      g.innerHTML = TUNINGS[tunerInst].map((s) => `<button type="button" onclick="playTone(${s.f},'${s.l}')" class="py-2 rounded-xl bg-[#0a0a0c] border border-white/10 text-xs font-mono font-bold text-white">${s.l}</button>`).join('');
+    }
+    function playTone(f, l) {
+      try {
+        if (!tunerCtx) tunerCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const o = tunerCtx.createOscillator(), g = tunerCtx.createGain();
+        o.frequency.value = f; g.gain.setValueAtTime(0.001, tunerCtx.currentTime);
+        g.gain.exponentialRampToValueAtTime(0.25, tunerCtx.currentTime + 0.05);
+        g.gain.exponentialRampToValueAtTime(0.001, tunerCtx.currentTime + 1.2);
+        o.connect(g); g.connect(tunerCtx.destination); o.start(); o.stop(tunerCtx.currentTime + 1.25);
+        document.getElementById('tunerNoteDisplay').textContent = l;
+        document.getElementById('tunerFreqDisplay').textContent = `${f.toFixed(1)} Hz`;
+      } catch {}
+    }
+    async function toggleTunerMic() {
+      const btn = document.getElementById('tunerMicBtn');
+      if (tunerOn) { tunerOn = false; tunerStream?.getTracks().forEach((tr) => tr.stop()); btn.textContent = 'Attiva Microfono'; return; }
+      try { tunerStream = await navigator.mediaDevices.getUserMedia({ audio: true }); tunerOn = true; btn.textContent = 'Ferma Microfono'; }
+      catch { toast('Microfono non disponibile'); }
+    }
+
+    let mediaRec = null, recChunks = [], recStream = null, recTimer = null, recStart = 0, isRec = false, recList = [];
+    async function toggleRecording() {
+      const btn = document.getElementById('recMainBtn'), lbl = document.getElementById('recStatusLabel');
+      if (isRec && mediaRec) { isRec = false; try { mediaRec.stop(); } catch {} clearInterval(recTimer); btn.classList.remove('rec-pulsing'); lbl.textContent = 'Premi per registrare'; return; }
+      try {
+        recStream = await navigator.mediaDevices.getUserMedia({ audio: true }); recChunks = [];
+        mediaRec = new MediaRecorder(recStream);
+        mediaRec.ondataavailable = (e) => { if (e.data.size > 0) recChunks.push(e.data); };
+        mediaRec.onstop = () => {
+          const url = URL.createObjectURL(new Blob(recChunks, { type: 'audio/webm' }));
+          const title = document.getElementById('recClipTitleInput').value.trim() || `Riff #${recList.length + 1}`;
+          document.getElementById('recClipTitleInput').value = '';
+          recList.unshift({ title, url });
+          document.getElementById('recClipsList').innerHTML = recList.map((r) => `<div class="p-2.5 rounded-xl bg-[#0a0a0c] border border-white/10 space-y-1"><div class="text-xs font-bold text-white">${esc(r.title)}</div><audio controls class="w-full h-8" src="${r.url}"></audio></div>`).join('');
+          recStream?.getTracks().forEach((tr) => tr.stop());
+        };
+        mediaRec.start(); isRec = true; recStart = Date.now(); btn.classList.add('rec-pulsing'); lbl.textContent = 'Registrazione...';
+        recTimer = setInterval(() => {
+          const s = Math.floor((Date.now() - recStart) / 1000);
+          document.getElementById('recTimerDisplay').textContent = `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
+        }, 250);
+      } catch { toast('Microfono non disponibile'); }
+    }
+
+    const CHORDS = [
+      { root: 'C', type: 'maj', name: 'C', frets: [-1, 3, 2, 0, 1, 0] },
+      { root: 'C', type: 'maj7', name: 'Cmaj7', frets: [-1, 3, 2, 0, 0, 0] },
+      { root: 'C', type: '7', name: 'C7', frets: [-1, 3, 2, 3, 1, 0] },
+      { root: 'D', type: 'maj', name: 'D', frets: [-1, -1, 0, 2, 3, 2] },
+      { root: 'D', type: 'min', name: 'Dm', frets: [-1, -1, 0, 2, 3, 1] },
+      { root: 'E', type: 'maj', name: 'E', frets: [0, 2, 2, 1, 0, 0] },
+      { root: 'E', type: 'min', name: 'Em', frets: [0, 2, 2, 0, 0, 0] },
+      { root: 'F', type: 'maj', name: 'F', frets: [1, 3, 3, 2, 1, 1] },
+      { root: 'G', type: 'maj', name: 'G', frets: [3, 2, 0, 0, 0, 3] },
+      { root: 'A', type: 'maj', name: 'A', frets: [-1, 0, 2, 2, 2, 0] },
+      { root: 'A', type: 'min', name: 'Am', frets: [-1, 0, 2, 2, 1, 0] },
+      { root: 'B', type: 'min', name: 'Bm', frets: [-1, 2, 4, 4, 3, 2] },
+    ];
+    const STD_HZ = [82.41, 110, 146.83, 196, 246.94, 329.63];
+    function initChordSelect() {
+      document.getElementById('chordRootSelect').innerHTML = ['ALL', 'C', 'D', 'E', 'F', 'G', 'A', 'B'].map((r) => `<option value="${r}">${r === 'ALL' ? 'Tutte' : r}</option>`).join('');
+    }
+    function chordSVG(frets) {
+      let s = `<svg viewBox="0 0 110 110" class="w-full max-w-[92px] mx-auto">`;
+      for (let i = 0; i < 6; i++) s += `<line x1="${15 + i * 16}" y1="20" x2="${15 + i * 16}" y2="96" stroke="#71717a" stroke-width="1.2"/>`;
+      for (let j = 0; j < 5; j++) s += `<line x1="15" y1="${20 + j * 19}" x2="95" y2="${20 + j * 19}" stroke="${j === 0 ? '#D4AF37' : '#52525b'}" stroke-width="${j === 0 ? 3 : 1.2}"/>`;
+      frets.forEach((f, i) => {
+        const x = 15 + i * 16;
+        if (f === -1) s += `<text x="${x}" y="13" text-anchor="middle" fill="#ef4444" font-size="10" font-weight="bold">×</text>`;
+        else if (f === 0) s += `<circle cx="${x}" cy="10" r="3.5" fill="none" stroke="#10b981" stroke-width="1.5"/>`;
+        else s += `<circle cx="${x}" cy="${20 + (f - 0.5) * 19}" r="5.5" fill="#D4AF37"/>`;
+      });
+      return s + `</svg>`;
+    }
+    function strumChord(frets) {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        frets.forEach((f, i) => {
+          if (f < 0) return;
+          const o = ctx.createOscillator(), g = ctx.createGain();
+          o.type = 'triangle'; o.frequency.value = STD_HZ[i] * Math.pow(2, f / 12);
+          const t0 = ctx.currentTime + i * 0.045;
+          g.gain.setValueAtTime(0.001, t0);
+          g.gain.exponentialRampToValueAtTime(0.16, t0 + 0.02);
+          g.gain.exponentialRampToValueAtTime(0.001, t0 + 1.1);
+          o.connect(g); g.connect(ctx.destination); o.start(t0); o.stop(t0 + 1.15);
+        });
+      } catch {}
+    }
+    function renderChordLibrary() {
+      const r = document.getElementById('chordRootSelect').value;
+      const tp = document.getElementById('chordTypeSelect').value;
+      const list = CHORDS.filter((c) => (r === 'ALL' || c.root === r) && (tp === 'all' || c.type === tp));
+      document.getElementById('chordsGrid').innerHTML = list.map((c) => `
+        <button type="button" onclick='strumChord(${JSON.stringify(c.frets)})' class="rounded-xl bg-[#0a0a0c] border border-white/10 hover:border-[#D4AF37]/50 p-3 text-center space-y-1 transition active:scale-95">
+          <div class="text-sm font-extrabold font-mono text-[#F3D98B]">${c.name}</div>
+          ${chordSVG(c.frets)}
+          <div class="text-[10px] text-zinc-500">Tocca per suonare</div>
+        </button>`).join('');
+    }
+
+    // RENDER ALL
+    function renderAll() {
+      const b = activeBand();
+      document.getElementById('headerBandName').textContent = b ? b.name : 'SONG - CLINIC';
+      const pal = {
+        home: 'bg-[#D4AF37]/20 text-[#F3D98B] border-[#D4AF37]/45',
+        prove: 'bg-cyan-500/20 text-cyan-300 border-cyan-500/40',
+        scaletta: 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40',
+        live: 'bg-teal-500/20 text-teal-300 border-teal-500/40',
+        inediti: 'bg-rose-500/20 text-rose-300 border-rose-500/40',
+        chat: 'bg-blue-500/20 text-blue-300 border-blue-500/40',
+        personale: 'bg-slate-500/20 text-slate-200 border-slate-500/40',
+      };
+      document.querySelectorAll('.desk-nav-btn').forEach((btn) => { const k = btn.dataset.tab; btn.className = `desk-nav-btn px-2.5 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5 border ${state.activeTab === k ? pal[k] : 'text-zinc-400 border-transparent hover:text-white'}`; });
+      document.querySelectorAll('.mob-nav-btn').forEach((btn) => { const k = btn.dataset.tab; btn.className = `mob-nav-btn py-2 rounded-lg text-[9px] font-bold border text-center ${state.activeTab === k ? pal[k] : 'text-zinc-500 border-transparent'}`; });
+      document.querySelectorAll('.tab-view').forEach((v) => v.classList.toggle('hidden', v.id !== `view-${state.activeTab}`));
+
+      renderHome(); renderProve(); renderScaletta(); renderLive(); renderInediti(); renderChat(); renderPersonal();
+      renderMetroLeds(-1); renderTunerStrings();
+    }
+
+    function renderHome() {
+      const b = activeBand();
+      document.getElementById('homeBandsCard').classList.toggle('hidden', !state.homeWidgets.showBands);
+      document.getElementById('homeStatsGrid').classList.toggle('hidden', !state.homeWidgets.showStats);
+      document.getElementById('homeNotesCard').classList.toggle('hidden', !state.homeWidgets.showNotes);
+      document.getElementById('homeEditBandBtn').classList.toggle('hidden', !b);
+      document.getElementById('homeBandTitle').textContent = b ? b.name : 'SONG - CLINIC';
+      document.getElementById('homeBandMeta').textContent = b ? `${b.genre || 'Band'} · ${b.accessCode || '—'}` : 'Crea la tua prima band per iniziare';
+      document.getElementById('homeBandMemberBadge').textContent = b ? `Numero Membri: ${b.memberCount || (b.members?.length || 0)}` : '';
+      document.getElementById('homeBandPills').innerHTML = state.bands.map((x) => `<button type="button" onclick="switchBand('${x.id}')" class="px-3.5 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap border ${x.id === b?.id ? 'bg-[#D4AF37] text-black border-[#F3D98B]' : 'bg-black text-zinc-300 border-white/10'}">${esc(x.name)}</button>`).join('') || `<span class="text-xs text-zinc-500">Nessuna band creata</span>`;
+      const rWrap = document.getElementById('homeBandRosterWrap');
+      if (b?.members?.length) {
+        rWrap.classList.remove('hidden');
+        document.getElementById('homeBandRoster').innerHTML = b.members.map((m) => `<span class="px-2.5 py-1 rounded-lg bg-black border border-[#D4AF37]/30 text-xs"><b class="text-white">${esc(m.name)}</b>${m.instrument ? ` <span class="text-[#F3D98B]">• ${esc(m.instrument)}</span>` : ''}</span>`).join('');
+      } else rWrap.classList.add('hidden');
+      document.getElementById('homeRehCount').textContent = String(state.bands.reduce((a, x) => a + (x.rehearsals?.length || 0), 0));
+      document.getElementById('homeSetCount').textContent = String(state.bands.reduce((a, x) => a + (x.setlist?.length || 0), 0));
+      document.getElementById('homeLiveCount').textContent = String(state.events.length);
+      document.getElementById('homeOrigCount').textContent = String(state.bands.reduce((a, x) => a + (x.originals?.length || 0), 0));
+      const ni = document.getElementById('bandNotesInput'); if (document.activeElement !== ni) ni.value = b?.notes || '';
+    }
+
+    function renderProve() {
+      populateBandFilter('rehBandFilter', state.filters.prove);
+      const isCal = state.views.prove === 'calendar';
+      document.getElementById('rehViewListBtn').className = `px-3 py-1.5 rounded-lg text-xs font-bold ${!isCal ? 'bg-cyan-500 text-black' : 'text-zinc-400'}`;
+      document.getElementById('rehViewCalBtn').className = `px-3 py-1.5 rounded-lg text-xs font-bold ${isCal ? 'bg-cyan-500 text-black' : 'text-zinc-400'}`;
+      const list = [];
+      state.bands.forEach((b) => { if (state.filters.prove === 'ALL' || state.filters.prove === b.id) (b.rehearsals || []).forEach((r) => list.push({ ...r, bandName: b.name })); });
+      list.sort((a, b) => `${a.date} ${a.time}`.localeCompare(`${b.date} ${b.time}`));
+      const calWrap = document.getElementById('rehCalendarWrap');
+      calWrap.classList.toggle('hidden', !isCal);
+      if (isCal) renderMiniCalendar('rehCalendarWrap', 'prove', new Set(list.map((r) => r.date)), 'openRehearsalModalByDate');
+      document.getElementById('rehearsalsList').innerHTML = list.map((r) => {
+        const rv = r.rsvp || { yes: 0, maybe: 0, no: 0, mine: null };
+        return `
+        <article class="clinic-card rounded-2xl p-4 border-cyan-500/20 space-y-3">
+          <div class="flex items-start justify-between gap-3">
+            <div class="space-y-1">
+              <div class="flex flex-wrap gap-1.5 items-center">
+                <span class="px-2 py-0.5 rounded bg-cyan-500/15 text-cyan-300 text-xs font-mono font-bold">${fmtDate(r.date)} · ${esc(r.time)}</span>
+                <span class="text-xs font-bold text-[#F3D98B]">${esc(r.bandName)}</span>
+              </div>
+              <h3 class="text-base font-extrabold text-white">${esc(r.title || 'Prova')}</h3>
+              ${r.location ? `<div class="text-xs text-zinc-400">${esc(r.location)}</div>` : ''}
+              ${r.notes ? `<div class="text-xs text-zinc-300">${esc(r.notes)}</div>` : ''}
+            </div>
+            <div class="flex gap-1 shrink-0">
+              <button type="button" onclick="openRehearsalModal('${r.id}')" class="px-2.5 py-1.5 rounded-lg clinic-elevated text-xs font-bold">Mod.</button>
+              <button type="button" onclick="deleteRehearsal('${r.id}')" class="px-2.5 py-1.5 rounded-lg clinic-elevated text-rose-400 text-xs font-bold">✕</button>
+            </div>
+          </div>
+          <div class="flex flex-wrap items-center gap-1.5 pt-2 border-t border-white/[0.06]">
+            <span class="text-[10px] font-bold uppercase text-zinc-500 mr-1">RSVP:</span>
+            <button type="button" onclick="setRehearsalRSVP('${r.id}','yes')" class="px-2.5 py-1 rounded-lg text-[11px] font-bold border ${rv.mine === 'yes' ? 'bg-emerald-500 text-black border-emerald-400' : 'bg-black border-white/10 text-emerald-300'}">Ci sono (${rv.yes || 0})</button>
+            <button type="button" onclick="setRehearsalRSVP('${r.id}','maybe')" class="px-2.5 py-1 rounded-lg text-[11px] font-bold border ${rv.mine === 'maybe' ? 'bg-amber-500 text-black border-amber-400' : 'bg-black border-white/10 text-amber-300'}">Forse (${rv.maybe || 0})</button>
+            <button type="button" onclick="setRehearsalRSVP('${r.id}','no')" class="px-2.5 py-1 rounded-lg text-[11px] font-bold border ${rv.mine === 'no' ? 'bg-rose-500 text-white border-rose-400' : 'bg-black border-white/10 text-rose-300'}">Assente (${rv.no || 0})</button>
+          </div>
+        </article>`;
+      }).join('') || `<div class="clinic-card rounded-2xl p-8 text-center text-xs text-zinc-400">Nessuna prova programmata</div>`;
+    }
+    function openRehearsalModalByDate(d) { openRehearsalModal(null, d); }
+
+    function renderScaletta() {
+      populateBandFilter('setlistBandFilter', state.filters.scaletta);
+      document.getElementById('setBufferInput').value = state.setlistBufferMin ?? 1;
+      const isCal = state.views.scaletta === 'calendar';
+      document.getElementById('setViewListBtn').className = `px-3 py-1.5 rounded-lg text-xs font-bold ${!isCal ? 'bg-emerald-500 text-black' : 'text-zinc-400'}`;
+      document.getElementById('setViewCalBtn').className = `px-3 py-1.5 rounded-lg text-xs font-bold ${isCal ? 'bg-emerald-500 text-black' : 'text-zinc-400'}`;
+      const list = getFilteredSetlist();
+      const totalSongMin = list.reduce((acc, s) => acc + (Number(s.duration) || 0), 0);
+      const totalBuffer = list.length > 1 ? (list.length - 1) * (Number(state.setlistBufferMin) || 0) : 0;
+      document.getElementById('setTotalDuration').textContent = `${(totalSongMin + totalBuffer).toFixed(1).replace(/\.0$/,'')} min`;
+      document.getElementById('setTotalSongs').textContent = String(list.length);
+
+      const calWrap = document.getElementById('setlistCalendarWrap');
+      calWrap.classList.toggle('hidden', !isCal);
+      if (isCal) renderMiniCalendar('setlistCalendarWrap', 'scaletta', new Set(list.filter((x) => x.date).map((x) => x.date)), 'openSetlistModalByDate');
+
+      const stBadge = {
+        pronto: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30',
+        ripassare: 'bg-amber-500/15 text-amber-300 border-amber-500/30',
+        nuovo: 'bg-cyan-500/15 text-cyan-300 border-cyan-500/30',
+      };
+      const stLabel = { pronto: 'Pronto', ripassare: 'Da ripassare', nuovo: 'Nuovo' };
+      document.getElementById('setlistContainer').innerHTML = list.map((s, i) => `
+        <div class="clinic-card rounded-2xl p-3.5 border-emerald-500/20 flex items-center justify-between gap-2">
+          <button type="button" onclick="openStageMode(${i})" class="flex items-center gap-3 min-w-0 text-left flex-1">
+            <span class="w-8 h-8 rounded-lg bg-emerald-500/15 text-emerald-400 font-mono text-xs font-extrabold flex items-center justify-center shrink-0">${i + 1}</span>
+            <div class="min-w-0 space-y-0.5">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="text-sm font-bold text-white truncate">${esc(s.title || 'Senza titolo')}</span>
+                <span class="text-[9px] font-bold uppercase px-1.5 py-0.5 rounded border ${stBadge[s.status] || stBadge.pronto}">${stLabel[s.status] || 'Pronto'}</span>
+              </div>
+              <div class="text-[11px] font-mono text-zinc-400">${esc(s.bandName)} ${s.key ? `· ${esc(s.key)}` : ''} ${s.bpm ? `· ${s.bpm} BPM` : ''} ${s.capo ? `· Capo ${esc(s.capo)}` : ''} ${s.duration ? `· ${s.duration}m` : ''}</div>
+            </div>
+          </button>
+          <div class="flex gap-1 shrink-0">
+            <button type="button" onclick="openSetlistModal('${s.id}')" class="px-2 py-1.5 rounded-lg clinic-elevated text-xs font-bold">Mod.</button>
+            <button type="button" onclick="deleteSetItem('${s.id}')" class="px-2 py-1.5 rounded-lg clinic-elevated text-rose-400 text-xs font-bold">✕</button>
+          </div>
+        </div>`).join('') || `<div class="clinic-card rounded-2xl p-8 text-center text-xs text-zinc-400">Scaletta vuota</div>`;
+    }
+    function openSetlistModalByDate(d) { openSetlistModal(null, d); }
+
+    function renderLive() {
+      populateBandFilter('liveBandFilter', state.filters.live);
+      const isCal = state.views.live === 'calendar';
+      document.getElementById('liveViewListBtn').className = `px-3 py-1.5 rounded-lg text-xs font-bold ${!isCal ? 'bg-teal-500 text-black' : 'text-zinc-400'}`;
+      document.getElementById('liveViewCalBtn').className = `px-3 py-1.5 rounded-lg text-xs font-bold ${isCal ? 'bg-teal-500 text-black' : 'text-zinc-400'}`;
+      const list = state.events.filter((ev) => state.filters.live === 'ALL' || ev.bandId === state.filters.live);
+      const calWrap = document.getElementById('liveCalendarWrap');
+      calWrap.classList.toggle('hidden', !isCal);
+      if (isCal) renderMiniCalendar('liveCalendarWrap', 'live', new Set(list.map((e) => e.date)), 'openEventModalByDate');
+      document.getElementById('liveEventsList').innerHTML = list.map((ev) => `
+        <article class="clinic-card rounded-2xl p-4 border-teal-500/20 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="space-y-1">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-2 py-0.5 rounded bg-teal-500/15 text-teal-300 text-xs font-mono font-bold">${fmtDate(ev.date)} · ${esc(ev.time)}</span>
+              <span class="text-xs font-bold text-[#F3D98B]">${esc(ev.bandName)}</span>
+            </div>
+            <h4 class="text-base font-extrabold text-white">${esc(ev.venue || 'Evento Live')}${ev.location ? ` <span class="text-zinc-400 font-normal text-sm">· ${esc(ev.location)}</span>` : ''}</h4>
+            ${ev.notes ? `<div class="text-xs text-zinc-400">${esc(ev.notes)}</div>` : ''}
+          </div>
+          <div class="flex flex-wrap items-center justify-between sm:justify-end gap-2 shrink-0">
+            <button type="button" onclick="toggleEventPaid('${ev.id}')" class="px-2.5 py-1 rounded-full text-[10px] font-bold border ${ev.paid ? 'bg-emerald-500/20 border-emerald-500/40 text-emerald-300' : 'bg-amber-500/15 border-amber-500/35 text-amber-300'}">${ev.paid ? 'Pagato' : 'In attesa'}</button>
+            <span class="text-base font-mono font-extrabold text-emerald-400">${fmtEur(ev.cachet)}</span>
+            <button type="button" onclick='shareEvent(${JSON.stringify(ev)})' class="px-2 py-1.5 rounded-lg clinic-elevated text-teal-300 text-[11px] font-bold">SC-EVT</button>
+            <button type="button" onclick='sendEventToChat(${JSON.stringify(ev)})' class="px-2 py-1.5 rounded-lg clinic-elevated text-blue-300 text-[11px] font-bold">Chat</button>
+            <button type="button" onclick="openEventModal('${ev.id}')" class="px-2 py-1.5 rounded-lg clinic-elevated text-xs font-bold">Mod.</button>
+            <button type="button" onclick="deleteEvent('${ev.id}')" class="px-2 py-1.5 rounded-lg clinic-elevated text-rose-400 text-xs font-bold">✕</button>
+          </div>
+        </article>`).join('') || `<div class="clinic-card rounded-2xl p-8 text-center text-xs text-zinc-400">Nessun evento live</div>`;
+    }
+    function openEventModalByDate(d) { openEventModal(null, d); }
+
+    function renderInediti() {
+      const b = activeBand(), w = document.getElementById('originalsWorkspace');
+      if (!b) { w.innerHTML = `<div class="clinic-card rounded-2xl p-8 text-center text-xs text-zinc-400">Crea prima una band in Home</div>`; return; }
+      if (!b.originals?.length) { w.innerHTML = `<div class="clinic-card rounded-2xl p-8 text-center text-xs text-zinc-400">Nessun brano inedito</div>`; return; }
+      const o = activeOriginal();
+      const pills = b.originals.map((x) => `<button type="button" onclick="state.activeOriginalId='${x.id}';saveState();renderInediti()" class="px-3 py-1.5 rounded-xl text-xs font-bold border whitespace-nowrap ${x.id === o.id ? 'bg-rose-500 text-white border-rose-400' : 'bg-black text-zinc-300 border-white/10'}">${esc(x.title || 'Senza titolo')}</button>`).join('');
+      const blockBtns = BLOCK_LABELS.map((lbl) => `<button type="button" onclick="addBlock('${lbl}')" class="px-2.5 py-1.5 rounded-lg bg-black border border-violet-500/30 text-violet-200 text-[11px] font-bold">+ ${lbl}</button>`).join('');
+      const secs = (o.sections || []).map((s, idx) => `
+        <div class="rounded-xl bg-black border border-white/10 p-3 space-y-2">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="px-2.5 py-0.5 rounded bg-rose-500/15 text-rose-300 text-xs font-extrabold uppercase">${esc(s.label)}</span>
+            <div class="flex items-center gap-1">
+              <button type="button" onclick="adjBars('${s.id}',-1)" class="w-6 h-6 rounded clinic-elevated text-xs font-bold">−</button>
+              <span class="text-xs font-mono font-bold px-1">${s.bars} batt.</span>
+              <button type="button" onclick="adjBars('${s.id}',1)" class="w-6 h-6 rounded clinic-elevated text-xs font-bold">+</button>
+              <select onchange="updBlock('${s.id}','timeSig',this.value)" class="rounded bg-[#0a0a0c] border border-white/10 px-1.5 py-0.5 text-[11px] font-mono text-white">${TIME_SIGS.map((ts) => `<option value="${ts}" ${ts === s.timeSig ? 'selected' : ''}>${ts}</option>`).join('')}</select>
+              <button type="button" onclick="moveBlock('${s.id}',-1)" ${idx === 0 ? 'disabled' : ''} class="px-1.5 py-0.5 rounded clinic-elevated text-xs disabled:opacity-25">↑</button>
+              <button type="button" onclick="moveBlock('${s.id}',1)" ${idx === o.sections.length - 1 ? 'disabled' : ''} class="px-1.5 py-0.5 rounded clinic-elevated text-xs disabled:opacity-25">↓</button>
+              <button type="button" onclick="dupBlock('${s.id}')" class="px-1.5 py-0.5 rounded clinic-elevated text-[11px] text-[#F3D98B]">⧉</button>
+              <button type="button" onclick="delBlock('${s.id}')" class="px-1.5 py-0.5 rounded clinic-elevated text-[11px] text-rose-400">✕</button>
+            </div>
+          </div>
+          <textarea rows="2" oninput="updBlock('${s.id}','body',this.value)" placeholder="Testo, accordi o note di arrangiamento..." class="w-full rounded-lg bg-[#0a0a0c] border border-white/10 px-2.5 py-1.5 text-xs text-white">${esc(s.body || '')}</textarea>
+          <input type="text" value="${esc(s.audioMemo || '')}" oninput="updBlock('${s.id}','audioMemo',this.value)" placeholder="Link o nota memo audio per questa sezione..." class="w-full rounded-lg bg-[#0a0a0c] border border-white/[0.06] px-2.5 py-1 text-[11px] text-[#F3D98B]" />
+        </div>`).join('');
+      w.innerHTML = `
+        <div class="flex gap-2 overflow-x-auto no-scrollbar pb-1">${pills}</div>
+        <div class="clinic-card rounded-2xl p-4 border-rose-500/20 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <div class="text-xs text-zinc-400">${esc(o.artistName)} · ${esc(o.timeSig)} ${o.key ? `· ${esc(o.key)}` : ''} ${o.bpm ? `· ${esc(o.bpm)} BPM` : ''}</div>
+              <h3 class="text-xl font-extrabold text-white">${esc(o.title || 'Senza titolo')}</h3>
+            </div>
+            <div class="flex gap-1.5">
+              <button type="button" onclick="openOriginalModal('${o.id}')" class="px-3 py-1.5 rounded-lg clinic-elevated text-xs font-bold">Mod.</button>
+              <button type="button" onclick="deleteOriginal('${o.id}')" class="px-3 py-1.5 rounded-lg ${confirmDeleteOrigId === o.id ? 'bg-rose-600 text-white' : 'clinic-elevated text-rose-400'} text-xs font-bold">${confirmDeleteOrigId === o.id ? 'Conferma' : 'Elimina'}</button>
+            </div>
+          </div>
+          <div class="space-y-2">
+            <div class="text-[10px] font-bold uppercase text-violet-300">Struttura con Voci</div>
+            <div class="flex flex-wrap gap-1.5">${blockBtns}</div>
+            <div class="flex gap-2"><input type="text" id="customBlockInput" placeholder="Voce personalizzata" class="flex-1 rounded-xl bg-black border border-white/10 px-3 py-1.5 text-xs text-white" /><button type="button" onclick="addCustomBlock()" class="px-3 py-1.5 rounded-xl bg-violet-500/20 border border-violet-500/35 text-violet-200 text-xs font-bold">+ Aggiungi</button></div>
+          </div>
+          <div class="space-y-2.5">${secs || `<div class="text-xs text-zinc-500 text-center py-4">Clicca una voce sopra per costruire la struttura</div>`}</div>
+        </div>`;
+    }
+
+    function renderPersonal() {
+      const loc = state.lang === 'en' ? 'en-US' : state.lang === 'es' ? 'es-ES' : 'it-IT';
+      populateBandFilter('earnBandSelect', earnFilterBand);
+      const nowY = new Date().getFullYear();
+      const years = new Set([nowY - 1, nowY, nowY + 1]);
+      state.events.forEach((ev) => { if (ev.date) years.add(Number(ev.date.split('-')[0])); });
+      document.getElementById('earnMonthSelect').innerHTML = Array.from({ length: 12 }).map((_, i) => `<option value="${i + 1}" ${i + 1 === earnFilterMonth ? 'selected' : ''}>${new Date(2026, i, 1).toLocaleDateString(loc, { month: 'long' })}</option>`).join('');
+      document.getElementById('earnYearSelect').innerHTML = Array.from(years).sort((a, b) => b - a).map((y) => `<option value="${y}" ${y === earnFilterYear ? 'selected' : ''}>${y}</option>`).join('');
+
+      let gross = 0, paid = 0, pending = 0, expenses = 0;
+      const filtered = state.events.filter((ev) => {
+        if (earnFilterBand !== 'ALL' && ev.bandId !== earnFilterBand) return false;
+        if (!ev.date) return false;
+        const [ey, em] = ev.date.split('-').map(Number);
+        return ey === earnFilterYear && em === earnFilterMonth;
+      });
+      filtered.forEach((ev) => {
+        const c = Number(ev.cachet) || 0, s = Number(ev.expenses) || 0;
+        gross += c; expenses += s;
+        if (ev.paid) paid += c; else pending += c;
+      });
+      const net = gross - expenses;
+      const selBand = state.bands.find((b) => b.id === earnFilterBand) || activeBand();
+      const customDiv = parseInt(document.getElementById('earnCustomDivider').value, 10);
+      const divider = customDiv > 0 ? customDiv : Math.max(1, selBand?.memberCount || selBand?.members?.length || 1);
+      const share = net / divider;
+
+      document.getElementById('earnGrossVal').textContent = fmtEur(gross);
+      document.getElementById('earnPaidVal').textContent = fmtEur(paid);
+      document.getElementById('earnPendingVal').textContent = fmtEur(pending);
+      document.getElementById('earnExpensesVal').textContent = fmtEur(expenses);
+      document.getElementById('earnNetVal').textContent = fmtEur(net);
+      document.getElementById('earnShareVal').textContent = fmtEur(share);
+      document.getElementById('earnDetailsCount').textContent = `${filtered.length} eventi`;
+      document.getElementById('earnDetailsList').innerHTML = filtered.map((ev) => `
+        <div class="rounded-xl bg-black border border-white/[0.08] px-3 py-2.5 flex flex-wrap items-center justify-between gap-2">
+          <div class="min-w-0">
+            <div class="text-xs font-bold text-white truncate">${esc(ev.venue || 'Evento Live')} <span class="text-[#F3D98B]">· ${esc(ev.bandName || 'Band')}</span></div>
+            <div class="text-[10px] font-mono text-zinc-400">${fmtDate(ev.date)} · Cachet: ${fmtEur(ev.cachet)} · Spese: ${fmtEur(ev.expenses)}</div>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button type="button" onclick="quickEditExpense('${ev.id}')" class="px-2 py-0.5 rounded-lg clinic-elevated text-[10px] font-bold text-rose-300">Spese</button>
+            <button type="button" onclick="toggleEventPaid('${ev.id}')" class="px-2 py-0.5 rounded-full text-[10px] font-bold border ${ev.paid ? 'bg-emerald-500/20 border-emerald-500/40 text-emerald-300' : 'bg-amber-500/15 border-amber-500/35 text-amber-300'}">${ev.paid ? 'Pagato' : 'In attesa'}</button>
+          </div>
+        </div>`).join('') || `<div class="text-xs text-zinc-500 text-center py-2">Nessun evento live in questo mese</div>`;
+
+      // Appointments
+      populateBandFilter('apptBandFilter', state.filters.appt);
+      const isCal = state.views.appt === 'calendar';
+      document.getElementById('apptViewListBtn').className = `px-2.5 py-1 rounded-lg text-[11px] font-bold ${!isCal ? 'bg-teal-500 text-black' : 'text-zinc-400'}`;
+      document.getElementById('apptViewCalBtn').className = `px-2.5 py-1 rounded-lg text-[11px] font-bold ${isCal ? 'bg-teal-500 text-black' : 'text-zinc-400'}`;
+      const appts = state.appointments.filter(a => state.filters.appt === 'ALL' || a.bandId === state.filters.appt || state.bands.find(b=>b.id===state.filters.appt)?.name === a.bandName);
+      const calWrap = document.getElementById('apptCalendarWrap');
+      calWrap.classList.toggle('hidden', !isCal);
+      if (isCal) renderMiniCalendar('apptCalendarWrap', 'appt', new Set(appts.map((a) => a.date)), 'openApptModalByDate');
+      document.getElementById('apptListContainer').innerHTML = appts.map((a) => `
+        <div class="rounded-xl bg-black border border-teal-500/20 p-3 flex items-start justify-between gap-2">
+          <div class="space-y-0.5">
+            <div class="text-xs font-extrabold text-[#F3D98B]">${esc(a.bandName)}</div>
+            <div class="text-xs font-mono text-teal-300">${fmtDate(a.date)} · ${esc(a.time)}${a.location ? ` — ${esc(a.location)}` : ''}</div>
+            ${a.notes ? `<div class="text-xs text-zinc-400">${esc(a.notes)}</div>` : ''}
+          </div>
+          <div class="flex gap-1 shrink-0">
+            <button type="button" onclick='shareEvent(${JSON.stringify(a)})' class="px-2 py-1 rounded-lg clinic-elevated text-teal-300 text-[10px] font-bold">SC-EVT</button>
+            <button type="button" onclick='sendEventToChat(${JSON.stringify(a)})' class="px-2 py-1 rounded-lg clinic-elevated text-blue-300 text-[10px] font-bold">Chat</button>
+            <button type="button" onclick="openApptModal('${a.id}')" class="px-2 py-1 rounded-lg clinic-elevated text-[10px] font-bold">Mod.</button>
+            <button type="button" onclick="deleteAppt('${a.id}')" class="px-2 py-1 rounded-lg clinic-elevated text-rose-400 text-[10px] font-bold">✕</button>
+          </div>
+        </div>`).join('') || `<div class="text-xs text-zinc-500 text-center py-2">Nessun appuntamento</div>`;
+
+      // Wishlist
+      document.getElementById('wishlistContainer').innerHTML = state.wishlist.map((w) => `
+        <div class="rounded-xl bg-black border ${w.purchased ? 'border-emerald-500/30' : 'border-white/10'} p-3 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <button type="button" onclick="toggleWishlistItem('${w.id}')" class="w-5 h-5 rounded border text-xs ${w.purchased ? 'bg-emerald-500 text-black font-bold' : 'border-zinc-600 text-transparent'}">✓</button>
+            <div class="min-w-0">
+              <div class="text-sm font-bold ${w.purchased ? 'line-through text-zinc-500' : 'text-white'} truncate">${esc(w.name || 'Desiderio')}</div>
+              ${w.price ? `<div class="text-[11px] font-mono text-[#F3D98B]">${fmtEur(w.price)}</div>` : ''}
+            </div>
+          </div>
+          <div class="flex gap-1"><button type="button" onclick="openWishlistModal('${w.id}')" class="px-2 py-1 rounded-lg clinic-elevated text-xs font-bold">Mod.</button><button type="button" onclick="deleteWishlistItem('${w.id}')" class="px-2 py-1 rounded-lg clinic-elevated text-rose-400 text-xs font-bold">✕</button></div>
+        </div>`).join('') || `<div class="text-xs text-zinc-500 text-center py-2">Lista vuota</div>`;
+
+      // Personal Notes
+      document.getElementById('personalNotesList').innerHTML = state.personalNotes.map((n) => `
+        <div class="rounded-xl bg-black border border-white/10 p-3 space-y-1">
+          <div class="flex items-center justify-between">
+            <h4 class="text-sm font-bold text-white">${esc(n.title || 'Nota')}</h4>
+            <div class="flex gap-1"><button type="button" onclick="openPersonalNoteModal('${n.id}')" class="px-2 py-1 rounded-lg clinic-elevated text-xs font-bold">Mod.</button><button type="button" onclick="deletePersonalNote('${n.id}')" class="px-2 py-1 rounded-lg clinic-elevated text-rose-400 text-xs font-bold">✕</button></div>
+          </div>
+          ${n.body ? `<p class="text-xs text-zinc-300 whitespace-pre-line">${esc(n.body)}</p>` : ''}
+        </div>`).join('') || `<div class="text-xs text-zinc-500 text-center py-2">Nessun appunto</div>`;
+    }
+    function openApptModalByDate(d) { openApptModal(null, d); }
+
+    // INIT
+    window.addEventListener('DOMContentLoaded', () => {
+      document.documentElement.lang = state.lang || 'it';
+      initChordSelect();
+      applyTheme();
+      applyI18n();
+      renderAll();
+    });
+  </script>
+</body>
+</html>
