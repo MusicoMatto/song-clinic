@@ -2,757 +2,1302 @@
 <html lang="it" class="dark">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>SONG CLINIC — Studio & Live OS</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SONG - CLINIC</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'system-ui', 'sans-serif'],
-            mono: ['JetBrains Mono', 'monospace']
-          },
-          colors: {
-            gold: {
-              DEFAULT: '#D4AF37',
-              light: '#F3D98B',
-              dark: '#9E7B1B'
-            }
-          }
-        }
-      }
-    };
-  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
-    body { font-family: 'Inter', system-ui, sans-serif; }
-    .mono { font-family: 'JetBrains Mono', monospace; }
-    .glass { background: rgba(18, 20, 26, 0.88); backdrop-filter: blur(12px); }
-    .stage-mode { background: #050507 !important; }
+    :root {
+      --bg-main: #09090b;
+      --surface: #111114;
+      --surface-2: #18181d;
+      --border: rgba(255, 255, 255, 0.09);
+      --text-main: #f4f4f5;
+      --text-muted: #a1a1aa;
+      --gold: #D4AF37;
+    }
+    html[data-theme="light"] {
+      --bg-main: #f5f4f0;
+      --surface: #ffffff;
+      --surface-2: #eceae4;
+      --border: rgba(24, 24, 27, 0.12);
+      --text-main: #18181b;
+      --text-muted: #52525b;
+    }
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      overflow-x: hidden;
+    }
+    .font-mono { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace; }
+    .surface { background-color: var(--surface); border: 1px solid var(--border); }
+    .surface-2 { background-color: var(--surface-2); border: 1px solid var(--border); }
+    .gold-btn {
+      background: linear-gradient(135deg, #e5c158 0%, #D4AF37 55%, #b38b1d 100%);
+      color: #09090b;
+      font-weight: 700;
+    }
+    .tab-btn.active, .mob-tab.active {
+      color: #D4AF37;
+      border-color: #D4AF37;
+      background-color: rgba(212, 175, 55, 0.1);
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
   </style>
 </head>
-<body class="bg-zinc-950 text-zinc-100 min-h-screen pb-24">
-  <!-- Header -->
-  <header class="sticky top-0 z-40 glass border-b border-zinc-800/80">
-    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
-      <div class="flex items-center gap-3 min-w-0">
-        <!-- Logo SVG precedente -->
-        <svg class="w-10 h-10 shrink-0" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-          <circle cx="32" cy="32" r="29" stroke="#D4AF37" stroke-width="2.5" fill="#141418"/>
-          <circle cx="32" cy="32" r="19" stroke="#D4AF37" stroke-opacity="0.45" stroke-width="1.5" stroke-dasharray="4 3"/>
-          <path d="M16 32h7l3-9 5 18 4-13 3 4h11" stroke="#F3D98B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-          <path d="M32 13v38M22 23l20 18M42 23L22 41" stroke="#D4AF37" stroke-opacity="0.22" stroke-width="1.2"/>
-          <circle cx="32" cy="32" r="4.5" fill="#D4AF37"/>
+<body class="min-h-screen flex flex-col">
+  <!-- Header principale con etichetta gialla SONG - CLINIC e azioni nell'ordine richiesto -->
+  <header class="sticky top-0 z-40 backdrop-blur-md bg-[var(--bg-main)]/90 border-b border-[var(--border)]">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <!-- Logo SVG originale dorato -->
+        <svg class="w-9 h-9 shrink-0" viewBox="0 0 64 64" fill="none" aria-label="Logo Song Clinic">
+          <circle cx="32" cy="32" r="29" fill="#141418" stroke="#D4AF37" stroke-width="2.5" />
+          <circle cx="32" cy="32" r="20" stroke="#D4AF37" stroke-opacity="0.35" stroke-width="1.5" stroke-dasharray="4 3" />
+          <path d="M16 32H24L28 22L34 42L38 30L42 32H48" stroke="#D4AF37" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M32 13V19M32 45V51" stroke="#F5D77F" stroke-width="2" stroke-linecap="round" />
         </svg>
-        <div class="min-w-0">
-          <div class="text-[10px] font-bold tracking-[0.22em] text-amber-300 uppercase leading-none">SONG - CLINIC</div>
-          <h1 class="text-lg sm:text-xl font-extrabold text-white tracking-tight truncate">SONG CLINIC</h1>
+        <div class="leading-tight min-w-0">
+          <div class="text-[10px] font-mono uppercase tracking-[0.22em] text-[#D4AF37] truncate">SONG - CLINIC</div>
+          <div id="headerTitle" class="text-sm sm:text-base font-extrabold tracking-tight text-white truncate">SONG CLINIC</div>
         </div>
       </div>
 
-      <div class="flex items-center gap-2 shrink-0">
-        <button id="btnTools" class="px-3 py-1.5 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/40 text-amber-200 text-xs sm:text-sm font-semibold transition">
-          Tools
-        </button>
-        <button id="btnStage" class="px-3 py-1.5 rounded-lg bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 text-xs sm:text-sm font-medium transition">
-          Stage
-        </button>
-        <button id="btnSettings" class="px-3 py-1.5 rounded-lg bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-xs sm:text-sm text-zinc-300 transition">
-          Backup
-        </button>
-      </div>
+      <!-- Ordine esatto: Profilo, Generatore chiavi, Tools, Impostazioni -->
+      <nav class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <button onclick="openModal('profileModal')" class="px-2.5 py-2 rounded-xl text-xs font-semibold surface-2 hover:border-[#D4AF37]/60 transition">Profilo</button>
+        <button onclick="openModal('keysModal')" class="px-2.5 py-2 rounded-xl text-xs font-semibold surface-2 hover:border-[#D4AF37]/60 transition">Generatore chiavi</button>
+        <button onclick="openToolsModal('metronome')" class="px-2.5 py-2 rounded-xl text-xs font-semibold gold-btn hover:brightness-110 transition">Tools</button>
+        <button onclick="openModal('settingsModal')" class="px-2.5 py-2 rounded-xl text-xs font-semibold surface-2 hover:border-[#D4AF37]/60 transition">Impostazioni</button>
+      </nav>
     </div>
 
-    <!-- Navigazione (senza Chat) -->
-    <nav class="max-w-6xl mx-auto px-4 pb-2 flex gap-1.5 overflow-x-auto text-xs sm:text-sm">
-      <button data-tab="home" class="tab-btn px-3 py-1.5 rounded-lg font-medium bg-amber-400 text-zinc-950">Home</button>
-      <button data-tab="prove" class="tab-btn px-3 py-1.5 rounded-lg font-medium text-zinc-400 hover:text-white hover:bg-zinc-900">Prove</button>
-      <button data-tab="scaletta" class="tab-btn px-3 py-1.5 rounded-lg font-medium text-zinc-400 hover:text-white hover:bg-zinc-900">Scaletta</button>
-      <button data-tab="inediti" class="tab-btn px-3 py-1.5 rounded-lg font-medium text-zinc-400 hover:text-white hover:bg-zinc-900">Inediti</button>
-      <button data-tab="chiavi" class="tab-btn px-3 py-1.5 rounded-lg font-medium text-zinc-400 hover:text-white hover:bg-zinc-900">Chiavi Remote</button>
-      <button data-tab="personale" class="tab-btn px-3 py-1.5 rounded-lg font-medium text-zinc-400 hover:text-white hover:bg-zinc-900">Area Personale</button>
-    </nav>
+    <!-- Barra navigazione desktop (6 sezioni, Chat rimossa) -->
+    <div class="hidden md:block border-t border-[var(--border)]">
+      <div class="max-w-7xl mx-auto px-6 flex items-center gap-1 py-1.5">
+        <button data-tab="home" class="tab-btn active px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider border border-transparent transition">Home</button>
+        <button data-tab="rehearsals" class="tab-btn px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider border border-transparent transition">Prove</button>
+        <button data-tab="setlist" class="tab-btn px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider border border-transparent transition">Scaletta</button>
+        <button data-tab="live" class="tab-btn px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider border border-transparent transition">Live</button>
+        <button data-tab="songs" class="tab-btn px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider border border-transparent transition">Inediti</button>
+        <button data-tab="area" class="tab-btn px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider border border-transparent transition">Area Personale</button>
+      </div>
+    </div>
   </header>
 
-  <main id="app" class="max-w-6xl mx-auto px-4 pt-6 space-y-6"></main>
-
-  <!-- Modal Tools -->
-  <div id="modalTools" class="fixed inset-0 z-50 hidden bg-black/75 p-4 overflow-y-auto">
-    <div class="max-w-4xl mx-auto bg-zinc-900 border border-zinc-800 rounded-2xl p-5 space-y-5">
-      <div class="flex items-center justify-between">
-        <h2 class="text-lg font-bold text-amber-300">Tools — Studio & Live</h2>
-        <button onclick="closeModal('modalTools')" class="px-3 py-1 rounded-lg bg-zinc-800 text-sm">Chiudi</button>
+  <!-- Contenuto principale -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-5 pb-24 md:pb-10 space-y-6">
+    <!-- TAB: HOME -->
+    <section id="tab-home" class="tab-panel space-y-5">
+      <div class="surface rounded-3xl p-5 sm:p-7 flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div class="flex items-center gap-4">
+          <svg class="w-14 h-14 shrink-0" viewBox="0 0 64 64" fill="none">
+            <circle cx="32" cy="32" r="29" fill="#141418" stroke="#D4AF37" stroke-width="2.5" />
+            <circle cx="32" cy="32" r="19" stroke="#D4AF37" stroke-opacity="0.4" stroke-width="1.5" stroke-dasharray="4 3" />
+            <path d="M16 32H24L28 22L34 42L38 30L42 32H48" stroke="#D4AF37" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <div>
+            <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight">My Organizer..Studio &amp; Live</h1>
+            <p class="text-xs sm:text-sm text-[var(--text-muted)]">Seleziona con la spunta le voci importanti da mostrare nella tua Home.</p>
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button onclick="openModal('bandModal')" class="px-4 py-2.5 rounded-xl text-xs font-bold gold-btn">+ Band</button>
+          <button onclick="openToolsModal('recorder')" class="px-4 py-2.5 rounded-xl text-xs font-semibold surface-2">Memo Audio</button>
+        </div>
       </div>
 
-      <div class="grid md:grid-cols-2 gap-4">
-        <!-- Metronomo -->
-        <div class="bg-zinc-950 border border-zinc-800 rounded-xl p-4 space-y-3">
-          <div class="flex items-center justify-between">
-            <h3 class="font-semibold text-white">Metronomo</h3>
-            <span id="metroBpmLabel" class="mono text-amber-300 font-bold">120 BPM</span>
+      <!-- Selettore spunte voci importanti Home -->
+      <div class="surface rounded-2xl p-4">
+        <div class="text-xs font-bold uppercase tracking-wider text-[#D4AF37] mb-3">Voci importanti in Home (spunta per attivare)</div>
+        <div id="homeChecklist" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2 text-xs"></div>
+      </div>
+
+      <!-- Griglia dinamica Home -->
+      <div id="homeWidgets" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </section>
+
+    <!-- TAB: PROVE (senza scritta & RSVP) -->
+    <section id="tab-rehearsals" class="tab-panel hidden space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-xl font-extrabold">Prove</h2>
+          <p class="text-xs text-[var(--text-muted)]">Gestione sessioni di prova per band.</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button onclick="setRehearsalView('list')" id="viewListBtn" class="px-3 py-2 rounded-xl text-xs font-bold gold-btn">Lista</button>
+          <button onclick="setRehearsalView('calendar')" id="viewCalBtn" class="px-3 py-2 rounded-xl text-xs font-semibold surface-2">Calendario</button>
+          <button onclick="openModal('rehearsalModal')" class="px-4 py-2 rounded-xl text-xs font-bold gold-btn">+ Nuova Prova</button>
+        </div>
+      </div>
+      <div id="rehearsalsContainer" class="space-y-3"></div>
+    </section>
+
+    <!-- TAB: SCALETTA -->
+    <section id="tab-setlist" class="tab-panel hidden space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-xl font-extrabold">Scaletta</h2>
+          <p class="text-xs text-[var(--text-muted)]">Durata brani + buffer tra brani per singola band e Totale minuti Live.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <select id="setlistBandFilter" onchange="renderSetlist()" class="px-3 py-2 rounded-xl text-xs surface-2 font-semibold"></select>
+          <button onclick="openModal('setlistModal')" class="px-4 py-2 rounded-xl text-xs font-bold gold-btn">+ Brano</button>
+          <button onclick="openStageMode()" class="px-4 py-2 rounded-xl text-xs font-semibold surface-2 border-[#D4AF37]/50">Modalità Stage</button>
+        </div>
+      </div>
+
+      <!-- Riepilogo tempi Scaletta -->
+      <div id="setlistStats" class="grid grid-cols-1 sm:grid-cols-3 gap-3"></div>
+
+      <!-- Controllo buffer tra brani per band -->
+      <div class="surface rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
+        <div class="text-xs font-semibold">Buffer tra brani (minuti) per la band selezionata:</div>
+        <div class="flex items-center gap-2">
+          <input id="bufferInput" type="number" min="0" max="30" step="0.5" value="1" onchange="updateBandBuffer()" class="w-24 px-3 py-1.5 rounded-xl text-xs font-mono surface-2" />
+          <span class="text-xs text-[var(--text-muted)]">min / cambio</span>
+        </div>
+      </div>
+
+      <div id="setlistItems" class="space-y-2.5"></div>
+    </section>
+
+    <!-- TAB: LIVE -->
+    <section id="tab-live" class="tab-panel hidden space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-xl font-extrabold">Live</h2>
+          <p class="text-xs text-[var(--text-muted)]">Eventi live, spese ed export CSV.</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button onclick="exportLiveCSV()" class="px-3 py-2 rounded-xl text-xs font-semibold surface-2">Export CSV</button>
+          <button onclick="openModal('liveModal')" class="px-4 py-2 rounded-xl text-xs font-bold gold-btn">+ Evento Live</button>
+        </div>
+      </div>
+      <div id="liveList" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+    </section>
+
+    <!-- TAB: INEDITI -->
+    <section id="tab-songs" class="tab-panel hidden space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-xl font-extrabold">Inediti</h2>
+          <p class="text-xs text-[var(--text-muted)]">Struttura del brano, giri/battute, accordi e testi.</p>
+        </div>
+        <button onclick="openModal('songModal')" class="px-4 py-2 rounded-xl text-xs font-bold gold-btn">+ Nuovo Inedito</button>
+      </div>
+      <div id="songsList" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+    </section>
+
+    <!-- TAB: AREA PERSONALE (con Contatore Cachet completo) -->
+    <section id="tab-area" class="tab-panel hidden space-y-5">
+      <div class="surface rounded-3xl p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-xl font-extrabold">Contatore Cachet</h2>
+            <p class="text-xs text-[var(--text-muted)]">Quota Personale e Quota Band selezionabili, filtri e registrazioni rapide.</p>
           </div>
-          <input id="metroBpm" type="range" min="40" max="240" value="120" class="w-full accent-amber-400" oninput="updateMetroLabel()" />
-          <div class="flex items-center gap-2">
-            <label class="text-xs text-zinc-400">Tempo:</label>
-            <select id="metroSig" class="bg-zinc-900 border border-zinc-700 rounded-lg px-2.5 py-1.5 text-sm">
-              <option value="2">2/4</option>
-              <option value="3">3/4</option>
-              <option value="4" selected>4/4</option>
-              <option value="5">5/4</option>
-              <option value="6">6/8</option>
-              <option value="7">7/8</option>
-              <option value="9">9/8</option>
-              <option value="12">12/8</option>
-            </select>
-            <button id="metroToggle" onclick="toggleMetronome()" class="ml-auto px-4 py-1.5 rounded-lg bg-amber-400 text-zinc-950 font-semibold text-sm">Avvia</button>
-          </div>
-          <div id="metroBeats" class="flex flex-wrap gap-1.5 pt-1"></div>
+          <button onclick="openModal('feeModal')" class="px-4 py-2 rounded-xl text-xs font-bold gold-btn">+ Registra Cachet</button>
         </div>
 
-        <!-- Accordatore Cromatico SVG -->
-        <div class="bg-zinc-950 border border-zinc-800 rounded-xl p-4 space-y-3">
-          <div class="flex items-center justify-between">
-            <h3 class="font-semibold text-white">Accordatore Cromatico</h3>
-            <button onclick="toggleTuner()" id="tunerToggle" class="px-3 py-1 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-xs font-semibold">Attiva Mic</button>
-          </div>
-          <svg viewBox="0 0 240 120" class="w-full max-h-32 mx-auto">
-            <path d="M 25 105 A 95 95 0 0 1 215 105" fill="none" stroke="#3f3f46" stroke-width="10" stroke-linecap="round"/>
-            <line id="tunerNeedle" x1="120" y1="105" x2="120" y2="24" stroke="#D4AF37" stroke-width="4" stroke-linecap="round"/>
-            <circle cx="120" cy="105" r="7" fill="#F3D98B"/>
-          </svg>
-          <div class="text-center">
-            <div id="tunerNote" class="text-2xl font-extrabold mono text-amber-300">--</div>
-            <div id="tunerFreq" class="text-xs text-zinc-400 mono">0.0 Hz</div>
+        <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
+          <select id="feeQuotaType" onchange="renderArea()" class="px-3 py-2 rounded-xl text-xs font-semibold surface-2">
+            <option value="personal">Quota Personale</option>
+            <option value="band">Quota Band</option>
+          </select>
+          <select id="feeBandFilter" onchange="renderArea()" class="px-3 py-2 rounded-xl text-xs font-semibold surface-2"></select>
+          <input id="feeMonthFilter" type="month" onchange="renderArea()" class="px-3 py-2 rounded-xl text-xs font-mono surface-2" />
+          <div class="surface-2 rounded-xl px-4 py-2 flex items-center justify-between">
+            <span class="text-xs text-[var(--text-muted)]">Totale</span>
+            <span id="feeTotalDisplay" class="text-base font-extrabold font-mono text-[#D4AF37]">€ 0.00</span>
           </div>
         </div>
 
-        <!-- Accordi, Modi e Scale -->
-        <div class="bg-zinc-950 border border-zinc-800 rounded-xl p-4 space-y-3">
-          <h3 class="font-semibold text-white">Accordi, Modi e Scale</h3>
-          <div class="grid grid-cols-2 gap-2">
-            <select id="chordRoot" onchange="renderChordLibrary()" class="bg-zinc-900 border border-zinc-700 rounded-lg px-2.5 py-2 text-sm">
-              <option>C</option><option>C#</option><option>D</option><option>D#</option>
-              <option>E</option><option>F</option><option>F#</option><option>G</option>
-              <option>G#</option><option>A</option><option>A#</option><option>B</option>
-            </select>
-            <select id="chordType" onchange="renderChordLibrary()" class="bg-zinc-900 border border-zinc-700 rounded-lg px-2.5 py-2 text-sm">
-              <option value="maj">Maggiore</option>
-              <option value="min">Minore</option>
-              <option value="7">7</option>
-              <option value="maj7">Maj7</option>
-              <option value="m7">m7</option>
-              <option value="sus4">sus4</option>
-              <option value="dim">dim</option>
-              <option value="aug">aug</option>
-              <option value="scale_maj">Scala Maggiore</option>
-              <option value="scale_min">Minore Naturale</option>
-              <option value="pent_min">Pentatonica Minore</option>
-            </select>
-          </div>
-          <div id="chordOutput" class="p-3 rounded-lg bg-zinc-900 border border-zinc-800 mono text-sm text-amber-200"></div>
-        </div>
+        <div id="feesList" class="space-y-2"></div>
+      </div>
 
-        <!-- Registratore Memo (IndexedDB) -->
-        <div class="bg-zinc-950 border border-zinc-800 rounded-xl p-4 space-y-3">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="surface rounded-2xl p-4 space-y-3">
           <div class="flex items-center justify-between">
-            <h3 class="font-semibold text-white">Registratore Memo (IndexedDB)</h3>
-            <button id="recBtn" onclick="toggleRecording()" class="px-3 py-1 rounded-lg bg-rose-600 hover:bg-rose-500 text-white text-xs font-semibold">Registra</button>
+            <h3 class="text-sm font-bold">Appuntamenti</h3>
+            <button onclick="addQuickItem('appointments', 'Appuntamento')" class="text-xs font-bold text-[#D4AF37]">+ Aggiungi</button>
           </div>
-          <div id="memoList" class="space-y-2 max-h-48 overflow-y-auto text-sm"></div>
+          <div id="appointmentsList" class="space-y-2 text-xs"></div>
+        </div>
+        <div class="surface rounded-2xl p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-bold">Wishlist Gear</h3>
+            <button onclick="addQuickItem('wishlist', 'Gear')" class="text-xs font-bold text-[#D4AF37]">+ Aggiungi</button>
+          </div>
+          <div id="wishlistList" class="space-y-2 text-xs"></div>
+        </div>
+        <div class="surface rounded-2xl p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-bold">Note</h3>
+            <button onclick="addQuickItem('notes', 'Nota')" class="text-xs font-bold text-[#D4AF37]">+ Aggiungi</button>
+          </div>
+          <div id="notesList" class="space-y-2 text-xs"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Navigazione mobile (6 colonne, Chat rimossa) -->
+  <nav class="md:hidden fixed bottom-0 inset-x-0 z-40 backdrop-blur-md bg-[var(--bg-main)]/95 border-t border-[var(--border)] grid grid-cols-6 gap-0.5 p-1">
+    <button data-tab="home" class="mob-tab active py-2 rounded-lg text-[10px] font-bold">Home</button>
+    <button data-tab="rehearsals" class="mob-tab py-2 rounded-lg text-[10px] font-bold">Prove</button>
+    <button data-tab="setlist" class="mob-tab py-2 rounded-lg text-[10px] font-bold">Scaletta</button>
+    <button data-tab="live" class="mob-tab py-2 rounded-lg text-[10px] font-bold">Live</button>
+    <button data-tab="songs" class="mob-tab py-2 rounded-lg text-[10px] font-bold">Inediti</button>
+    <button data-tab="area" class="mob-tab py-2 rounded-lg text-[10px] font-bold">Area</button>
+  </nav>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-20 md:bottom-6 right-4 z-50 hidden px-4 py-2.5 rounded-xl bg-[#D4AF37] text-zinc-950 text-xs font-extrabold shadow-xl"></div>
+
+  <!-- MODAL: PROFILO -->
+  <div id="profileModal" class="fixed inset-0 z-50 hidden bg-black/75 p-4 flex items-center justify-center">
+    <div class="surface rounded-3xl max-w-md w-full p-6 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-lg font-extrabold">Profilo Musicista</h3>
+        <button onclick="closeModal('profileModal')" class="text-xs px-2.5 py-1 rounded-lg surface-2">Chiudi</button>
+      </div>
+      <input id="profileName" placeholder="Nome / Nome d'arte" class="w-full px-3.5 py-2.5 rounded-xl text-sm surface-2" />
+      <input id="profileRole" placeholder="Strumento / Ruolo" class="w-full px-3.5 py-2.5 rounded-xl text-sm surface-2" />
+      <button onclick="saveProfile()" class="w-full py-2.5 rounded-xl text-sm gold-btn">Salva Profilo</button>
+    </div>
+  </div>
+
+  <!-- MODAL: GENERATORE CHIAVI (SC-REMOTE:) -->
+  <div id="keysModal" class="fixed inset-0 z-50 hidden bg-black/75 p-4 flex items-center justify-center">
+    <div class="surface rounded-3xl max-w-lg w-full p-6 space-y-4 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between">
+        <h3 class="text-lg font-extrabold">Generatore di Chiavi Remoto</h3>
+        <button onclick="closeModal('keysModal')" class="text-xs px-2.5 py-1 rounded-lg surface-2">Chiudi</button>
+      </div>
+      <p class="text-xs text-[var(--text-muted)]">Genera un codice <strong>SC-REMOTE:</strong> per inviare una prova o un cachet al singolo musicista della band.</p>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+        <select id="remoteBand" class="px-3 py-2 rounded-xl text-xs surface-2"></select>
+        <input id="remoteMusician" placeholder="Nome musicista" class="px-3 py-2 rounded-xl text-xs surface-2" />
+        <select id="remoteType" class="px-3 py-2 rounded-xl text-xs surface-2">
+          <option value="rehearsal">Prova</option>
+          <option value="fee">Cachet</option>
+        </select>
+        <input id="remoteTitle" placeholder="Titolo / Evento" class="px-3 py-2 rounded-xl text-xs surface-2" />
+        <input id="remoteDate" type="date" class="px-3 py-2 rounded-xl text-xs surface-2" />
+        <input id="remoteAmount" type="number" step="0.01" placeholder="Importo € (se cachet)" class="px-3 py-2 rounded-xl text-xs surface-2" />
+      </div>
+      <button onclick="generateRemoteKey()" class="w-full py-2.5 rounded-xl text-xs gold-btn">Genera Codice SC-REMOTE</button>
+      <textarea id="remoteKeyOutput" rows="3" readonly class="w-full px-3 py-2 rounded-xl text-xs font-mono surface-2"></textarea>
+      <button onclick="shareRemoteKey()" class="w-full py-2.5 rounded-xl text-xs font-bold surface-2 border-[#D4AF37]/60">Condividi Codice</button>
+      <div class="border-t border-[var(--border)] pt-3 space-y-2">
+        <div class="text-xs font-bold">Importa Codice Ricevuto</div>
+        <div class="flex gap-2">
+          <input id="remoteKeyInput" placeholder="Incolla SC-REMOTE:..." class="flex-1 px-3 py-2 rounded-xl text-xs font-mono surface-2" />
+          <button onclick="redeemRemoteKey()" class="px-4 py-2 rounded-xl text-xs gold-btn">Aggiungi</button>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- Modal Backup / Salvataggio -->
-  <div id="modalSettings" class="fixed inset-0 z-50 hidden bg-black/75 p-4 overflow-y-auto">
-    <div class="max-w-lg mx-auto bg-zinc-900 border border-zinc-800 rounded-2xl p-5 space-y-4">
+  <!-- MODAL: IMPOSTAZIONI (Tema + Backup/Restore JSON) -->
+  <div id="settingsModal" class="fixed inset-0 z-50 hidden bg-black/75 p-4 flex items-center justify-center">
+    <div class="surface rounded-3xl max-w-md w-full p-6 space-y-4">
       <div class="flex items-center justify-between">
-        <h2 class="text-lg font-bold text-white">Salvataggio & Backup JSON</h2>
-        <button onclick="closeModal('modalSettings')" class="px-3 py-1 rounded-lg bg-zinc-800 text-sm">Chiudi</button>
+        <h3 class="text-lg font-extrabold">Impostazioni</h3>
+        <button onclick="closeModal('settingsModal')" class="text-xs px-2.5 py-1 rounded-lg surface-2">Chiudi</button>
       </div>
-      <p class="text-sm text-zinc-400">I dati strutturati sono salvati in <span class="mono text-zinc-200">localStorage</span>; i memo audio risiedono in IndexedDB (<span class="mono text-zinc-200">song_clinic_recorder_db</span>).</p>
-      <div class="flex flex-wrap gap-2">
-        <button onclick="saveProject(); toast('Progetto salvato in locale');" class="px-4 py-2 rounded-lg bg-amber-400 text-zinc-950 font-semibold text-sm">Salva progetto</button>
-        <button onclick="exportJson()" class="px-4 py-2 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-sm">Esporta JSON</button>
-        <label class="px-4 py-2 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-sm cursor-pointer">
-          Importa JSON <input type="file" accept="application/json" class="hidden" onchange="importJson(event)" />
+      <div class="space-y-2">
+        <label class="text-xs font-semibold">Tema</label>
+        <select id="themeSelect" onchange="setTheme(this.value)" class="w-full px-3 py-2.5 rounded-xl text-sm surface-2">
+          <option value="dark">Scuro (Gold)</option>
+          <option value="light">Chiaro</option>
+        </select>
+      </div>
+      <div class="grid grid-cols-2 gap-2">
+        <button onclick="saveProject()" class="col-span-2 py-2.5 rounded-xl text-xs font-bold gold-btn">Salva progetto (Locale + JSON)</button>
+        <button onclick="exportStateJSON()" class="py-2.5 rounded-xl text-xs font-bold surface-2">Esporta JSON</button>
+        <label class="py-2.5 rounded-xl text-xs font-bold surface-2 text-center cursor-pointer">
+          Importa JSON
+          <input type="file" accept="application/json" onchange="importStateJSON(event)" class="hidden" />
         </label>
       </div>
     </div>
   </div>
 
-  <div id="toast" class="fixed bottom-5 right-5 z-[60] hidden px-4 py-2.5 rounded-xl bg-amber-400 text-zinc-950 font-semibold text-sm shadow-xl"></div>
+  <!-- MODAL: TOOLS (Metronomo, Accordatore Lancetta, Accordi/Scale, Registratore Memo IndexedDB) -->
+  <div id="toolsModal" class="fixed inset-0 z-50 hidden bg-black/75 p-4 flex items-center justify-center">
+    <div class="surface rounded-3xl max-w-2xl w-full p-6 space-y-4 max-h-[92vh] overflow-y-auto">
+      <div class="flex items-center justify-between">
+        <h3 class="text-lg font-extrabold">Tools</h3>
+        <button onclick="closeModal('toolsModal')" class="text-xs px-2.5 py-1 rounded-lg surface-2">Chiudi</button>
+      </div>
+      <div class="grid grid-cols-4 gap-1.5">
+        <button data-tool="metronome" onclick="switchTool('metronome')" class="tool-tab py-2 rounded-xl text-xs font-bold surface-2">Metronomo</button>
+        <button data-tool="tuner" onclick="switchTool('tuner')" class="tool-tab py-2 rounded-xl text-xs font-bold surface-2">Accordatore</button>
+        <button data-tool="chords" onclick="switchTool('chords')" class="tool-tab py-2 rounded-xl text-xs font-bold surface-2">Accordi</button>
+        <button data-tool="recorder" onclick="switchTool('recorder')" class="tool-tab py-2 rounded-xl text-xs font-bold surface-2">Memo</button>
+      </div>
+
+      <!-- Metronomo -->
+      <div id="tool-metronome" class="tool-panel space-y-4">
+        <div class="flex items-center justify-between">
+          <div class="text-3xl font-extrabold font-mono text-[#D4AF37]"><span id="bpmValue">120</span> BPM</div>
+          <select id="timeSig" class="px-3 py-2 rounded-xl text-xs font-mono surface-2">
+            <option value="2">2/4</option>
+            <option value="3">3/4</option>
+            <option value="4" selected>4/4</option>
+            <option value="5">5/4</option>
+            <option value="6">6/8</option>
+            <option value="7">7/8</option>
+            <option value="9">9/8</option>
+            <option value="12">12/8</option>
+          </select>
+        </div>
+        <input id="bpmSlider" type="range" min="40" max="240" value="120" oninput="document.getElementById('bpmValue').textContent=this.value" class="w-full accent-[#D4AF37]" />
+        <button onclick="toggleMetronome()" id="metroBtn" class="w-full py-3 rounded-xl text-sm gold-btn">Avvia Metronomo</button>
+      </div>
+
+      <!-- Accordatore a lancetta SVG -->
+      <div id="tool-tuner" class="tool-panel hidden space-y-4 text-center">
+        <svg viewBox="0 0 320 170" class="w-full max-w-sm mx-auto">
+          <path d="M 30 150 A 130 130 0 0 1 290 150" fill="none" stroke="#3f3f46" stroke-width="14" stroke-linecap="round" />
+          <path d="M 142 22 A 130 130 0 0 1 178 22" fill="none" stroke="#22c55e" stroke-width="14" stroke-linecap="round" />
+          <line id="tunerNeedle" x1="160" y1="150" x2="160" y2="32" stroke="#D4AF37" stroke-width="4" stroke-linecap="round" style="transform-origin:160px 150px;transition:transform 90ms ease-out;" />
+          <circle cx="160" cy="150" r="8" fill="#D4AF37" />
+        </svg>
+        <div id="tunerNote" class="text-4xl font-extrabold font-mono text-[#D4AF37]">--</div>
+        <div id="tunerInfo" class="text-xs font-mono text-[var(--text-muted)]">0.0 Hz · 0 cents</div>
+        <button onclick="toggleTuner()" id="tunerBtn" class="px-6 py-2.5 rounded-xl text-xs gold-btn">Attiva Microfono</button>
+      </div>
+
+      <!-- Accordi, Modi e Scale -->
+      <div id="tool-chords" class="tool-panel hidden space-y-3">
+        <div class="grid grid-cols-2 gap-2">
+          <select id="rootNoteSelect" onchange="renderTheoryBox()" class="px-3 py-2 rounded-xl text-xs surface-2"></select>
+          <select id="theoryTypeSelect" onchange="renderTheoryBox()" class="px-3 py-2 rounded-xl text-xs surface-2"></select>
+        </div>
+        <div id="theoryResult" class="surface-2 rounded-2xl p-4 text-sm font-mono space-y-1"></div>
+      </div>
+
+      <!-- Registratore Memo (IndexedDB song_clinic_recorder_db) -->
+      <div id="tool-recorder" class="tool-panel hidden space-y-3">
+        <div class="flex flex-wrap gap-2">
+          <input id="memoTitleInput" placeholder="Titolo memo (opzionale)" class="flex-1 min-w-[180px] px-3 py-2 rounded-xl text-xs surface-2" />
+          <button onclick="toggleRecordMemo()" id="recordBtn" class="px-4 py-2 rounded-xl text-xs gold-btn">Registra</button>
+        </div>
+        <div id="memosList" class="space-y-2"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODALI CREAZIONE RAPIDA -->
+  <div id="bandModal" class="fixed inset-0 z-50 hidden bg-black/75 p-4 flex items-center justify-center">
+    <div class="surface rounded-3xl max-w-sm w-full p-6 space-y-3">
+      <h3 class="text-lg font-extrabold">Nuova Band</h3>
+      <input id="bandNameInput" placeholder="Nome Band" class="w-full px-3 py-2.5 rounded-xl text-sm surface-2" />
+      <div class="flex gap-2">
+        <button onclick="closeModal('bandModal')" class="flex-1 py-2.5 rounded-xl text-xs surface-2">Annulla</button>
+        <button onclick="createBand()" class="flex-1 py-2.5 rounded-xl text-xs gold-btn">Crea</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="rehearsalModal" class="fixed inset-0 z-50 hidden bg-black/75 p-4 flex items-center justify-center">
+    <div class="surface rounded-3xl max-w-sm w-full p-6 space-y-3">
+      <h3 class="text-lg font-extrabold">Nuova Prova</h3>
+      <select id="rehBand" class="w-full px-3 py-2 rounded-xl text-xs surface-2"></select>
+      <input id="rehDate" type="date" class="w-full px-3 py-2 rounded-xl text-xs surface-2" />
+      <input id="rehPlace" placeholder="Luogo / Sala" class="w-full px-3 py-2 rounded-xl text-xs surface-2" />
+      <div class="flex gap-2">
+        <button onclick="closeModal('rehearsalModal')" class="flex-1 py-2.5 rounded-xl text-xs surface-2">Annulla</button>
+        <button onclick="createRehearsal()" class="flex-1 py-2.5 rounded-xl text-xs gold-btn">Salva</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="setlistModal" class="fixed inset-0 z-50 hidden bg-black/75 p-4 flex items-center justify-center">
+    <div class="surface rounded-3xl max-w-sm w-full p-6 space-y-3">
+      <h3 class="text-lg font-extrabold">Nuovo Brano in Scaletta</h3>
+      <select id="setBand" class="w-full px-3 py-2 rounded-xl text-xs surface-2"></select>
+      <input id="setTitle" placeholder="Titolo brano" class="w-full px-3 py-2 rounded-xl text-xs surface-2" />
+      <input id="setDuration" type="number" step="0.5" min="0.5" placeholder="Durata (minuti, es. 4.5)" class="w-full px-3 py-2 rounded-xl text-xs surface-2" />
+      <div class="flex gap-2">
+        <button onclick="closeModal('setlistModal')" class="flex-1 py-2.5 rounded-xl text-xs surface-2">Annulla</button>
+        <button onclick="createSetlistItem()" class="flex-1 py-2.5 rounded-xl text-xs gold-btn">Aggiungi</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="liveModal" class="fixed inset-0 z-50 hidden bg-black/75 p-4 flex items-center justify-center">
+    <div class="surface rounded-3xl max-w-sm w-full p-6 space-y-3">
+      <h3 class="text-lg font-extrabold">Nuovo Evento Live</h3>
+      <input id="liveTitle" placeholder="Titolo / Locale" class="w-full px-3 py-2 rounded-xl text-xs surface-2" />
+      <input id="liveDate" type="date" class="w-full px-3 py-2 rounded-xl text-xs surface-2" />
+      <input id="liveExpense" type="number" step="0.01" placeholder="Spese €" class="w-full px-3 py-2 rounded-xl text-xs surface-2" />
+      <div class="flex gap-2">
+        <button onclick="closeModal('liveModal')" class="flex-1 py-2.5 rounded-xl text-xs surface-2">Annulla</button>
+        <button onclick="createLiveEvent()" class="flex-1 py-2.5 rounded-xl text-xs gold-btn">Salva</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="songModal" class="fixed inset-0 z-50 hidden bg-black/75 p-4 flex items-center justify-center">
+    <div class="surface rounded-3xl max-w-md w-full p-6 space-y-3">
+      <h3 class="text-lg font-extrabold">Nuovo Inedito</h3>
+      <input id="songTitle" placeholder="Titolo brano" class="w-full px-3 py-2 rounded-xl text-xs surface-2" />
+      <input id="songStructure" placeholder="Struttura (es. Intro 4 giri, Strofa 8, Ritornello 8)" class="w-full px-3 py-2 rounded-xl text-xs surface-2" />
+      <textarea id="songLyrics" rows="4" placeholder="Testo / Accordi" class="w-full px-3 py-2 rounded-xl text-xs font-mono surface-2"></textarea>
+      <div class="flex gap-2">
+        <button onclick="closeModal('songModal')" class="flex-1 py-2.5 rounded-xl text-xs surface-2">Annulla</button>
+        <button onclick="createSong()" class="flex-1 py-2.5 rounded-xl text-xs gold-btn">Salva</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="feeModal" class="fixed inset-0 z-50 hidden bg-black/75 p-4 flex items-center justify-center">
+    <div class="surface rounded-3xl max-w-sm w-full p-6 space-y-3">
+      <h3 class="text-lg font-extrabold">Registra Cachet</h3>
+      <select id="feeBandSelect" class="w-full px-3 py-2 rounded-xl text-xs surface-2"></select>
+      <select id="feeTypeSelect" class="w-full px-3 py-2 rounded-xl text-xs surface-2">
+        <option value="personal">Quota Personale</option>
+        <option value="band">Quota Band</option>
+      </select>
+      <input id="feeEventInput" placeholder="Evento / Data nota" class="w-full px-3 py-2 rounded-xl text-xs surface-2" />
+      <input id="feeMonthInput" type="month" class="w-full px-3 py-2 rounded-xl text-xs surface-2" />
+      <input id="feeAmountInput" type="number" step="0.01" placeholder="Importo €" class="w-full px-3 py-2 rounded-xl text-xs surface-2" />
+      <div class="flex gap-2">
+        <button onclick="closeModal('feeModal')" class="flex-1 py-2.5 rounded-xl text-xs surface-2">Annulla</button>
+        <button onclick="createFee()" class="flex-1 py-2.5 rounded-xl text-xs gold-btn">Salva</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Stage Mode Overlay -->
+  <div id="stageOverlay" class="fixed inset-0 z-50 hidden bg-black text-white p-6 flex flex-col justify-between">
+    <div class="flex items-center justify-between">
+      <div class="text-xs font-mono uppercase tracking-widest text-[#D4AF37]">Modalità Stage</div>
+      <button onclick="closeStageMode()" class="px-4 py-2 rounded-xl text-xs font-bold bg-zinc-800">Esci</button>
+    </div>
+    <div id="stageContent" class="max-w-3xl mx-auto w-full space-y-3"></div>
+    <div class="text-center text-xs text-zinc-400">Screen Wake Lock attivo quando supportato dal browser</div>
+  </div>
 
   <script>
-    const STORAGE_KEY = 'song_clinic_state_v2';
-    const NOTES = ['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];
-    const PATTERNS = {
-      maj: [0,4,7], min: [0,3,7], '7': [0,4,7,10], maj7: [0,4,7,11], m7: [0,3,7,10],
-      sus4: [0,5,7], dim: [0,3,6], aug: [0,4,8],
-      scale_maj: [0,2,4,5,7,9,11], scale_min: [0,2,3,5,7,8,10], pent_min: [0,3,5,7,10]
-    };
+    (function () {
+      const STORAGE_KEY = 'song_clinic_state_v1';
+      const DB_NAME = 'song_clinic_recorder_db';
+      const STORE_NAME = 'memos';
 
-    const defaultState = () => ({
-      tab: 'home',
-      homeChecklist: [
-        { id: 'c1', label: 'Band & Formazioni', enabled: true },
-        { id: 'c2', label: 'Prossime Prove', enabled: true },
-        { id: 'c3', label: 'Scaletta & Durata Live', enabled: true },
-        { id: 'c4', label: 'Inediti in lavorazione', enabled: true },
-        { id: 'c5', label: 'Riepilogo Cachet', enabled: true }
-      ],
-      bands: [],
-      rehearsals: [],
-      setlists: [],
-      songs: [],
-      remoteKeys: [],
-      personal: {
-        notes: '',
-        wishlist: [],
+      const defaultState = () => ({
+        theme: 'dark',
+        profile: { name: '', role: '' },
+        homeWidgets: {
+          bands: true,
+          rehearsals: true,
+          setlist: true,
+          live: true,
+          songs: true,
+          fees: true
+        },
+        bands: [],
+        bandBuffers: {},
+        rehearsals: [],
+        setlist: [],
+        liveEvents: [],
+        songs: [],
+        fees: [],
         appointments: [],
-        cachetEntries: []
-      }
-    });
-
-    let state = loadState();
-
-    function loadState() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        return raw ? { ...defaultState(), ...JSON.parse(raw) } : defaultState();
-      } catch {
-        return defaultState();
-      }
-    }
-
-    function saveProject() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-    }
-
-    function toast(msg) {
-      const el = document.getElementById('toast');
-      el.textContent = msg;
-      el.classList.remove('hidden');
-      clearTimeout(window._toastTimer);
-      window._toastTimer = setTimeout(() => el.classList.add('hidden'), 2400);
-    }
-
-    function openModal(id) { document.getElementById(id).classList.remove('hidden'); }
-    function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
-
-    document.getElementById('btnTools').onclick = () => { openModal('modalTools'); renderChordLibrary(); loadMemos(); };
-    document.getElementById('btnSettings').onclick = () => openModal('modalSettings');
-    document.getElementById('btnStage').onclick = async () => {
-      document.body.classList.toggle('stage-mode');
-      if ('wakeLock' in navigator && document.body.classList.contains('stage-mode')) {
-        try { window._wakeLock = await navigator.wakeLock.request('screen'); } catch {}
-      } else if (window._wakeLock) {
-        try { await window._wakeLock.release(); } catch {}
-      }
-      toast(document.body.classList.contains('stage-mode') ? 'Stage Mode attivo' : 'Stage Mode disattivato');
-    };
-
-    document.querySelectorAll('.tab-btn').forEach(btn => {
-      btn.onclick = () => {
-        state.tab = btn.dataset.tab;
-        saveProject();
-        document.querySelectorAll('.tab-btn').forEach(b => {
-          const active = b.dataset.tab === state.tab;
-          b.className = active
-            ? 'tab-btn px-3 py-1.5 rounded-lg font-medium bg-amber-400 text-zinc-950'
-            : 'tab-btn px-3 py-1.5 rounded-lg font-medium text-zinc-400 hover:text-white hover:bg-zinc-900';
-        });
-        render();
-      };
-    });
-
-    function addBand() {
-      const name = prompt('Nome della band o formazione:');
-      if (!name || !name.trim()) return;
-      const members = prompt('Musicisti (separati da virgola, opzionale):') || '';
-      state.bands.push({
-        id: crypto.randomUUID(),
-        name: name.trim(),
-        members: members.split(',').map(s => s.trim()).filter(Boolean)
+        wishlist: [],
+        notes: []
       });
-      saveProject();
-      render();
-    }
 
-    function formatLiveTotal(songs, bufferMin) {
-      const totalSec = songs.reduce((acc, s) => acc + (Number(s.sec) || 0), 0);
-      const bufferSec = Math.max(0, songs.length - 1) * (Number(bufferMin) || 0) * 60;
-      const minsTotal = Math.round((totalSec + bufferSec) / 60);
-      const h = Math.floor(minsTotal / 60);
-      const m = minsTotal % 60;
-      const base = h > 0 ? `${h}h${String(m).padStart(2, '0')}` : `${m} min`;
-      return `${base} + ${Math.max(0, songs.length - 1) * (Number(bufferMin) || 0)} min`;
-    }
+      let state = loadState();
+      let rehearsalView = 'list';
+      let wakeLockSentinel = null;
 
-    function render() {
-      const app = document.getElementById('app');
-      if (state.tab === 'home') return renderHome(app);
-      if (state.tab === 'prove') return renderProve(app);
-      if (state.tab === 'scaletta') return renderScaletta(app);
-      if (state.tab === 'inediti') return renderInediti(app);
-      if (state.tab === 'chiavi') return renderChiavi(app);
-      if (state.tab === 'personale') return renderPersonale(app);
-    }
-
-    function renderHome(app) {
-      const enabled = Object.fromEntries(state.homeChecklist.map(c => [c.id, c.enabled]));
-      app.innerHTML = `
-        <section class="rounded-2xl bg-gradient-to-br from-zinc-900 to-zinc-950 border border-amber-500/25 p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div class="flex items-center gap-4">
-            <svg class="w-12 h-12 shrink-0" viewBox="0 0 64 64" fill="none">
-              <circle cx="32" cy="32" r="29" stroke="#D4AF37" stroke-width="2.5" fill="#141418"/>
-              <path d="M16 32h7l3-9 5 18 4-13 3 4h11" stroke="#F3D98B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-            <div>
-              <p class="text-xs uppercase tracking-widest text-amber-300 font-semibold">My Organizer..Studio & Live</p>
-              <h2 class="text-xl font-bold text-white">Dashboard Operativa</h2>
-            </div>
-          </div>
-          <button onclick="addBand()" class="px-4 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-zinc-950 font-bold text-sm shrink-0">+ Band</button>
-        </section>
-
-        <section class="bg-zinc-900/70 border border-zinc-800 rounded-2xl p-4 space-y-2">
-          <h3 class="text-sm font-semibold text-zinc-200">Seleziona voci importanti in Home</h3>
-          <div class="flex flex-wrap gap-3">
-            ${state.homeChecklist.map(item => `
-              <label class="flex items-center gap-2 text-xs sm:text-sm bg-zinc-950 border border-zinc-800 px-3 py-1.5 rounded-lg cursor-pointer">
-                <input type="checkbox" ${item.enabled ? 'checked' : ''} onchange="toggleHomeCheck('${item.id}')" class="accent-amber-400" />
-                <span>${escapeHtml(item.label)}</span>
-              </label>
-            `).join('')}
-          </div>
-        </section>
-
-        <div class="grid md:grid-cols-2 gap-4">
-          ${enabled.c1 ? `
-            <div class="bg-zinc-900 border border-zinc-800 rounded-2xl p-4 space-y-2">
-              <div class="flex items-center justify-between"><h3 class="font-semibold">Band (${state.bands.length})</h3><button onclick="addBand()" class="text-xs text-amber-300">+ Band</button></div>
-              ${state.bands.length ? state.bands.map(b => `<div class="p-2.5 rounded-lg bg-zinc-950 border border-zinc-800 text-sm"><div class="font-semibold">${escapeHtml(b.name)}</div><div class="text-xs text-zinc-400">${escapeHtml(b.members.join(', ') || 'Nessun musicista indicato')}</div></div>`).join('') : '<p class="text-xs text-zinc-500">Nessuna band inserita.</p>'}
-            </div>` : ''}
-          ${enabled.c2 ? `
-            <div class="bg-zinc-900 border border-zinc-800 rounded-2xl p-4 space-y-2">
-              <h3 class="font-semibold">Prossime Prove (${state.rehearsals.length})</h3>
-              ${state.rehearsals.length ? state.rehearsals.slice(0,4).map(r => `<div class="p-2.5 rounded-lg bg-zinc-950 border border-zinc-800 text-sm">${escapeHtml(r.date || '')} — ${escapeHtml(r.title)}</div>`).join('') : '<p class="text-xs text-zinc-500">Nessuna prova programmata.</p>'}
-            </div>` : ''}
-          ${enabled.c3 ? `
-            <div class="bg-zinc-900 border border-zinc-800 rounded-2xl p-4 space-y-2">
-              <h3 class="font-semibold">Scalette (${state.setlists.length})</h3>
-              ${state.setlists.length ? state.setlists.map(sl => `<div class="p-2.5 rounded-lg bg-zinc-950 border border-zinc-800 text-sm flex justify-between"><span>${escapeHtml(sl.band || 'Band')}</span><span class="mono text-amber-300">${formatLiveTotal(sl.songs || [], sl.bufferMin || 1)}</span></div>`).join('') : '<p class="text-xs text-zinc-500">Nessuna scaletta creata.</p>'}
-            </div>` : ''}
-          ${enabled.c4 ? `
-            <div class="bg-zinc-900 border border-zinc-800 rounded-2xl p-4 space-y-2">
-              <h3 class="font-semibold">Inediti (${state.songs.length})</h3>
-              ${state.songs.length ? state.songs.map(s => `<div class="p-2.5 rounded-lg bg-zinc-950 border border-zinc-800 text-sm">${escapeHtml(s.title)} · <span class="text-zinc-400">${(s.sections||[]).length} sezioni</span></div>`).join('') : '<p class="text-xs text-zinc-500">Nessun inedito salvato.</p>'}
-            </div>` : ''}
-        </div>
-      `;
-    }
-
-    function toggleHomeCheck(id) {
-      const item = state.homeChecklist.find(c => c.id === id);
-      if (item) { item.enabled = !item.enabled; saveProject(); render(); }
-    }
-
-    function renderProve(app) {
-      app.innerHTML = `
-        <section class="bg-zinc-900 border border-zinc-800 rounded-2xl p-5 space-y-4">
-          <div class="flex items-center justify-between">
-            <h2 class="text-lg font-bold">Prove</h2>
-            <button onclick="addRehearsal()" class="px-3.5 py-1.5 rounded-lg bg-amber-400 text-zinc-950 font-semibold text-sm">+ Nuova Prova</button>
-          </div>
-          <div class="space-y-2">
-            ${state.rehearsals.length ? state.rehearsals.map((r, i) => `
-              <div class="p-3 rounded-xl bg-zinc-950 border border-zinc-800 flex items-center justify-between gap-3">
-                <div>
-                  <div class="font-semibold">${escapeHtml(r.title)}</div>
-                  <div class="text-xs text-zinc-400">${escapeHtml(r.date || '')} · ${escapeHtml(r.band || 'Generale')}</div>
-                </div>
-                <button onclick="state.rehearsals.splice(${i},1); saveProject(); render();" class="text-xs text-rose-400">Elimina</button>
-              </div>
-            `).join('') : '<p class="text-sm text-zinc-500">Nessuna prova registrata.</p>'}
-          </div>
-        </section>
-      `;
-    }
-
-    function addRehearsal() {
-      const title = prompt('Titolo o luogo prova:');
-      if (!title) return;
-      const date = prompt('Data / ora (es. 2026-12-30 20:30):') || '';
-      const band = state.bands[0]?.name || '';
-      state.rehearsals.push({ id: crypto.randomUUID(), title: title.trim(), date: date.trim(), band });
-      saveProject(); render();
-    }
-
-    function renderScaletta(app) {
-      if (!state.setlists.length) {
-        state.setlists.push({ id: crypto.randomUUID(), band: state.bands[0]?.name || 'Band Principale', bufferMin: 1, songs: [] });
-        saveProject();
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return defaultState();
+          return Object.assign(defaultState(), JSON.parse(raw));
+        } catch {
+          return defaultState();
+        }
       }
-      const sl = state.setlists[0];
-      app.innerHTML = `
-        <section class="bg-zinc-900 border border-zinc-800 rounded-2xl p-5 space-y-4">
-          <div class="flex flex-wrap items-center justify-between gap-3">
-            <div>
-              <h2 class="text-lg font-bold">Scaletta</h2>
-              <div class="text-sm text-amber-300 mono">Totale minuti Live: ${formatLiveTotal(sl.songs, sl.bufferMin)}</div>
-            </div>
-            <div class="flex items-center gap-2">
-              <label class="text-xs text-zinc-400">Buffer (min):</label>
-              <input type="number" min="0" max="30" value="${sl.bufferMin}" onchange="state.setlists[0].bufferMin=Number(this.value)||0; saveProject(); render();" class="w-16 bg-zinc-950 border border-zinc-700 rounded-lg px-2 py-1 text-sm mono" />
-              <button onclick="addSetlistSong()" class="px-3.5 py-1.5 rounded-lg bg-amber-400 text-zinc-950 font-semibold text-sm">+ Brano</button>
-            </div>
-          </div>
-          <div class="space-y-2">
-            ${sl.songs.length ? sl.songs.map((s, idx) => `
-              <div class="p-3 rounded-xl bg-zinc-950 border border-zinc-800 flex items-center justify-between">
-                <div class="text-sm"><span class="mono text-zinc-500 mr-2">${idx + 1}.</span><span class="font-semibold">${escapeHtml(s.title)}</span></div>
-                <div class="flex items-center gap-3">
-                  <span class="mono text-xs text-amber-300">${Math.floor(s.sec/60)}:${String(s.sec%60).padStart(2,'0')}</span>
-                  <button onclick="state.setlists[0].songs.splice(${idx},1); saveProject(); render();" class="text-xs text-rose-400">Rimuovi</button>
-                </div>
-              </div>
-            `).join('') : '<p class="text-sm text-zinc-500">Aggiungi brani per calcolare il totale minuti Live.</p>'}
-          </div>
-        </section>
-      `;
-    }
 
-    function addSetlistSong() {
-      const title = prompt('Nome brano:');
-      if (!title) return;
-      const dur = prompt('Durata (mm:ss, es. 04:15):') || '03:30';
-      const [m, s] = dur.split(':').map(Number);
-      const sec = (isNaN(m) ? 3 : m) * 60 + (isNaN(s) ? 0 : s);
-      state.setlists[0].songs.push({ title: title.trim(), sec });
-      saveProject(); render();
-    }
-
-    function renderInediti(app) {
-      if (!state.songs.length) {
-        state.songs.push({ id: crypto.randomUUID(), title: 'Nuovo Inedito', sections: [] });
-        saveProject();
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch {
+          showToast('Impossibile salvare in locale');
+        }
       }
-      const song = state.songs[0];
-      const presets = ['Intro','Verse / Strofa','Pre-Chorus','Chorus / Ritornello','Break','Special','Bridge','Solo','Outro'];
-      app.innerHTML = `
-        <section class="bg-zinc-900 border border-zinc-800 rounded-2xl p-5 space-y-4">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <input value="${escapeHtml(song.title)}" onchange="state.songs[0].title=this.value; saveProject();" class="bg-zinc-950 border border-zinc-700 rounded-xl px-3 py-2 text-lg font-bold text-white" />
-            <button onclick="addCustomSection()" class="px-3 py-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-sm">+ Sezione custom</button>
+
+      function showToast(msg) {
+        const el = document.getElementById('toast');
+        el.textContent = msg;
+        el.classList.remove('hidden');
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(() => el.classList.add('hidden'), 2400);
+      }
+
+      function escapeHtml(s) {
+        return String(s || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+      }
+
+      function safeScriptClosing(str) {
+        return String(str || '').replace(/<\/script>/gi, '<\\/script>');
+      }
+
+      function setTheme(mode) {
+        state.theme = mode === 'light' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', state.theme);
+        const sel = document.getElementById('themeSelect');
+        if (sel) sel.value = state.theme;
+        saveState();
+      }
+
+      function openModal(id) {
+        populateBandSelects();
+        document.getElementById(id).classList.remove('hidden');
+      }
+      function closeModal(id) {
+        document.getElementById(id).classList.add('hidden');
+      }
+
+      function switchTab(tab) {
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+        const panel = document.getElementById('tab-' + tab);
+        if (panel) panel.classList.remove('hidden');
+        document.querySelectorAll('.tab-btn, .mob-tab').forEach(b => {
+          b.classList.toggle('active', b.dataset.tab === tab);
+        });
+        renderAll();
+      }
+
+      function populateBandSelects() {
+        const opts = ['<option value="">Tutte / Nessuna band</option>']
+          .concat(state.bands.map(b => `<option value="${escapeHtml(b.id)}">${escapeHtml(b.name)}</option>`))
+          .join('');
+        const bandOnlyOpts = state.bands.length
+          ? state.bands.map(b => `<option value="${escapeHtml(b.id)}">${escapeHtml(b.name)}</option>`).join('')
+          : '<option value="">Band Generale</option>';
+
+        ['rehBand', 'setBand', 'feeBandSelect', 'remoteBand'].forEach(id => {
+          const el = document.getElementById(id);
+          if (el) el.innerHTML = bandOnlyOpts;
+        });
+
+        const filterIds = ['setlistBandFilter', 'feeBandFilter'];
+        filterIds.forEach(id => {
+          const el = document.getElementById(id);
+          if (!el) return;
+          const prev = el.value;
+          el.innerHTML = id === 'setlistBandFilter'
+            ? state.bands.map(b => `<option value="${escapeHtml(b.id)}">${escapeHtml(b.name)}</option>`).join('') || '<option value="default">Band Generale</option>'
+            : opts;
+          if (prev) el.value = prev;
+        });
+      }
+
+      function renderAll() {
+        populateBandSelects();
+        const title = state.profile.name ? `SONG CLINIC · ${state.profile.name}` : 'SONG CLINIC';
+        document.getElementById('headerTitle').textContent = title;
+        renderHome();
+        renderRehearsals();
+        renderSetlist();
+        renderLive();
+        renderSongs();
+        renderArea();
+      }
+
+      function renderHome() {
+        const labels = {
+          bands: 'Band',
+          rehearsals: 'Prove',
+          setlist: 'Scaletta',
+          live: 'Live',
+          songs: 'Inediti',
+          fees: 'Cachet'
+        };
+        const checklist = document.getElementById('homeChecklist');
+        checklist.innerHTML = Object.keys(labels).map(k => `
+          <label class="flex items-center gap-2 surface-2 rounded-xl px-3 py-2 cursor-pointer">
+            <input type="checkbox" ${state.homeWidgets[k] ? 'checked' : ''} onchange="toggleHomeWidget('${k}', this.checked)" class="accent-[#D4AF37]" />
+            <span class="font-semibold">${labels[k]}</span>
+          </label>
+        `).join('');
+
+        const cards = [];
+        if (state.homeWidgets.bands) cards.push(`<div class="surface rounded-2xl p-4"><div class="text-xs text-[var(--text-muted)]">Band</div><div class="text-2xl font-extrabold text-[#D4AF37]">${state.bands.length}</div></div>`);
+        if (state.homeWidgets.rehearsals) cards.push(`<div class="surface rounded-2xl p-4"><div class="text-xs text-[var(--text-muted)]">Prove</div><div class="text-2xl font-extrabold">${state.rehearsals.length}</div></div>`);
+        if (state.homeWidgets.setlist) cards.push(`<div class="surface rounded-2xl p-4"><div class="text-xs text-[var(--text-muted)]">Brani in Scaletta</div><div class="text-2xl font-extrabold">${state.setlist.length}</div></div>`);
+        if (state.homeWidgets.live) cards.push(`<div class="surface rounded-2xl p-4"><div class="text-xs text-[var(--text-muted)]">Eventi Live</div><div class="text-2xl font-extrabold">${state.liveEvents.length}</div></div>`);
+        if (state.homeWidgets.songs) cards.push(`<div class="surface rounded-2xl p-4"><div class="text-xs text-[var(--text-muted)]">Inediti</div><div class="text-2xl font-extrabold">${state.songs.length}</div></div>`);
+        if (state.homeWidgets.fees) {
+          const sum = state.fees.reduce((a, b) => a + Number(b.amount || 0), 0);
+          cards.push(`<div class="surface rounded-2xl p-4"><div class="text-xs text-[var(--text-muted)]">Cachet Totali</div><div class="text-2xl font-extrabold font-mono text-[#D4AF37]">€ ${sum.toFixed(2)}</div></div>`);
+        }
+        document.getElementById('homeWidgets').innerHTML = cards.join('');
+      }
+
+      function toggleHomeWidget(key, checked) {
+        state.homeWidgets[key] = checked;
+        saveState();
+        renderHome();
+      }
+
+      function setRehearsalView(v) {
+        rehearsalView = v;
+        renderRehearsals();
+      }
+
+      function renderRehearsals() {
+        const el = document.getElementById('rehearsalsContainer');
+        if (!state.rehearsals.length) {
+          el.innerHTML = '<div class="surface rounded-2xl p-6 text-sm text-[var(--text-muted)]">Nessuna prova registrata.</div>';
+          return;
+        }
+        if (rehearsalView === 'calendar') {
+          el.innerHTML = `<div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">` + state.rehearsals.map(r => `
+            <div class="surface rounded-2xl p-4 space-y-1">
+              <div class="text-xs font-mono text-[#D4AF37]">${escapeHtml(r.date || 'Senza data')}</div>
+              <div class="font-bold">${escapeHtml(r.bandName || 'Band')}</div>
+              <div class="text-xs text-[var(--text-muted)]">${escapeHtml(r.place || '')}</div>
+            </div>
+          `).join('') + `</div>`;
+          return;
+        }
+        el.innerHTML = state.rehearsals.map((r, i) => `
+          <div class="surface rounded-2xl p-4 flex items-center justify-between gap-3">
+            <div>
+              <div class="font-bold">${escapeHtml(r.bandName || 'Band')} · <span class="font-mono text-xs text-[#D4AF37]">${escapeHtml(r.date || '')}</span></div>
+              <div class="text-xs text-[var(--text-muted)]">${escapeHtml(r.place || '')}</div>
+            </div>
+            <button onclick="deleteItem('rehearsals', ${i})" class="px-3 py-1.5 rounded-xl text-xs surface-2 text-rose-400">Elimina</button>
           </div>
-          <div class="flex flex-wrap gap-1.5">
-            ${presets.map(p => `<button onclick="addSection('${p}')" class="px-2.5 py-1 rounded-lg bg-zinc-950 border border-zinc-800 hover:border-amber-400/50 text-xs">${p}</button>`).join('')}
+        `).join('');
+      }
+
+      function formatMinutesToHM(mins) {
+        const total = Math.max(0, Number(mins || 0));
+        const h = Math.floor(total / 60);
+        const m = Math.round(total % 60);
+        return h > 0 ? `${h}h${String(m).padStart(2, '0')}` : `${m} min`;
+      }
+
+      function renderSetlist() {
+        const bandId = document.getElementById('setlistBandFilter').value || 'default';
+        const buffer = Number(state.bandBuffers[bandId] ?? 1);
+        document.getElementById('bufferInput').value = buffer;
+
+        const items = state.setlist.filter(s => (s.bandId || 'default') === bandId || state.bands.length === 0);
+        const songsMin = items.reduce((a, b) => a + Number(b.duration || 0), 0);
+        const bufferMin = items.length > 1 ? (items.length - 1) * buffer : 0;
+        const totalMin = songsMin + bufferMin;
+
+        document.getElementById('setlistStats').innerHTML = `
+          <div class="surface rounded-2xl p-4"><div class="text-xs text-[var(--text-muted)]">Brani caricati</div><div class="text-xl font-extrabold font-mono">${items.length}</div></div>
+          <div class="surface rounded-2xl p-4"><div class="text-xs text-[var(--text-muted)]">Tempo brani + buffer</div><div class="text-xl font-extrabold font-mono text-[#D4AF37]">${songsMin.toFixed(1)} + ${bufferMin.toFixed(1)} min</div></div>
+          <div class="surface rounded-2xl p-4"><div class="text-xs text-[var(--text-muted)]">Totale minuti Live</div><div class="text-xl font-extrabold font-mono">${formatMinutesToHM(totalMin)}</div></div>
+        `;
+
+        const listEl = document.getElementById('setlistItems');
+        listEl.innerHTML = items.length ? items.map((item, idx) => `
+          <div class="surface rounded-2xl p-3.5 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+              <span class="w-7 h-7 rounded-lg surface-2 flex items-center justify-center text-xs font-mono font-bold text-[#D4AF37]">${idx + 1}</span>
+              <div>
+                <div class="font-bold text-sm">${escapeHtml(item.title)}</div>
+                <div class="text-xs font-mono text-[var(--text-muted)]">${Number(item.duration || 0).toFixed(1)} min</div>
+              </div>
+            </div>
+            <button onclick="removeSetlistItem('${escapeHtml(item.id)}')" class="px-3 py-1.5 rounded-xl text-xs surface-2 text-rose-400">Rimuovi</button>
           </div>
-          <div class="space-y-3">
-            ${song.sections.map((sec, i) => `
-              <div class="p-4 rounded-xl bg-zinc-950 border border-zinc-800 space-y-2">
-                <div class="flex flex-wrap items-center gap-2 justify-between">
-                  <div class="font-semibold text-amber-300">${escapeHtml(sec.name)}</div>
-                  <div class="flex items-center gap-1.5 text-xs">
-                    <button onclick="changeSectionLoops(${i},-1)" class="px-2 py-1 rounded bg-zinc-800">−</button>
-                    <span class="mono px-1">giri ${sec.loops}</span>
-                    <button onclick="changeSectionLoops(${i},1)" class="px-2 py-1 rounded bg-zinc-800">+</button>
-                    <input type="number" value="${sec.bpm||120}" onchange="state.songs[0].sections[${i}].bpm=Number(this.value)||120; saveProject();" class="w-16 bg-zinc-900 border border-zinc-700 rounded px-1.5 py-1 mono" />
-                    <span class="text-zinc-500">BPM</span>
-                    <button onclick="moveSection(${i},-1)" class="px-2 py-1 rounded bg-zinc-800">↑</button>
-                    <button onclick="moveSection(${i},1)" class="px-2 py-1 rounded bg-zinc-800">↓</button>
-                    <button onclick="state.songs[0].sections.splice(${i},1); saveProject(); render();" class="px-2 py-1 rounded bg-rose-950 text-rose-300">×</button>
+        `).join('') : '<div class="surface rounded-2xl p-6 text-sm text-[var(--text-muted)]">Nessun brano nella scaletta.</div>';
+      }
+
+      function updateBandBuffer() {
+        const bandId = document.getElementById('setlistBandFilter').value || 'default';
+        state.bandBuffers[bandId] = Math.max(0, Number(document.getElementById('bufferInput').value || 0));
+        saveState();
+        renderSetlist();
+      }
+
+      function renderLive() {
+        const el = document.getElementById('liveList');
+        el.innerHTML = state.liveEvents.length ? state.liveEvents.map((ev, i) => `
+          <div class="surface rounded-2xl p-4 flex items-center justify-between gap-3">
+            <div>
+              <div class="font-bold">${escapeHtml(ev.title)}</div>
+              <div class="text-xs font-mono text-[var(--text-muted)]">${escapeHtml(ev.date || '')} · Spese € ${Number(ev.expense || 0).toFixed(2)}</div>
+            </div>
+            <button onclick="deleteItem('liveEvents', ${i})" class="px-3 py-1.5 rounded-xl text-xs surface-2 text-rose-400">Elimina</button>
+          </div>
+        `).join('') : '<div class="surface rounded-2xl p-6 text-sm text-[var(--text-muted)]">Nessun evento live.</div>';
+      }
+
+      function exportLiveCSV() {
+        const rows = [['Titolo', 'Data', 'Spese']].concat(state.liveEvents.map(e => [e.title, e.date, e.expense]));
+        const csv = rows.map(r => r.map(v => `"${String(v || '').replace(/"/g, '""')}"`).join(',')).join('\n');
+        const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'song_clinic_live.csv';
+        a.click();
+        URL.revokeObjectURL(url);
+      }
+
+      function renderSongs() {
+        const el = document.getElementById('songsList');
+        el.innerHTML = state.songs.length ? state.songs.map((s, i) => `
+          <div class="surface rounded-2xl p-4 space-y-2">
+            <div class="flex items-center justify-between">
+              <div class="font-bold">${escapeHtml(s.title)}</div>
+              <button onclick="deleteItem('songs', ${i})" class="text-xs text-rose-400">Elimina</button>
+            </div>
+            <div class="text-xs font-mono text-[#D4AF37]">${escapeHtml(s.structure || '')}</div>
+            <pre class="text-xs font-mono surface-2 rounded-xl p-3 whitespace-pre-wrap">${escapeHtml(safeScriptClosing(s.lyrics))}</pre>
+          </div>
+        `).join('') : '<div class="surface rounded-2xl p-6 text-sm text-[var(--text-muted)]">Nessun inedito.</div>';
+      }
+
+      function renderArea() {
+        const quotaType = document.getElementById('feeQuotaType').value || 'personal';
+        const bandFilter = document.getElementById('feeBandFilter').value || '';
+        const monthFilter = document.getElementById('feeMonthFilter').value || '';
+
+        const filtered = state.fees.filter(f => {
+          if (f.quotaType !== quotaType) return false;
+          if (bandFilter && f.bandId !== bandFilter) return false;
+          if (monthFilter && f.month !== monthFilter) return false;
+          return true;
+        });
+
+        const total = filtered.reduce((a, b) => a + Number(b.amount || 0), 0);
+        document.getElementById('feeTotalDisplay').textContent = `€ ${total.toFixed(2)}`;
+
+        document.getElementById('feesList').innerHTML = filtered.length ? filtered.map(f => `
+          <div class="surface-2 rounded-xl px-4 py-2.5 flex items-center justify-between text-xs">
+            <div><span class="font-bold">${escapeHtml(f.event || 'Cachet')}</span> <span class="font-mono text-[var(--text-muted)]">${escapeHtml(f.month || '')}</span></div>
+            <div class="font-mono font-bold text-[#D4AF37]">€ ${Number(f.amount || 0).toFixed(2)}</div>
+          </div>
+        `).join('') : '<div class="text-xs text-[var(--text-muted)]">Nessun cachet per i filtri selezionati.</div>';
+
+        const renderQuick = (key, targetId) => {
+          const arr = state[key] || [];
+          document.getElementById(targetId).innerHTML = arr.length
+            ? arr.map((n, i) => `<div class="surface-2 rounded-xl p-2.5 flex items-start justify-between gap-2 whitespace-pre-wrap"><span>${escapeHtml(safeScriptClosing(n.text))}</span><button onclick="deleteItem('${key}', ${i})" class="text-rose-400">×</button></div>`).join('')
+            : '<div class="text-xs text-[var(--text-muted)]">Nessuna voce.</div>';
+        };
+        renderQuick('appointments', 'appointmentsList');
+        renderQuick('wishlist', 'wishlistList');
+        renderQuick('notes', 'notesList');
+      }
+
+      // Azioni CRUD
+      function saveProfile() {
+        state.profile.name = document.getElementById('profileName').value.trim();
+        state.profile.role = document.getElementById('profileRole').value.trim();
+        saveState();
+        closeModal('profileModal');
+        renderAll();
+        showToast('Profilo salvato');
+      }
+
+      function createBand() {
+        const name = document.getElementById('bandNameInput').value.trim();
+        if (!name) return;
+        state.bands.push({ id: 'band_' + Date.now(), name });
+        document.getElementById('bandNameInput').value = '';
+        saveState();
+        closeModal('bandModal');
+        renderAll();
+      }
+
+      function createRehearsal() {
+        const bandId = document.getElementById('rehBand').value;
+        const band = state.bands.find(b => b.id === bandId);
+        state.rehearsals.push({
+          bandId,
+          bandName: band ? band.name : 'Band',
+          date: document.getElementById('rehDate').value,
+          place: document.getElementById('rehPlace').value.trim()
+        });
+        saveState();
+        closeModal('rehearsalModal');
+        renderAll();
+      }
+
+      function createSetlistItem() {
+        const title = document.getElementById('setTitle').value.trim();
+        if (!title) return;
+        state.setlist.push({
+          id: 'set_' + Date.now(),
+          bandId: document.getElementById('setBand').value || 'default',
+          title,
+          duration: Number(document.getElementById('setDuration').value || 3)
+        });
+        document.getElementById('setTitle').value = '';
+        saveState();
+        closeModal('setlistModal');
+        renderSetlist();
+      }
+
+      function removeSetlistItem(id) {
+        state.setlist = state.setlist.filter(s => s.id !== id);
+        saveState();
+        renderSetlist();
+      }
+
+      function createLiveEvent() {
+        const title = document.getElementById('liveTitle').value.trim();
+        if (!title) return;
+        state.liveEvents.push({
+          title,
+          date: document.getElementById('liveDate').value,
+          expense: Number(document.getElementById('liveExpense').value || 0)
+        });
+        saveState();
+        closeModal('liveModal');
+        renderLive();
+      }
+
+      function createSong() {
+        const title = document.getElementById('songTitle').value.trim();
+        if (!title) return;
+        state.songs.push({
+          title,
+          structure: document.getElementById('songStructure').value.trim(),
+          lyrics: document.getElementById('songLyrics').value
+        });
+        saveState();
+        closeModal('songModal');
+        renderSongs();
+      }
+
+      function createFee() {
+        state.fees.push({
+          bandId: document.getElementById('feeBandSelect').value,
+          quotaType: document.getElementById('feeTypeSelect').value,
+          event: document.getElementById('feeEventInput').value.trim(),
+          month: document.getElementById('feeMonthInput').value,
+          amount: Number(document.getElementById('feeAmountInput').value || 0)
+        });
+        saveState();
+        closeModal('feeModal');
+        renderArea();
+      }
+
+      function addQuickItem(key, label) {
+        const val = window.prompt ? window.prompt(`Nuovo ${label}:`) : '';
+        if (!val || !val.trim()) return;
+        state[key].push({ text: val.trim() });
+        saveState();
+        renderArea();
+      }
+
+      function deleteItem(key, idx) {
+        state[key].splice(idx, 1);
+        saveState();
+        renderAll();
+      }
+
+      // Chiavi remote SC-REMOTE:
+      function generateRemoteKey() {
+        const payload = {
+          bandId: document.getElementById('remoteBand').value,
+          musician: document.getElementById('remoteMusician').value.trim(),
+          type: document.getElementById('remoteType').value,
+          title: document.getElementById('remoteTitle').value.trim() || 'Voce remota',
+          date: document.getElementById('remoteDate').value,
+          amount: Number(document.getElementById('remoteAmount').value || 0)
+        };
+        const code = 'SC-REMOTE:' + btoa(unescape(encodeURIComponent(JSON.stringify(payload))));
+        document.getElementById('remoteKeyOutput').value = code;
+      }
+
+      function shareRemoteKey() {
+        const code = document.getElementById('remoteKeyOutput').value.trim();
+        if (!code) return;
+        if (navigator.share) {
+          navigator.share({ title: 'SONG - CLINIC Codice Remoto', text: code }).catch(() => {});
+        } else {
+          document.getElementById('remoteKeyOutput').select();
+          document.execCommand('copy');
+          showToast('Codice copiato');
+        }
+      }
+
+      function redeemRemoteKey() {
+        const raw = document.getElementById('remoteKeyInput').value.trim();
+        if (!raw.startsWith('SC-REMOTE:')) {
+          showToast('Codice non valido');
+          return;
+        }
+        try {
+          const data = JSON.parse(decodeURIComponent(escape(atob(raw.slice('SC-REMOTE:'.length)))));
+          if (data.type === 'fee') {
+            state.fees.push({
+              bandId: data.bandId || '',
+              quotaType: 'personal',
+              event: `${data.title} (${data.musician || 'Remoto'})`,
+              month: (data.date || '').slice(0, 7),
+              amount: Number(data.amount || 0)
+            });
+          } else {
+            const band = state.bands.find(b => b.id === data.bandId);
+            state.rehearsals.push({
+              bandId: data.bandId || '',
+              bandName: band ? band.name : (data.title || 'Band'),
+              date: data.date || '',
+              place: data.musician ? `Assegnato a ${data.musician}` : 'Remoto'
+            });
+          }
+          saveState();
+          renderAll();
+          showToast('Voce aggiunta alla tua app');
+        } catch {
+          showToast('Errore decodifica codice');
+        }
+      }
+
+      // Backup / Restore JSON
+      function saveProject() {
+        try {
+          saveState();
+          exportStateJSON();
+          showToast('Progetto salvato (localStorage + JSON). Memo audio restano in IndexedDB.');
+        } catch {
+          showToast('Errore durante il salvataggio del progetto');
+        }
+      }
+
+      function exportStateJSON() {
+        const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'song_clinic_backup.json';
+        a.click();
+        URL.revokeObjectURL(url);
+      }
+
+      function importStateJSON(ev) {
+        const file = ev.target.files && ev.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            state = Object.assign(defaultState(), JSON.parse(String(reader.result || '{}')));
+            saveState();
+            setTheme(state.theme);
+            renderAll();
+            showToast('Backup importato');
+          } catch {
+            showToast('JSON non valido');
+          }
+        };
+        reader.readAsText(file);
+      }
+
+      // Stage Mode + Wake Lock
+      async function openStageMode() {
+        document.getElementById('stageContent').innerHTML = state.setlist.length
+          ? state.setlist.map((s, i) => `<div class="p-4 rounded-2xl bg-zinc-900 border border-zinc-800 flex justify-between text-xl font-bold"><span>${i + 1}. ${escapeHtml(s.title)}</span><span class="font-mono text-[#D4AF37]">${Number(s.duration || 0).toFixed(1)}m</span></div>`).join('')
+          : '<div class="text-zinc-400">Nessun brano in scaletta.</div>';
+        document.getElementById('stageOverlay').classList.remove('hidden');
+        try {
+          if ('wakeLock' in navigator) wakeLockSentinel = await navigator.wakeLock.request('screen');
+        } catch {}
+      }
+
+      function closeStageMode() {
+        document.getElementById('stageOverlay').classList.add('hidden');
+        if (wakeLockSentinel) {
+          wakeLockSentinel.release().catch(() => {});
+          wakeLockSentinel = null;
+        }
+      }
+
+      // Tools: Metronomo
+      let metroTimer = null;
+      let audioCtx = null;
+      function toggleMetronome() {
+        const btn = document.getElementById('metroBtn');
+        if (metroTimer) {
+          clearInterval(metroTimer);
+          metroTimer = null;
+          btn.textContent = 'Avvia Metronomo';
+          return;
+        }
+        audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+        const bpm = Number(document.getElementById('bpmSlider').value || 120);
+        const interval = (60 / bpm) * 1000;
+        const click = () => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.frequency.value = 880;
+          gain.gain.value = 0.15;
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start();
+          osc.stop(audioCtx.currentTime + 0.04);
+        };
+        click();
+        metroTimer = setInterval(click, interval);
+        btn.textContent = 'Ferma Metronomo';
+      }
+
+      // Tools: Accordatore con lancetta SVG
+      let tunerStream = null;
+      let tunerRaf = null;
+      const NOTES = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'];
+      function toggleTuner() {
+        const btn = document.getElementById('tunerBtn');
+        if (tunerStream) {
+          cancelAnimationFrame(tunerRaf);
+          tunerStream.getTracks().forEach(t => t.stop());
+          tunerStream = null;
+          btn.textContent = 'Attiva Microfono';
+          return;
+        }
+        navigator.mediaDevices.getUserMedia({ audio: true }).then(stream => {
+          tunerStream = stream;
+          btn.textContent = 'Disattiva Microfono';
+          const ctx = new (window.AudioContext || window.webkitAudioContext)();
+          const src = ctx.createMediaStreamSource(stream);
+          const analyser = ctx.createAnalyser();
+          analyser.fftSize = 2048;
+          src.connect(analyser);
+          const buf = new Float32Array(analyser.fftSize);
+
+          const loop = () => {
+            analyser.getFloatTimeDomainData(buf);
+            let rms = 0;
+            for (let i = 0; i < buf.length; i++) rms += buf[i] * buf[i];
+            rms = Math.sqrt(rms / buf.length);
+            if (rms > 0.02) {
+              let bestOffset = -1, bestCorr = 0;
+              for (let offset = 24; offset < 1000; offset++) {
+                let corr = 0;
+                for (let i = 0; i < 1000; i++) corr += buf[i] * buf[i + offset];
+                if (corr > bestCorr) { bestCorr = corr; bestOffset = offset; }
+              }
+              if (bestOffset > 0) {
+                const freq = ctx.sampleRate / bestOffset;
+                const midi = 69 + 12 * Math.log2(freq / 440);
+                const nearest = Math.round(midi);
+                const cents = (midi - nearest) * 100;
+                const noteName = NOTES[((nearest % 12) + 12) % 12];
+                document.getElementById('tunerNote').textContent = noteName;
+                document.getElementById('tunerInfo').textContent = `${freq.toFixed(1)} Hz · ${cents.toFixed(0)} cents`;
+                const angle = Math.max(-55, Math.min(55, cents * 1.1));
+                document.getElementById('tunerNeedle').style.transform = `rotate(${angle}deg)`;
+              }
+            }
+            tunerRaf = requestAnimationFrame(loop);
+          };
+          loop();
+        }).catch(() => showToast('Microfono non disponibile'));
+      }
+
+      // Tools: Accordi, Modi e Scale
+      const THEORY_PATTERNS = {
+        'Maggiore': [0, 4, 7],
+        'Minore': [0, 3, 7],
+        '7': [0, 4, 7, 10],
+        'Maj7': [0, 4, 7, 11],
+        'm7': [0, 3, 7, 10],
+        'sus4': [0, 5, 7],
+        'dim': [0, 3, 6],
+        'aug': [0, 4, 8],
+        'Scala Maggiore': [0, 2, 4, 5, 7, 9, 11],
+        'Minore Naturale': [0, 2, 3, 5, 7, 8, 10],
+        'Pentatonica Minore': [0, 3, 5, 7, 10]
+      };
+
+      function initTheoryLibrary() {
+        document.getElementById('rootNoteSelect').innerHTML = NOTES.map(n => `<option value="${n}">${n}</option>`).join('');
+        document.getElementById('theoryTypeSelect').innerHTML = Object.keys(THEORY_PATTERNS).map(k => `<option value="${k}">${k}</option>`).join('');
+        renderTheoryBox();
+      }
+
+      function renderTheoryBox() {
+        const root = document.getElementById('rootNoteSelect').value || 'C';
+        const type = document.getElementById('theoryTypeSelect').value || 'Maggiore';
+        const rootIdx = NOTES.indexOf(root);
+        const notes = (THEORY_PATTERNS[type] || [0, 4, 7]).map(s => NOTES[(rootIdx + s) % 12]);
+        document.getElementById('theoryResult').innerHTML = `<div class="text-[#D4AF37] font-bold">${escapeHtml(root)} ${escapeHtml(type)}</div><div>Note: ${notes.join(' - ')}</div>`;
+      }
+
+      // Tools: Registratore Memo (IndexedDB song_clinic_recorder_db)
+      let recorderDB = null;
+      let mediaRecorder = null;
+      let recordChunks = [];
+
+      function openRecorderDB() {
+        return new Promise((resolve, reject) => {
+          const req = indexedDB.open(DB_NAME, 1);
+          req.onupgradeneeded = () => {
+            const db = req.result;
+            if (!db.objectStoreNames.contains(STORE_NAME)) {
+              db.createObjectStore(STORE_NAME, { keyPath: 'id', autoIncrement: true });
+            }
+          };
+          req.onsuccess = () => { recorderDB = req.result; resolve(recorderDB); };
+          req.onerror = () => reject(req.error);
+        });
+      }
+
+      async function toggleRecordMemo() {
+        const btn = document.getElementById('recordBtn');
+        if (mediaRecorder && mediaRecorder.state === 'recording') {
+          mediaRecorder.stop();
+          btn.textContent = 'Registra';
+          return;
+        }
+        try {
+          const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+          recordChunks = [];
+          mediaRecorder = new MediaRecorder(stream);
+          mediaRecorder.ondataavailable = e => { if (e.data.size > 0) recordChunks.push(e.data); };
+          mediaRecorder.onstop = async () => {
+            stream.getTracks().forEach(t => t.stop());
+            const blob = new Blob(recordChunks, { type: 'audio/webm' });
+            const db = await openRecorderDB();
+            const tx = db.transaction(STORE_NAME, 'readwrite');
+            const customTitle = document.getElementById('memoTitleInput').value.trim();
+            tx.objectStore(STORE_NAME).add({
+              title: customTitle || `Memo ${new Date().toLocaleTimeString('it-IT')}`,
+              createdAt: Date.now(),
+              blob
+            });
+            tx.oncomplete = () => {
+              document.getElementById('memoTitleInput').value = '';
+              renderMemos();
+              showToast('Memo salvato in locale');
+            };
+          };
+          mediaRecorder.start();
+          btn.textContent = 'Stop';
+        } catch {
+          showToast('Registrazione non disponibile');
+        }
+      }
+
+      async function renderMemos() {
+        const db = await openRecorderDB();
+        const tx = db.transaction(STORE_NAME, 'readonly');
+        const req = tx.objectStore(STORE_NAME).getAll();
+        req.onsuccess = () => {
+          const rows = (req.result || []).reverse();
+          const el = document.getElementById('memosList');
+          el.innerHTML = rows.length ? rows.map(r => {
+            const url = URL.createObjectURL(r.blob);
+            return `
+              <div class="surface-2 rounded-xl p-3 space-y-2">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-xs font-bold">${escapeHtml(r.title)}</span>
+                  <div class="flex gap-1.5">
+                    <button onclick="renameMemo(${r.id}, '${escapeHtml(r.title)}')" class="px-2 py-1 rounded text-[11px] surface">Rinomina</button>
+                    <button onclick="shareMemo(${r.id})" class="px-2 py-1 rounded text-[11px] surface">Condividi</button>
+                    <button onclick="deleteMemo(${r.id})" class="px-2 py-1 rounded text-[11px] surface text-rose-400">Elimina</button>
                   </div>
                 </div>
-                <textarea rows="2" placeholder="Testo, accordi o note..." onchange="state.songs[0].sections[${i}].notes=this.value; saveProject();" class="w-full bg-zinc-900 border border-zinc-800 rounded-lg p-2 text-sm">${escapeHtml(sec.notes||'')}</textarea>
+                <audio controls src="${url}" class="w-full h-8"></audio>
               </div>
-            `).join('')}
-          </div>
-        </section>
-      `;
-    }
-
-    function addSection(name) {
-      state.songs[0].sections.push({ id: crypto.randomUUID(), name, loops: 4, bpm: 120, notes: '' });
-      saveProject(); render();
-    }
-    function addCustomSection() {
-      const name = prompt('Nome sezione:');
-      if (name && name.trim()) addSection(name.trim());
-    }
-    function changeSectionLoops(i, d) {
-      const s = state.songs[0].sections[i];
-      s.loops = Math.max(1, (s.loops || 1) + d);
-      saveProject(); render();
-    }
-    function moveSection(i, d) {
-      const arr = state.songs[0].sections;
-      const j = i + d;
-      if (j < 0 || j >= arr.length) return;
-      [arr[i], arr[j]] = [arr[j], arr[i]];
-      saveProject(); render();
-    }
-
-    function renderChiavi(app) {
-      app.innerHTML = `
-        <section class="bg-zinc-900 border border-zinc-800 rounded-2xl p-5 space-y-4">
-          <h2 class="text-lg font-bold">Generatore Chiavi Remote (SC-REMOTE:)</h2>
-          <div class="grid sm:grid-cols-3 gap-2">
-            <input id="rkType" placeholder="Tipo (Prova / Cachet)" class="bg-zinc-950 border border-zinc-700 rounded-lg px-3 py-2 text-sm" />
-            <input id="rkLabel" placeholder="Dettaglio (es. 5 Gen 150€)" class="bg-zinc-950 border border-zinc-700 rounded-lg px-3 py-2 text-sm" />
-            <button onclick="createRemoteKey()" class="px-4 py-2 rounded-lg bg-amber-400 text-zinc-950 font-semibold text-sm">Genera Codice</button>
-          </div>
-          <div class="flex gap-2">
-            <input id="rkImport" placeholder="Incolla codice SC-REMOTE:..." class="flex-1 bg-zinc-950 border border-zinc-700 rounded-lg px-3 py-2 text-sm mono" />
-            <button onclick="importRemoteKey()" class="px-4 py-2 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-sm">Importa</button>
-          </div>
-          <div class="space-y-2">
-            ${state.remoteKeys.map(k => `
-              <div class="p-3 rounded-xl bg-zinc-950 border border-zinc-800 flex items-center justify-between gap-2">
-                <span class="mono text-xs text-amber-300 break-all">${escapeHtml(k)}</span>
-                <button onclick="navigator.clipboard?.writeText('${escapeAttr(k)}'); toast('Codice copiato');" class="px-2.5 py-1 rounded bg-zinc-800 text-xs shrink-0">Copia</button>
-              </div>
-            `).join('')}
-          </div>
-        </section>
-      `;
-    }
-
-    function createRemoteKey() {
-      const type = (document.getElementById('rkType').value || 'Evento').trim();
-      const label = (document.getElementById('rkLabel').value || '').trim();
-      const payload = btoa(unescape(encodeURIComponent(JSON.stringify({ type, label, ts: Date.now() }))));
-      const code = `SC-REMOTE:${payload}`;
-      state.remoteKeys.unshift(code);
-      saveProject(); render();
-    }
-
-    function importRemoteKey() {
-      const raw = (document.getElementById('rkImport').value || '').trim();
-      if (!raw.startsWith('SC-REMOTE:')) return toast('Codice non valido');
-      try {
-        const data = JSON.parse(decodeURIComponent(escape(atob(raw.replace('SC-REMOTE:', '')))));
-        state.remoteKeys.unshift(raw);
-        if ((data.type || '').toLowerCase().includes('cachet')) {
-          state.personal.cachetEntries.push({ id: crypto.randomUUID(), title: data.label || 'Cachet remoto', amount: 0, mode: 'Quota Personale' });
-        } else {
-          state.rehearsals.push({ id: crypto.randomUUID(), title: data.label || data.type || 'Prova remota', date: '' });
-        }
-        saveProject(); render(); toast('Importato in Area Personale');
-      } catch { toast('Impossibile decodificare il codice'); }
-    }
-
-    function renderPersonale(app) {
-      const entries = state.personal.cachetEntries || [];
-      const total = entries.reduce((s, e) => s + (Number(e.amount) || 0), 0);
-      app.innerHTML = `
-        <section class="bg-zinc-900 border border-zinc-800 rounded-2xl p-5 space-y-4">
-          <div class="flex items-center justify-between">
-            <h2 class="text-lg font-bold">Area Personale — Contatore Cachet</h2>
-            <span class="mono text-amber-300 font-bold">Totale: € ${total.toFixed(2)}</span>
-          </div>
-          <div class="grid sm:grid-cols-4 gap-2">
-            <input id="cachetTitle" placeholder="Descrizione serata" class="sm:col-span-2 bg-zinc-950 border border-zinc-700 rounded-lg px-3 py-2 text-sm" />
-            <input id="cachetAmount" type="number" step="0.01" placeholder="Importo €" class="bg-zinc-950 border border-zinc-700 rounded-lg px-3 py-2 text-sm mono" />
-            <select id="cachetMode" class="bg-zinc-950 border border-zinc-700 rounded-lg px-2.5 py-2 text-sm">
-              <option value="Quota Personale">Quota Personale</option>
-              <option value="Quota Band">Quota Band</option>
-            </select>
-          </div>
-          <button onclick="addCachet()" class="px-4 py-2 rounded-lg bg-amber-400 text-zinc-950 font-semibold text-sm">+ Aggiungi Cachet</button>
-          <div class="space-y-2">
-            ${entries.map((e, i) => `
-              <div class="p-3 rounded-xl bg-zinc-950 border border-zinc-800 flex items-center justify-between">
-                <div>
-                  <div class="font-semibold text-sm">${escapeHtml(e.title)}</div>
-                  <div class="text-xs text-zinc-400">${escapeHtml(e.mode)}</div>
-                </div>
-                <div class="flex items-center gap-3">
-                  <span class="mono text-amber-300 font-semibold">€ ${Number(e.amount||0).toFixed(2)}</span>
-                  <button onclick="state.personal.cachetEntries.splice(${i},1); saveProject(); render();" class="text-xs text-rose-400">×</button>
-                </div>
-              </div>
-            `).join('')}
-          </div>
-        </section>
-      `;
-    }
-
-    function addCachet() {
-      const title = (document.getElementById('cachetTitle').value || '').trim();
-      const amount = Number(document.getElementById('cachetAmount').value) || 0;
-      const mode = document.getElementById('cachetMode').value;
-      if (!title) return;
-      state.personal.cachetEntries.unshift({ id: crypto.randomUUID(), title, amount, mode });
-      saveProject(); render();
-    }
-
-    // Metronomo
-    let metroTimer = null, metroBeat = 0, audioCtx = null;
-    function updateMetroLabel() {
-      document.getElementById('metroBpmLabel').textContent = `${document.getElementById('metroBpm').value} BPM`;
-    }
-    function toggleMetronome() {
-      const btn = document.getElementById('metroToggle');
-      if (metroTimer) {
-        clearInterval(metroTimer); metroTimer = null; btn.textContent = 'Avvia'; return;
+            `;
+          }).join('') : '<div class="text-xs text-[var(--text-muted)]">Nessun memo salvato.</div>';
+        };
       }
-      audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
-      const bpm = Number(document.getElementById('metroBpm').value) || 120;
-      const sig = Number(document.getElementById('metroSig').value) || 4;
-      const beatsEl = document.getElementById('metroBeats');
-      beatsEl.innerHTML = Array.from({ length: sig }, (_, i) => `<span class="w-6 h-6 rounded-full bg-zinc-800 flex items-center justify-center text-xs mono">${i+1}</span>`).join('');
-      metroBeat = 0;
-      btn.textContent = 'Stop';
-      const tick = () => {
-        const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
-        osc.frequency.value = metroBeat % sig === 0 ? 1000 : 660;
-        gain.gain.value = 0.08;
-        osc.connect(gain); gain.connect(audioCtx.destination);
-        osc.start(); osc.stop(audioCtx.currentTime + 0.05);
-        [...beatsEl.children].forEach((el, idx) => el.className = `w-6 h-6 rounded-full flex items-center justify-center text-xs mono ${idx === metroBeat % sig ? 'bg-amber-400 text-zinc-950 font-bold' : 'bg-zinc-800'}`);
-        metroBeat++;
-      };
-      tick();
-      metroTimer = setInterval(tick, (60 / bpm) * 1000);
-    }
 
-    // Accordatore base
-    let tunerStream = null, tunerRaf = null;
-    async function toggleTuner() {
-      const btn = document.getElementById('tunerToggle');
-      if (tunerStream) {
-        cancelAnimationFrame(tunerRaf);
-        tunerStream.getTracks().forEach(t => t.stop());
-        tunerStream = null; btn.textContent = 'Attiva Mic'; return;
+      async function renameMemo(id, current) {
+        const next = window.prompt ? window.prompt('Nuovo titolo memo:', current) : '';
+        if (!next || !next.trim()) return;
+        const db = await openRecorderDB();
+        const tx = db.transaction(STORE_NAME, 'readwrite');
+        const store = tx.objectStore(STORE_NAME);
+        const req = store.get(id);
+        req.onsuccess = () => {
+          const rec = req.result;
+          if (!rec) return;
+          rec.title = next.trim();
+          store.put(rec);
+          tx.oncomplete = renderMemos;
+        };
       }
-      try {
-        tunerStream = await navigator.mediaDevices.getUserMedia({ audio: true });
-        audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
-        const src = audioCtx.createMediaStreamSource(tunerStream);
-        const analyser = audioCtx.createAnalyser(); analyser.fftSize = 2048;
-        src.connect(analyser);
-        const buf = new Float32Array(analyser.fftSize);
-        btn.textContent = 'Stop Mic';
-        const loop = () => {
-          analyser.getFloatTimeDomainData(buf);
-          let rms = 0; for (let i = 0; i < buf.length; i++) rms += buf[i] * buf[i];
-          rms = Math.sqrt(rms / buf.length);
-          if (rms > 0.02) {
-            document.getElementById('tunerNote').textContent = 'A';
-            document.getElementById('tunerFreq').textContent = '440.0 Hz';
+
+      async function shareMemo(id) {
+        const db = await openRecorderDB();
+        const req = db.transaction(STORE_NAME, 'readonly').objectStore(STORE_NAME).get(id);
+        req.onsuccess = () => {
+          const rec = req.result;
+          if (!rec) return;
+          const file = new File([rec.blob], `${rec.title}.webm`, { type: 'audio/webm' });
+          if (navigator.canShare && navigator.canShare({ files: [file] })) {
+            navigator.share({ files: [file], title: rec.title }).catch(() => {});
+          } else {
+            const url = URL.createObjectURL(rec.blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `${rec.title}.webm`;
+            a.click();
+            URL.revokeObjectURL(url);
           }
-          tunerRaf = requestAnimationFrame(loop);
         };
-        loop();
-      } catch { toast('Microfono non disponibile'); }
-    }
-
-    // Accordi & Scale
-    function renderChordLibrary() {
-      const root = document.getElementById('chordRoot').value;
-      const type = document.getElementById('chordType').value;
-      const rIdx = NOTES.indexOf(root);
-      const notes = (PATTERNS[type] || [0,4,7]).map(semi => NOTES[(rIdx + semi) % 12]);
-      document.getElementById('chordOutput').textContent = `${root} · ${notes.join(' - ')}`;
-    }
-
-    // Registratore Memo IndexedDB
-    const DB_NAME = 'song_clinic_recorder_db', STORE = 'memos';
-    function openDb() {
-      return new Promise((res, rej) => {
-        const req = indexedDB.open(DB_NAME, 1);
-        req.onupgradeneeded = () => req.result.createObjectStore(STORE, { keyPath: 'id' });
-        req.onsuccess = () => res(req.result);
-        req.onerror = () => rej(req.error);
-      });
-    }
-    let mediaRec = null, recChunks = [];
-    async function toggleRecording() {
-      const btn = document.getElementById('recBtn');
-      if (mediaRec && mediaRec.state === 'recording') {
-        mediaRec.stop(); btn.textContent = 'Registra'; return;
       }
-      try {
-        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-        recChunks = [];
-        mediaRec = new MediaRecorder(stream);
-        mediaRec.ondataavailable = e => recChunks.push(e.data);
-        mediaRec.onstop = async () => {
-          stream.getTracks().forEach(t => t.stop());
-          const blob = new Blob(recChunks, { type: 'audio/webm' });
-          const db = await openDb();
-          const tx = db.transaction(STORE, 'readwrite');
-          tx.objectStore(STORE).put({ id: crypto.randomUUID(), title: `Memo ${new Date().toLocaleTimeString()}`, blob, created: Date.now() });
-          tx.oncomplete = loadMemos;
-        };
-        mediaRec.start();
-        btn.textContent = 'Ferma';
-      } catch { toast('Registrazione non disponibile'); }
-    }
-    async function loadMemos() {
-      const list = document.getElementById('memoList');
-      if (!list) return;
-      const db = await openDb();
-      const tx = db.transaction(STORE, 'readonly');
-      const req = tx.objectStore(STORE).getAll();
-      req.onsuccess = () => {
-        const items = (req.result || []).sort((a,b) => b.created - a.created);
-        list.innerHTML = items.length ? items.map(m => {
-          const url = URL.createObjectURL(m.blob);
-          return `<div class="p-2 rounded-lg bg-zinc-900 border border-zinc-800 space-y-1">
-            <div class="flex items-center justify-between gap-2">
-              <input value="${escapeHtml(m.title)}" onchange="renameMemo('${m.id}', this.value)" class="bg-transparent font-medium text-xs flex-1 outline-none" />
-              <button onclick="deleteMemo('${m.id}')" class="text-xs text-rose-400">Elimina</button>
-            </div>
-            <audio controls src="${url}" class="w-full h-8"></audio>
-          </div>`;
-        }).join('') : '<p class="text-xs text-zinc-500">Nessun memo salvato.</p>';
-      };
-    }
-    async function renameMemo(id, title) {
-      const db = await openDb();
-      const tx = db.transaction(STORE, 'readwrite');
-      const store = tx.objectStore(STORE);
-      const req = store.get(id);
-      req.onsuccess = () => { if (req.result) { req.result.title = title; store.put(req.result); } };
-    }
-    async function deleteMemo(id) {
-      const db = await openDb();
-      const tx = db.transaction(STORE, 'readwrite');
-      tx.objectStore(STORE).delete(id);
-      tx.oncomplete = loadMemos;
-    }
 
-    function exportJson() {
-      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
-      a.download = 'song-clinic-backup.json';
-      a.click();
-    }
-    function importJson(ev) {
-      const file = ev.target.files?.[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => {
-        try { state = { ...defaultState(), ...JSON.parse(reader.result) }; saveProject(); render(); toast('Backup importato'); }
-        catch { toast('JSON non valido'); }
-      };
-      reader.readAsText(file);
-    }
+      async function deleteMemo(id) {
+        const db = await openRecorderDB();
+        const tx = db.transaction(STORE_NAME, 'readwrite');
+        tx.objectStore(STORE_NAME).delete(id);
+        tx.oncomplete = () => { renderMemos(); showToast('Memo eliminato'); };
+      }
 
-    function escapeHtml(s) { return String(s || '').replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c])); }
-    function escapeAttr(s) { return String(s || '').replace(/'/g, "\\'"); }
+      function openToolsModal(tool) {
+        openModal('toolsModal');
+        switchTool(tool || 'metronome');
+      }
 
-    render();
+      function switchTool(tool) {
+        document.querySelectorAll('.tool-panel').forEach(p => p.classList.add('hidden'));
+        document.getElementById('tool-' + tool).classList.remove('hidden');
+        document.querySelectorAll('.tool-tab').forEach(b => b.classList.toggle('gold-btn', b.dataset.tool === tool));
+        if (tool === 'recorder') renderMemos();
+      }
+
+      Object.assign(window, {
+        openModal, closeModal, openToolsModal, switchTool, setTheme, saveProfile,
+        createBand, createRehearsal, createSetlistItem, removeSetlistItem, updateBandBuffer,
+        setRehearsalView, createLiveEvent, exportLiveCSV, createSong, createFee,
+        addQuickItem, deleteItem, toggleHomeWidget, generateRemoteKey, shareRemoteKey,
+        redeemRemoteKey, saveProject, exportStateJSON, importStateJSON, openStageMode, closeStageMode,
+        toggleMetronome, toggleTuner, renderTheoryBox, toggleRecordMemo, renameMemo,
+        shareMemo, deleteMemo, renderSetlist, renderArea
+      });
+
+      document.querySelectorAll('.tab-btn, .mob-tab').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));
+      window.addEventListener('DOMContentLoaded', () => {
+        try {
+          document.getElementById('profileName').value = state.profile.name || '';
+          document.getElementById('profileRole').value = state.profile.role || '';
+          setTheme(state.theme || 'dark');
+          initTheoryLibrary();
+          openRecorderDB().then(renderMemos).catch(() => {});
+          switchTab('home');
+        } catch (err) {
+          showToast('Errore inizializzazione app');
+        }
+      });
+    })();
   </script>
 </body>
 </html>
