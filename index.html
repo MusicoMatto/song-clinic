@@ -21,6 +21,7 @@
       --text-muted: #c7be9e;
       --gold: #D4AF37;
       --gold-text: #f3d263;
+      --gold-btn-text: #090908;
       --color-rehearsals: #38bdf8;
       --color-live: #D4AF37;
       --color-setlist: #34d399;
@@ -45,6 +46,7 @@
       --text-muted: #3d3728;
       --gold: #8c6506;
       --gold-text: #7a5600;
+      --gold-btn-text: #fffdf7;
       --sky-text: var(--color-rehearsals);
       --emerald-text: var(--color-setlist);
       --rose-text: #be123c;
@@ -80,6 +82,7 @@
       --text-muted: #575249;
       --gold: #2b2d30;
       --gold-text: #2b2d30;
+      --gold-btn-text: #fcfaf5;
       --ruled-line: rgba(43, 45, 48, 0.085);
       --margin-line: rgba(158, 107, 59, 0.42);
       --ambient-a: rgba(158, 107, 59, 0.08);
@@ -123,7 +126,6 @@
       overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
       background-image:
-        linear-gradient(90deg, transparent 0, transparent 28px, var(--margin-line) 28px, var(--margin-line) 29.5px, transparent 29.5px),
         repeating-linear-gradient(to bottom, transparent 0, transparent 27px, var(--ruled-line) 27px, var(--ruled-line) 28px);
     }
     .font-mono {
@@ -184,11 +186,15 @@
     }
     .gold-btn {
       background: linear-gradient(135deg, var(--gold-text) 0%, var(--gold) 65%, #090908 160%);
-      color: #090908;
+      color: var(--gold-btn-text, #090908);
       font-weight: 800;
       border: 1px solid #090908;
       box-shadow: 2px 3px 0px rgba(0, 0, 0, 0.45);
       transition: transform 140ms ease, filter 160ms ease, box-shadow 160ms ease;
+    }
+    html[data-theme="archive"] .gold-btn {
+      background: linear-gradient(135deg, #3f4247 0%, #2b2d30 65%, #16171a 100%);
+      border-color: #16171a;
     }
     .gold-btn:hover {
       box-shadow: 3px 4px 0px rgba(0, 0, 0, 0.55);
@@ -289,11 +295,24 @@
     <div class="max-w-7xl mx-auto px-3 sm:px-6 h-20 flex items-center justify-between gap-2">
       <div class="flex items-center gap-3 min-w-0 cursor-pointer" onclick="switchTab('home')">
         <img id="headerAvatarImg" src="" alt="Foto Musicista" class="hidden w-12 h-12 rounded-full object-cover shrink-0 border-2 border-[var(--gold)] bg-black/30 shadow-md" />
-        <svg id="headerDefaultLogo" class="w-12 h-12 shrink-0" viewBox="0 0 64 64" fill="none" aria-label="Logo Song Clinic">
-          <circle cx="32" cy="32" r="29" fill="#141418" stroke="#D4AF37" stroke-width="2.5" />
-          <circle cx="32" cy="32" r="20" stroke="#D4AF37" stroke-opacity="0.35" stroke-width="1.5" stroke-dasharray="4 3" />
-          <path d="M16 32H24L28 22L34 42L38 30L42 32H48" stroke="#D4AF37" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
-          <path d="M32 13V19M32 45V51" stroke="#F5D77F" stroke-width="2" stroke-linecap="round" />
+        <svg id="headerDefaultLogo" class="w-12 h-12 shrink-0 rounded-xl shadow-md" viewBox="0 0 120 120" fill="none" aria-label="Logo Song Clinic">
+          <defs>
+            <linearGradient id="scGoldHdr" x1="0" y1="0" x2="120" y2="120" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#f3d263" />
+              <stop offset="50%" stop-color="#D4AF37" />
+              <stop offset="100%" stop-color="#a8841f" />
+            </linearGradient>
+          </defs>
+          <rect x="2" y="2" width="116" height="116" rx="26" fill="#090908" />
+          <rect x="28" y="16" width="66" height="88" rx="9" fill="#0c0b09" stroke="url(#scGoldHdr)" stroke-width="2.2" />
+          <rect x="33" y="21" width="56" height="78" rx="6" fill="none" stroke="url(#scGoldHdr)" stroke-opacity="0.4" stroke-width="1" />
+          <circle cx="34" cy="32" r="2.6" fill="#090908" stroke="url(#scGoldHdr)" stroke-width="1.5" />
+          <circle cx="34" cy="46" r="2.6" fill="#090908" stroke="url(#scGoldHdr)" stroke-width="1.5" />
+          <circle cx="34" cy="60" r="2.6" fill="#090908" stroke="url(#scGoldHdr)" stroke-width="1.5" />
+          <circle cx="34" cy="74" r="2.6" fill="#090908" stroke="url(#scGoldHdr)" stroke-width="1.5" />
+          <circle cx="34" cy="88" r="2.6" fill="#090908" stroke="url(#scGoldHdr)" stroke-width="1.5" />
+          <path d="M40 58H48L51 55L53 60L56 46L59 64L62 58H66L69 64L72 46L75 60L77 55L80 58H86" stroke="url(#scGoldHdr)" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" />
+          <text x="62" y="78" fill="#f7f3e6" font-family="Inter, sans-serif" font-size="4.8" font-weight="600" letter-spacing="1.1" text-anchor="middle">SONG CLINIC</text>
         </svg>
         <div class="leading-tight min-w-0">
           <div class="text-[10px] font-mono uppercase tracking-[0.22em] accent-gold truncate">SONG - CLINIC</div>
@@ -326,14 +345,35 @@
 
     <!-- ================= TAB: HOME ================= -->
     <section id="tab-home" class="tab-panel space-y-5">
+      <!-- Widget "Prossimo Live / Prossima Prova" in cima alla Home -->
+      <div id="homeNextEventsWidget" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
+
       <div class="surface rounded-3xl p-5 sm:p-7 flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div class="flex flex-col sm:flex-row items-center sm:items-center gap-4 sm:gap-5 text-center sm:text-left">
           <div class="flex flex-col items-center gap-1.5 shrink-0">
             <img id="heroAppLogoImg" src="" alt="Logo App Song Clinic" class="hidden w-24 h-24 sm:w-32 sm:h-32 rounded-2xl object-cover border-2 border-[var(--gold)] bg-black/30 shadow-xl" />
-            <svg id="heroAppLogoDefault" class="w-24 h-24 sm:w-32 sm:h-32 shrink-0" viewBox="0 0 64 64" fill="none">
-              <circle cx="32" cy="32" r="29" fill="#141418" stroke="#D4AF37" stroke-width="2.5" />
-              <circle cx="32" cy="32" r="19" stroke="#D4AF37" stroke-opacity="0.4" stroke-width="1.5" stroke-dasharray="4 3" />
-              <path d="M16 32H24L28 22L34 42L38 30L42 32H48" stroke="#D4AF37" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+            <svg id="heroAppLogoDefault" class="w-24 h-24 sm:w-32 sm:h-32 shrink-0 rounded-2xl shadow-xl border border-[var(--gold)]/30" viewBox="0 0 120 120" fill="none" aria-label="Logo Song Clinic">
+              <defs>
+                <radialGradient id="scBgHero" cx="50%" cy="45%" r="65%">
+                  <stop offset="0%" stop-color="#1a1814" />
+                  <stop offset="100%" stop-color="#050504" />
+                </radialGradient>
+                <linearGradient id="scGoldHero" x1="20" y1="10" x2="100" y2="110" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#f7dc7a" />
+                  <stop offset="50%" stop-color="#D4AF37" />
+                  <stop offset="100%" stop-color="#9e7a1b" />
+                </linearGradient>
+              </defs>
+              <rect x="0" y="0" width="120" height="120" rx="26" fill="url(#scBgHero)" />
+              <rect x="28" y="16" width="66" height="88" rx="9" fill="#0b0b09" stroke="url(#scGoldHero)" stroke-width="2" />
+              <rect x="33" y="21" width="56" height="78" rx="6" fill="none" stroke="url(#scGoldHero)" stroke-opacity="0.38" stroke-width="0.9" />
+              <circle cx="34" cy="32" r="2.6" fill="#090908" stroke="url(#scGoldHero)" stroke-width="1.4" />
+              <circle cx="34" cy="46" r="2.6" fill="#090908" stroke="url(#scGoldHero)" stroke-width="1.4" />
+              <circle cx="34" cy="60" r="2.6" fill="#090908" stroke="url(#scGoldHero)" stroke-width="1.4" />
+              <circle cx="34" cy="74" r="2.6" fill="#090908" stroke="url(#scGoldHero)" stroke-width="1.4" />
+              <circle cx="34" cy="88" r="2.6" fill="#090908" stroke="url(#scGoldHero)" stroke-width="1.4" />
+              <path d="M40 58H48L51 55L53 60L56 46L59 64L62 58H66L69 64L72 46L75 60L77 55L80 58H86" stroke="url(#scGoldHero)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              <text x="62" y="78" fill="#f7f3e6" font-family="Inter, sans-serif" font-size="4.8" font-weight="600" letter-spacing="1.1" text-anchor="middle">SONG CLINIC</text>
             </svg>
             <div class="flex items-center gap-1.5">
               <label class="px-2.5 py-1 rounded-lg text-[10px] font-bold surface-2 hover:border-[var(--gold)] cursor-pointer transition whitespace-nowrap">
@@ -344,9 +384,19 @@
             </div>
           </div>
           <div>
-            <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight">My Organizer..Studio &amp; Live</h1>
-            <p class="text-xs sm:text-sm text-[var(--text-muted)]">Personalizza le voci visibili in Home da <button type="button" onclick="openModal('settingsModal')" class="accent-gold font-semibold hover:underline">Impostazioni</button>.</p>
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+            <label for="songLyrics" class="text-[11px] font-semibold text-[var(--text-muted)]">Note / Testo / Accordi</label>
+            <div class="flex items-center gap-1.5">
+              <select id="songAutoScrollSpeed" onchange="onSongAutoScrollSpeedChange()" class="px-2 py-1 rounded-lg text-[10px] font-semibold surface-2">
+                <option value="18">Lento</option>
+                <option value="32" selected>Medio</option>
+                <option value="55">Veloce</option>
+              </select>
+              <button type="button" id="songAutoScrollBtn" onclick="toggleSongAutoScroll()" class="px-2.5 py-1 rounded-lg text-[10px] font-bold surface-2 hover:border-[var(--gold)] transition">▶ Auto-scroll</button>
+            </div>
           </div>
+          <textarea id="songLyrics" rows="7" placeholder="Inserisci testo, accordi o indicazioni di arrangiamento..." class="w-full px-3 py-2.5 rounded-xl text-xs font-mono surface-2 leading-relaxed"></textarea>
+        </div>
         </div>
         <div class="flex flex-wrap items-center justify-center md:justify-end gap-2">
           <button type="button" onclick="openBandModal()" class="px-4 py-2.5 rounded-xl text-xs font-bold gold-btn hover:brightness-110 transition">+ Band &amp; Membri</button>
@@ -438,9 +488,23 @@
         <div class="flex flex-wrap items-center gap-2">
           <button type="button" onclick="setRehearsalView('list')" id="viewListBtn" class="px-3 py-2 rounded-xl text-xs font-bold gold-btn transition">Lista</button>
           <button type="button" onclick="setRehearsalView('calendar')" id="viewCalBtn" class="px-3 py-2 rounded-xl text-xs font-semibold surface-2 transition">Calendario</button>
+          <button type="button" onclick="openStudioModal(null)" class="px-3 py-2 rounded-xl text-xs font-semibold surface-2 hover:border-[var(--color-rehearsals)] transition">+ Studio / Sala</button>
           <button type="button" onclick="openRehearsalModal(null)" class="px-4 py-2 rounded-xl text-xs font-bold gold-btn hover:brightness-110 transition">+ Nuova Prova</button>
         </div>
       </div>
+
+      <!-- Rubrica Studi / Sale Prove Salvate -->
+      <div class="surface rounded-2xl p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <div class="text-sm font-extrabold accent-sky">Studi / Sale Prove Salvate</div>
+            <div class="text-[11px] text-[var(--text-muted)]">Memorizzate automaticamente quando salvi una prova oppure aggiunte qui con tutti i dettagli.</div>
+          </div>
+          <button type="button" onclick="openStudioModal(null)" class="px-3 py-1.5 rounded-xl text-[11px] font-bold surface-2 hover:border-[var(--color-rehearsals)] transition">+ Aggiungi Studio</button>
+        </div>
+        <div id="studiosDirectory" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5"></div>
+      </div>
+
       <div id="rehearsalsContainer" class="space-y-3"></div>
     </section>
 
@@ -453,6 +517,7 @@
         </div>
         <div class="flex flex-wrap items-center gap-2">
           <select id="setlistBandFilter" onchange="renderSetlist()" class="px-3 py-2 rounded-xl text-xs surface-2 font-semibold"></select>
+          <button type="button" onclick="duplicateSetlist()" class="px-3 py-2 rounded-xl text-xs font-semibold surface-2 hover:border-[var(--gold)] transition">Duplica Scaletta</button>
           <button type="button" onclick="copySetlistForWhatsApp()" class="px-3 py-2 rounded-xl text-xs font-semibold surface-2 hover:border-[var(--gold)] transition">Copia WhatsApp</button>
           <button type="button" onclick="printSetlistA4()" class="px-3 py-2 rounded-xl text-xs font-semibold surface-2 hover:border-[var(--gold)] transition">Stampa A4</button>
           <button type="button" onclick="openSetlistModal(null)" class="px-4 py-2 rounded-xl text-xs font-bold gold-btn hover:brightness-110 transition">+ Brano</button>
@@ -483,27 +548,41 @@
           <p class="text-xs text-[var(--text-muted)]">Band o Utente Registrato, Lordo/Spese/Netto e contatore automatico da calendario.</p>
         </div>
         <div class="flex flex-wrap items-center gap-2">
+          <button type="button" onclick="openVenueModal(null)" class="px-3 py-2 rounded-xl text-xs font-semibold surface-2 hover:border-[var(--gold)] transition">+ Locale</button>
           <button type="button" onclick="exportLiveCSV()" class="px-3 py-2 rounded-xl text-xs font-semibold surface-2 hover:border-[var(--gold)] transition">Export CSV</button>
           <button type="button" onclick="openLiveModal(null)" class="px-4 py-2 rounded-xl text-xs font-bold gold-btn hover:brightness-110 transition">+ Evento Live</button>
         </div>
       </div>
 
       <div id="liveStats" class="grid grid-cols-1 sm:grid-cols-3 gap-3"></div>
+
+      <!-- Rubrica Locali Live Salvati -->
+      <div class="surface rounded-2xl p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <div class="text-sm font-extrabold accent-gold">Locali Live Salvati</div>
+            <div class="text-[11px] text-[var(--text-muted)]">Memorizzati automaticamente quando salvi un Live: nome, indirizzo, referente, telefono e note.</div>
+          </div>
+          <button type="button" onclick="openVenueModal(null)" class="px-3 py-1.5 rounded-xl text-[11px] font-bold surface-2 hover:border-[var(--gold)] transition">+ Aggiungi Locale</button>
+        </div>
+        <div id="venuesDirectory" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5"></div>
+      </div>
+
       <div id="liveList" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
     </section>
 
     <!-- ================= TAB: INEDITI ================= -->
     <section id="tab-songs" class="tab-panel hidden space-y-4">
-      <div class="flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <h2 class="text-xl font-extrabold accent-purple">Inediti</h2>
-          <p class="text-xs text-[var(--text-muted)]">Struttura modulare, tempo, tonalità e allegati locali (Audio, Foto, Video, PDF, Memo).</p>
-        </div>
-        <button type="button" onclick="openSongModal(null)" class="px-4 py-2 rounded-xl text-xs font-bold gold-btn hover:brightness-110 transition">+ Nuovo Inedito</button>
-      </div>
-
-      <div class="surface rounded-2xl p-3 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+      <div class="surface rounded-2xl p-3 grid grid-cols-1 sm:grid-cols-3 gap-2.5">
         <select id="songsBandFilter" onchange="renderSongs()" class="px-3 py-2 rounded-xl text-xs font-semibold surface-2"></select>
+        <select id="songsStatusFilter" onchange="renderSongs()" class="px-3 py-2 rounded-xl text-xs font-semibold surface-2">
+          <option value="all">Tutti gli stati</option>
+          <option value="idea">💡 Idea</option>
+          <option value="draft">📝 Bozza</option>
+          <option value="rehearsing">🎧 In prova</option>
+          <option value="ready">🟢 Pronto Live</option>
+          <option value="recorded">🎙️ Registrato</option>
+        </select>
         <input id="songsSearchInput" type="search" oninput="renderSongs()" placeholder="Cerca titolo, tonalità, note..." class="px-3 py-2 rounded-xl text-xs surface-2" />
       </div>
 
@@ -631,6 +710,13 @@
         <button type="button" onclick="toggleStageVisualClick()" id="stageClickBtn" class="px-3 py-2 rounded-xl text-xs font-bold bg-zinc-900 border border-zinc-700 hover:border-[var(--gold)]">Click Visivo: OFF</button>
         <button type="button" onclick="closeStageMode()" class="px-4 py-2 rounded-xl text-xs font-bold bg-zinc-800 hover:bg-zinc-700">Esci</button>
       </div>
+    </div>
+    <div id="stageCueBar" class="hidden max-w-4xl mx-auto w-full mt-3 px-4 py-2.5 rounded-2xl bg-amber-500/15 border border-amber-400/50 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2 min-w-0">
+        <span class="px-2 py-0.5 rounded-full text-[10px] font-mono font-extrabold uppercase bg-amber-400 text-zinc-950 shrink-0">CUE</span>
+        <span id="stageCueText" class="text-sm sm:text-base font-extrabold text-amber-200 truncate"></span>
+      </div>
+      <span id="stageCueSongLabel" class="text-[11px] font-mono text-amber-300/80 shrink-0"></span>
     </div>
     <div id="stageContent" class="max-w-4xl mx-auto w-full flex-1 overflow-y-auto py-4 space-y-3"></div>
     <div class="pt-3 border-t border-zinc-800 flex flex-col sm:flex-row items-center justify-between gap-3">
@@ -795,26 +881,36 @@
       <div class="space-y-2.5 border-t border-[var(--border)] pt-4">
         <div class="text-xs font-bold uppercase tracking-wider accent-gold">Preferenze Audio &amp; Metronomo</div>
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-          <div class="space-y-1">
-            <label for="metroSoundSelect" class="text-[11px] font-semibold text-[var(--text-muted)]">Suono Click</label>
-            <select id="metroSoundSelect" onchange="updateAudioSetting('metroSound', this.value)" class="w-full px-3 py-2 rounded-xl text-xs font-semibold surface-2">
-              <option value="beep">Beep</option>
-              <option value="woodblock">Woodblock</option>
-              <option value="rim">Rim</option>
+          <div><label for="songBand" class="text-[11px] font-semibold text-[var(--text-muted)]">Band o Utente Registrato</label><select id="songBand" class="w-full mt-1 px-3 py-2.5 rounded-xl text-xs font-semibold surface-2"></select></div>
+          <div><label for="songTitle" class="text-[11px] font-semibold text-[var(--text-muted)]">Titolo Brano *</label><input id="songTitle" placeholder="Es. Luci d'autunno" class="w-full mt-1 px-3 py-2.5 rounded-xl text-xs surface-2" /></div>
+          <div>
+            <label for="songStatus" class="text-[11px] font-semibold text-[var(--text-muted)]">Stato Avanzamento</label>
+            <select id="songStatus" class="w-full mt-1 px-3 py-2.5 rounded-xl text-xs font-semibold surface-2">
+              <option value="idea">💡 Idea</option>
+              <option value="draft">📝 Bozza</option>
+              <option value="rehearsing">🎧 In prova</option>
+              <option value="ready">🟢 Pronto Live</option>
+              <option value="recorded">🎙️ Registrato</option>
             </select>
           </div>
-          <div class="space-y-1">
-            <label for="defaultBpmInput" class="text-[11px] font-semibold text-[var(--text-muted)]">BPM iniziale</label>
-            <input id="defaultBpmInput" type="number" min="40" max="240" value="120" onchange="updateAudioSetting('defaultBpm', this.value)" class="w-full px-3 py-2 rounded-xl text-xs font-mono font-semibold surface-2" />
-          </div>
-          <div class="space-y-1">
-            <label for="defaultA4Select" class="text-[11px] font-semibold text-[var(--text-muted)]">Calibrazione A4</label>
-            <select id="defaultA4Select" onchange="updateAudioSetting('defaultA4', this.value)" class="w-full px-3 py-2 rounded-xl text-xs font-mono font-semibold surface-2">
-              <option value="432">432 Hz</option>
-              <option value="440">440 Hz</option>
-              <option value="442">442 Hz</option>
-            </select>
-          </div>
+        </div>
+      </div>
+
+      <!-- Pedale Bluetooth (AirTurn / PageFlip / HID) -->
+      <div class="space-y-2.5 border-t border-[var(--border)] pt-4">
+        <div class="flex items-center justify-between gap-2">
+          <div class="text-xs font-bold uppercase tracking-wider accent-gold">Pedale Bluetooth (AirTurn / PageFlip)</div>
+          <span id="btPedalStatusBadge" class="px-2 py-0.5 rounded-full text-[10px] font-mono surface-2 text-[var(--text-muted)]">Non connesso</span>
+        </div>
+        <p class="text-[11px] text-[var(--text-muted)] leading-relaxed">
+          Collega un pedale BLE tramite browser oppure abbinalo dalle impostazioni Bluetooth del dispositivo in modalità tastiera (<strong>← / → / PageUp / PageDown / Space</strong>): funzionerà automaticamente nella <strong>Modalità Stage</strong>.
+        </p>
+        <div class="flex flex-wrap gap-2">
+          <button type="button" id="btPedalConnectBtn" onclick="connectBluetoothPedal()" class="flex-1 min-w-[160px] py-2.5 px-3 rounded-xl text-xs font-bold gold-btn">Collega Pedale Bluetooth</button>
+          <button type="button" id="btPedalTestBtn" onclick="togglePedalKeyTest()" class="py-2.5 px-3 rounded-xl text-xs font-bold surface-2 hover:border-[var(--gold)]">Testa Tasti</button>
+        </div>
+        <div id="btPedalTestOutput" class="hidden surface-2 rounded-xl px-3 py-2 text-[11px] font-mono accent-emerald">
+          Premi un pedale per verificare il tasto inviato...
         </div>
       </div>
 
@@ -907,6 +1003,10 @@
           <div><label for="rehDate" class="text-[11px] font-semibold text-[var(--text-muted)]">Data Prova *</label><input id="rehDate" type="date" onchange="updateConflictBanner('rehConflictBanner', this.value, _editingRehearsalId)" class="w-full mt-1 px-3 py-2.5 rounded-xl text-xs font-mono surface-2" /></div>
           <div><label for="rehTime" class="text-[11px] font-semibold text-[var(--text-muted)]">Ora Prova</label><input id="rehTime" type="time" class="w-full mt-1 px-3 py-2.5 rounded-xl text-xs font-mono surface-2" /></div>
         </div>
+        <div>
+          <label for="rehStudioSelect" class="text-[11px] font-semibold text-[var(--text-muted)]">Seleziona Studio Salvato (opzionale)</label>
+          <select id="rehStudioSelect" onchange="applySavedStudioToRehearsal(this.value)" class="w-full mt-1 px-3 py-2 rounded-xl text-xs font-semibold surface-2"></select>
+        </div>
         <div><label for="rehPlace" class="text-[11px] font-semibold text-[var(--text-muted)]">Sala / Luogo</label><input id="rehPlace" placeholder="Es. Sala Rock Lab" class="w-full mt-1 px-3 py-2.5 rounded-xl text-xs surface-2" /></div>
         <div><label for="rehNotes" class="text-[11px] font-semibold text-[var(--text-muted)]">Note</label><textarea id="rehNotes" rows="2" placeholder="Brani da ripassare..." class="w-full mt-1 px-3 py-2 rounded-xl text-xs surface-2"></textarea></div>
       </div>
@@ -932,6 +1032,7 @@
           <div><label for="setKey" class="text-[11px] font-semibold text-[var(--text-muted)]">Tonalità</label><input id="setKey" placeholder="Es. Em" class="w-full mt-1 px-3 py-2 rounded-xl text-xs font-mono surface-2" /></div>
           <div><label for="setBpm" class="text-[11px] font-semibold text-[var(--text-muted)]">BPM</label><input id="setBpm" type="number" min="30" max="300" placeholder="120" class="w-full mt-1 px-3 py-2 rounded-xl text-xs font-mono surface-2" /></div>
         </div>
+        <div><label for="setNotes" class="text-[11px] font-semibold text-[var(--text-muted)]">Note / Capo / Accordatura</label><input id="setNotes" placeholder="Es. Capo 2 · Drop D · Attacca basso" class="w-full mt-1 px-3 py-2.5 rounded-xl text-xs surface-2" /></div>
       </div>
       <div class="flex gap-2">
         <button type="button" onclick="closeModal('setlistModal')" class="flex-1 py-2.5 rounded-xl text-xs surface-2 font-semibold">Annulla</button>
@@ -952,27 +1053,9 @@
           <div><label for="liveOwner" class="text-[11px] font-semibold text-[var(--text-muted)]">Band o Utente Registrato</label><select id="liveOwner" onchange="onLiveOwnerChange()" class="w-full mt-1 px-3 py-2.5 rounded-xl text-xs font-semibold surface-2"></select></div>
           <div><label for="liveBookingStatus" class="text-[11px] font-semibold text-[var(--text-muted)]">Stato Data</label><select id="liveBookingStatus" class="w-full mt-1 px-3 py-2.5 rounded-xl text-xs font-semibold surface-2"><option value="confirmed">🟢 Confermato</option><option value="option">🟡 Opzione / Hold</option><option value="cancelled">🔴 Annullato</option></select></div>
         </div>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-          <div><label for="liveTitle" class="text-[11px] font-semibold text-[var(--text-muted)]">Nome Locale / Evento *</label><input id="liveTitle" placeholder="Es. Blue Note Club" class="w-full mt-1 px-3 py-2.5 rounded-xl text-xs surface-2" /></div>
-          <div><label for="livePlace" class="text-[11px] font-semibold text-[var(--text-muted)]">Luogo / Città</label><input id="livePlace" placeholder="Es. Milano, Via..." class="w-full mt-1 px-3 py-2.5 rounded-xl text-xs surface-2" /></div>
-        </div>
-        <div class="grid grid-cols-2 gap-2.5">
-          <div><label for="liveDate" class="text-[11px] font-semibold text-[var(--text-muted)]">Data Live *</label><input id="liveDate" type="date" onchange="updateConflictBanner('liveConflictBanner', this.value, _editingLiveId)" class="w-full mt-1 px-3 py-2.5 rounded-xl text-xs font-mono surface-2" /></div>
-          <div><label for="liveTime" class="text-[11px] font-semibold text-[var(--text-muted)]">Ora Inizio Live</label><input id="liveTime" type="time" class="w-full mt-1 px-3 py-2.5 rounded-xl text-xs font-mono surface-2" /></div>
-        </div>
-        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
-          <div><label for="liveLoadIn" class="text-[10px] font-semibold text-[var(--text-muted)]">Load-in</label><input id="liveLoadIn" type="time" class="w-full mt-1 px-2 py-2 rounded-xl text-[11px] font-mono surface-2" /></div>
-          <div><label for="liveSoundcheck" class="text-[10px] font-semibold text-[var(--text-muted)]">Soundcheck</label><input id="liveSoundcheck" type="time" class="w-full mt-1 px-2 py-2 rounded-xl text-[11px] font-mono surface-2" /></div>
-          <div><label for="liveDoors" class="text-[10px] font-semibold text-[var(--text-muted)]">Apertura</label><input id="liveDoors" type="time" class="w-full mt-1 px-2 py-2 rounded-xl text-[11px] font-mono surface-2" /></div>
-          <div><label for="liveEnd" class="text-[10px] font-semibold text-[var(--text-muted)]">Fine prevista</label><input id="liveEnd" type="time" class="w-full mt-1 px-2 py-2 rounded-xl text-[11px] font-mono surface-2" /></div>
-        </div>
-        <div class="grid grid-cols-2 gap-2.5">
-          <div><label for="liveContactName" class="text-[11px] font-semibold text-[var(--text-muted)]">Referente / Fonico</label><input id="liveContactName" placeholder="Es. Marco Fonico" class="w-full mt-1 px-3 py-2.5 rounded-xl text-xs surface-2" /></div>
-          <div><label for="liveContactPhone" class="text-[11px] font-semibold text-[var(--text-muted)]">Telefono</label><input id="liveContactPhone" type="tel" placeholder="Es. 3331234567" class="w-full mt-1 px-3 py-2.5 rounded-xl text-xs font-mono surface-2" /></div>
-        </div>
-        <div class="grid grid-cols-2 gap-2.5">
-          <div><label for="liveFee" class="text-[11px] font-semibold text-[var(--text-muted)]">Cachet Band (€)</label><input id="liveFee" type="number" step="0.01" min="0" placeholder="0.00" oninput="updateLiveCalcPreview()" class="w-full mt-1 px-3 py-2.5 rounded-xl text-xs font-mono surface-2" /></div>
-          <div><label for="liveExpense" class="text-[11px] font-semibold text-[var(--text-muted)]">Spese Band (€)</label><input id="liveExpense" type="number" step="0.01" min="0" placeholder="0.00" oninput="updateLiveCalcPreview()" class="w-full mt-1 px-3 py-2.5 rounded-xl text-xs font-mono surface-2" /></div>
+        <div>
+          <label for="liveVenueSelect" class="text-[11px] font-semibold text-[var(--text-muted)]">Seleziona Locale Salvato (autocompila indirizzo, referente e telefono)</label>
+          <select id="liveVenueSelect" onchange="applySavedVenueToLive(this.value)" class="w-full mt-1 px-3 py-2 rounded-xl text-xs font-semibold surface-2"></select>
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
           <div><label for="liveSplitMode" class="text-[11px] font-semibold text-[var(--text-muted)]">Netto Cachet</label><select id="liveSplitMode" onchange="updateLiveCalcPreview()" class="w-full mt-1 px-3 py-2.5 rounded-xl text-xs font-semibold surface-2"><option value="single">Singolo (Intero)</option><option value="split">Dividi tra Membri</option></select></div>
@@ -983,6 +1066,10 @@
           <span id="liveSharePreviewWrap" class="hidden">Quota a membro: <strong id="liveSharePreview" class="font-mono accent-emerald">€ 0.00</strong></span>
         </div>
         <div><label for="liveDetails" class="text-[11px] font-semibold text-[var(--text-muted)]">Dettagli</label><textarea id="liveDetails" rows="2" placeholder="Orario carico, soundcheck, impianto..." class="w-full mt-1 px-3 py-2 rounded-xl text-xs surface-2"></textarea></div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <div><label for="liveSetlistBand" class="text-[11px] font-semibold text-[var(--text-muted)]">Scaletta Associata (Band / Personale)</label><select id="liveSetlistBand" class="w-full mt-1 px-3 py-2.5 rounded-xl text-xs font-semibold surface-2"></select></div>
+          <div><label for="liveSetlistNote" class="text-[11px] font-semibold text-[var(--text-muted)]">Nota Scaletta</label><input id="liveSetlistNote" placeholder="Es. Set acustico / No Bis" class="w-full mt-1 px-3 py-2.5 rounded-xl text-xs surface-2" /></div>
+        </div>
         <label class="flex items-center gap-2 surface-2 rounded-xl px-3 py-2.5 text-xs cursor-pointer"><input id="livePaid" type="checkbox" class="accent-[var(--gold)]" /><span class="font-semibold">Cachet già incassato</span></label>
       </div>
       <div class="flex gap-2">
@@ -1028,7 +1115,14 @@
         </div>
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
           <div><label for="songMinutes" class="text-[11px] font-semibold text-[var(--text-muted)]">Minuti</label><input id="songMinutes" placeholder="Es. 3:45" class="w-full mt-1 px-3 py-2 rounded-xl text-xs font-mono surface-2" /></div>
-          <div><label for="songKey" class="text-[11px] font-semibold text-[var(--text-muted)]">Tonalità</label><input id="songKey" placeholder="Es. Am" class="w-full mt-1 px-3 py-2 rounded-xl text-xs font-mono surface-2" /></div>
+          <div>
+            <label for="songKey" class="text-[11px] font-semibold text-[var(--text-muted)]">Tonalità</label>
+            <div class="flex items-center gap-1 mt-1">
+              <button type="button" onclick="transposeSongModal(-1)" title="Abbassa di 1 semitono" class="w-7 h-8 rounded-lg text-xs font-extrabold surface-2 hover:border-[var(--gold)] shrink-0">−</button>
+              <input id="songKey" placeholder="Es. Am" class="w-full min-w-0 px-2 py-2 rounded-xl text-xs font-mono surface-2 text-center" />
+              <button type="button" onclick="transposeSongModal(1)" title="Alza di 1 semitono" class="w-7 h-8 rounded-lg text-xs font-extrabold surface-2 hover:border-[var(--gold)] shrink-0">+</button>
+            </div>
+          </div>
           <div><label for="songBpm" class="text-[11px] font-semibold text-[var(--text-muted)]">BPM</label><input id="songBpm" type="number" min="30" max="300" placeholder="120" class="w-full mt-1 px-3 py-2 rounded-xl text-xs font-mono surface-2" /></div>
           <div><label for="songTimeSig" class="text-[11px] font-semibold text-[var(--text-muted)]">Metrica</label><select id="songTimeSig" class="w-full mt-1 px-3 py-2 rounded-xl text-xs font-mono surface-2"><option value="4/4">4/4</option><option value="3/4">3/4</option><option value="6/8">6/8</option><option value="2/4">2/4</option><option value="5/4">5/4</option><option value="7/8">7/8</option></select></div>
         </div>
@@ -1077,11 +1171,12 @@
         <h3 class="text-lg font-extrabold">Tools</h3>
         <button type="button" onclick="closeModal('toolsModal')" class="text-xs px-2.5 py-1 rounded-lg surface-2">Chiudi</button>
       </div>
-      <div class="grid grid-cols-4 gap-1.5">
-        <button type="button" data-tool="metronome" onclick="switchTool('metronome')" class="tool-tab py-2 rounded-xl text-[11px] sm:text-xs font-bold surface-2 transition">Metronomo</button>
-        <button type="button" data-tool="tuner" onclick="switchTool('tuner')" class="tool-tab py-2 rounded-xl text-[11px] sm:text-xs font-bold surface-2 transition">Accordatore</button>
-        <button type="button" data-tool="chords" onclick="switchTool('chords')" class="tool-tab py-2 rounded-xl text-[11px] sm:text-xs font-bold surface-2 transition">Accordi</button>
-        <button type="button" data-tool="recorder" onclick="switchTool('recorder')" class="tool-tab py-2 rounded-xl text-[11px] sm:text-xs font-bold surface-2 transition">Memo</button>
+      <div class="grid grid-cols-5 gap-1.5">
+        <button type="button" data-tool="metronome" onclick="switchTool('metronome')" class="tool-tab py-2 rounded-xl text-[10px] sm:text-xs font-bold surface-2 transition">Metronomo</button>
+        <button type="button" data-tool="tuner" onclick="switchTool('tuner')" class="tool-tab py-2 rounded-xl text-[10px] sm:text-xs font-bold surface-2 transition">Accordatore</button>
+        <button type="button" data-tool="chords" onclick="switchTool('chords')" class="tool-tab py-2 rounded-xl text-[10px] sm:text-xs font-bold surface-2 transition">Accordi</button>
+        <button type="button" data-tool="transpose" onclick="switchTool('transpose')" class="tool-tab py-2 rounded-xl text-[10px] sm:text-xs font-bold surface-2 transition">Traspositore</button>
+        <button type="button" data-tool="recorder" onclick="switchTool('recorder')" class="tool-tab py-2 rounded-xl text-[10px] sm:text-xs font-bold surface-2 transition">Memo</button>
       </div>
 
       <div id="tool-metronome" class="tool-panel space-y-4">
@@ -1192,6 +1287,49 @@
         </div>
         <div id="memosList" class="space-y-2"></div>
       </div>
+
+      <!-- TRASPOSITORE DI TONALITA -->
+      <div id="tool-transpose" class="tool-panel hidden space-y-4">
+        <div class="surface-2 rounded-2xl p-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <div class="text-sm font-extrabold accent-gold">Traspositore di Tonalità &amp; Accordi</div>
+              <div class="text-[11px] text-[var(--text-muted)]">Cambia tonalità o intere progressioni/testi con accordi in tempo reale (EN o IT).</div>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <button type="button" onclick="adjustTranspose(-1)" class="w-9 h-9 rounded-xl surface font-extrabold text-sm hover:border-[var(--gold)]">−</button>
+              <div id="transposeSemitoneLabel" class="px-3 py-2 rounded-xl surface font-mono font-extrabold text-xs accent-gold min-w-[96px] text-center">0 semitoni</div>
+              <button type="button" onclick="adjustTranspose(1)" class="w-9 h-9 rounded-xl surface font-extrabold text-sm hover:border-[var(--gold)]">+</button>
+              <button type="button" onclick="resetTranspose()" class="px-3 py-2 rounded-xl surface text-xs font-bold hover:border-[var(--gold)]">Reset</button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <div>
+              <label for="transposeOutputNotation" class="block text-[10px] font-semibold text-[var(--text-muted)] mb-1">Notazione Risultato</label>
+              <select id="transposeOutputNotation" onchange="updateTransposeOutput()" class="w-full px-3 py-2 rounded-xl text-xs font-semibold surface">
+                <option value="auto">Come l'originale</option>
+                <option value="en">EN (C · D · E · F · G · A · B)</option>
+                <option value="it">IT (Do · Re · Mi · Fa · Sol · La · Si)</option>
+              </select>
+            </div>
+            <div class="flex items-end">
+              <button type="button" onclick="copyTransposedResult()" class="w-full py-2 rounded-xl text-xs font-bold gold-btn">Copia Risultato</button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+            <div>
+              <label for="transposeInput" class="block text-[10px] font-semibold text-[var(--text-muted)] mb-1">Accordi o Testo con Accordi (Input)</label>
+              <textarea id="transposeInput" rows="7" oninput="updateTransposeOutput()" placeholder="Es.&#10;Am   F   C   G&#10;Lam  Fa  Do  Sol&#10;Dm7  G7  Cmaj7  C/E" class="w-full px-3 py-2.5 rounded-xl text-xs font-mono surface"></textarea>
+            </div>
+            <div>
+              <label for="transposeOutput" class="block text-[10px] font-semibold accent-gold mb-1">Risultato Trasposto</label>
+              <textarea id="transposeOutput" rows="7" readonly placeholder="Il risultato trasposto apparirà qui..." class="w-full px-3 py-2.5 rounded-xl text-xs font-mono surface"></textarea>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -1231,6 +1369,52 @@
     </div>
   </div>
 
+  <!-- MODAL: STUDIO / SALA PROVE -->
+  <div id="studioModal" class="modal-backdrop fixed inset-0 z-[70] hidden bg-black/80 p-4 flex items-center justify-center">
+    <div class="surface rounded-3xl max-w-md w-full p-6 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 id="studioModalTitle" class="text-lg font-extrabold accent-sky">Nuovo Studio / Sala Prove</h3>
+        <button type="button" onclick="closeModal('studioModal')" class="text-xs px-2.5 py-1 rounded-lg surface-2">Chiudi</button>
+      </div>
+      <div class="space-y-3">
+        <div><label for="studioName" class="text-[11px] font-semibold text-[var(--text-muted)]">Nome Sala / Studio *</label><input id="studioName" placeholder="Es. Sala Rock Lab" class="w-full mt-1 px-3 py-2.5 rounded-xl text-xs surface-2" /></div>
+        <div><label for="studioAddress" class="text-[11px] font-semibold text-[var(--text-muted)]">Indirizzo</label><input id="studioAddress" placeholder="Es. Via Roma 12, Milano" class="w-full mt-1 px-3 py-2.5 rounded-xl text-xs surface-2" /></div>
+        <div class="grid grid-cols-2 gap-2.5">
+          <div><label for="studioContact" class="text-[11px] font-semibold text-[var(--text-muted)]">Referente</label><input id="studioContact" placeholder="Es. Luca" class="w-full mt-1 px-3 py-2.5 rounded-xl text-xs surface-2" /></div>
+          <div><label for="studioPhone" class="text-[11px] font-semibold text-[var(--text-muted)]">Telefono</label><input id="studioPhone" type="tel" placeholder="Es. 3331234567" class="w-full mt-1 px-3 py-2.5 rounded-xl text-xs font-mono surface-2" /></div>
+        </div>
+        <div><label for="studioNotes" class="text-[11px] font-semibold text-[var(--text-muted)]">Note (strumentazione, tariffa, parcheggio...)</label><textarea id="studioNotes" rows="3" placeholder="Es. Batteria Tama, ampli Marshall, 18€/ora..." class="w-full mt-1 px-3 py-2 rounded-xl text-xs surface-2"></textarea></div>
+      </div>
+      <div class="flex gap-2">
+        <button type="button" onclick="closeModal('studioModal')" class="flex-1 py-2.5 rounded-xl text-xs surface-2 font-semibold">Annulla</button>
+        <button type="button" onclick="saveStudio()" class="flex-1 py-2.5 rounded-xl text-xs gold-btn">Salva Studio</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: LOCALE LIVE -->
+  <div id="venueModal" class="modal-backdrop fixed inset-0 z-[70] hidden bg-black/80 p-4 flex items-center justify-center">
+    <div class="surface rounded-3xl max-w-md w-full p-6 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 id="venueModalTitle" class="text-lg font-extrabold accent-gold">Nuovo Locale Live</h3>
+        <button type="button" onclick="closeModal('venueModal')" class="text-xs px-2.5 py-1 rounded-lg surface-2">Chiudi</button>
+      </div>
+      <div class="space-y-3">
+        <div><label for="venueName" class="text-[11px] font-semibold text-[var(--text-muted)]">Nome Locale *</label><input id="venueName" placeholder="Es. Blue Note Club" class="w-full mt-1 px-3 py-2.5 rounded-xl text-xs surface-2" /></div>
+        <div><label for="venueAddress" class="text-[11px] font-semibold text-[var(--text-muted)]">Indirizzo / Città</label><input id="venueAddress" placeholder="Es. Via Borsieri 37, Milano" class="w-full mt-1 px-3 py-2.5 rounded-xl text-xs surface-2" /></div>
+        <div class="grid grid-cols-2 gap-2.5">
+          <div><label for="venueContact" class="text-[11px] font-semibold text-[var(--text-muted)]">Referente / Fonico</label><input id="venueContact" placeholder="Es. Marco Fonico" class="w-full mt-1 px-3 py-2.5 rounded-xl text-xs surface-2" /></div>
+          <div><label for="venuePhone" class="text-[11px] font-semibold text-[var(--text-muted)]">Telefono</label><input id="venuePhone" type="tel" placeholder="Es. 3331234567" class="w-full mt-1 px-3 py-2.5 rounded-xl text-xs font-mono surface-2" /></div>
+        </div>
+        <div><label for="venueNotes" class="text-[11px] font-semibold text-[var(--text-muted)]">Note (palco, impianto, carico, capienza...)</label><textarea id="venueNotes" rows="3" placeholder="Es. Impianto resident 2000W, carico dal retro..." class="w-full mt-1 px-3 py-2 rounded-xl text-xs surface-2"></textarea></div>
+      </div>
+      <div class="flex gap-2">
+        <button type="button" onclick="closeModal('venueModal')" class="flex-1 py-2.5 rounded-xl text-xs surface-2 font-semibold">Annulla</button>
+        <button type="button" onclick="saveVenue()" class="flex-1 py-2.5 rounded-xl text-xs gold-btn">Salva Locale</button>
+      </div>
+    </div>
+  </div>
+
 <script>
 const STORAGE_KEY = 'song_clinic_state_v1';
 const DEFAULT_CATEGORY_COLORS = {
@@ -1254,15 +1438,33 @@ const defaultState = {
     appLogo: '',
     lastBackupAt: '',
     categoryColors: { ...DEFAULT_CATEGORY_COLORS },
+    homeWidgets: { bands: true, rehearsals: true, setlist: true, live: true, songs: true, fees: true },
     homeOrder: ['homeBandsSection', 'homeCalendarSection', 'homeWidgets', 'homeEventsSection'],
-    homeWidgets: { bands: true, rehearsals: true, setlist: true, live: true, songs: true, fees: true }
+    bandBuffers: {}
   },
-  bands: [], rehearsals: [], setlist: [], lives: [], customEvents: [], songs: [], fees: [], memos: []
+  bands: [],
+  rehearsals: [],
+  studios: [],
+  setlist: [],
+  lives: [],
+  venues: [],
+  customEvents: [],
+  songs: [],
+  fees: [],
+  memos: []
 };
 
 let state = loadState();
-let currentTab = 'home', _selectedBandId = null, _editingMemberId = null, _editingRehearsalId = null, _editingLiveId = null, _confirmCallback = null;
-let _stageStartTime = null, _stageClockInterval = null, _stageVisualClickOn = false, _stageActiveIndex = 0;
+let currentTab = 'home';
+let _selectedBandId = null;
+let _editingMemberId = null;
+let _editingRehearsalId = null;
+let _editingLiveId = null;
+let _confirmCallback = null;
+let _stageActiveIndex = 0;
+let _stageStartTime = null;
+let _stageClockInterval = null;
+let _stageVisualClickOn = false;
 
 function loadState() {
   try {
@@ -1270,15 +1472,69 @@ function loadState() {
     if (!raw) return structuredClone(defaultState);
     const parsed = JSON.parse(raw);
     return {
-      ...structuredClone(defaultState), ...parsed,
+      ...structuredClone(defaultState),
+      ...parsed,
       profile: { ...defaultState.profile, ...(parsed.profile || {}) },
       settings: {
-        ...defaultState.settings, ...(parsed.settings || {}),
+        ...defaultState.settings,
+        ...(parsed.settings || {}),
         categoryColors: { ...DEFAULT_CATEGORY_COLORS, ...(parsed.settings?.categoryColors || {}) },
         homeWidgets: { ...defaultState.settings.homeWidgets, ...(parsed.settings?.homeWidgets || {}) }
       }
     };
   } catch (e) { return structuredClone(defaultState); }
+}
+
+let _songAutoScrollRaf = null, _songAutoScrollLastTs = 0, _songAutoScrollRunning = false;
+function stopSongAutoScroll() {
+  _songAutoScrollRunning = false;
+  if (_songAutoScrollRaf) { cancelAnimationFrame(_songAutoScrollRaf); _songAutoScrollRaf = null; }
+  _songAutoScrollLastTs = 0;
+  const btn = document.getElementById('songAutoScrollBtn');
+  if (btn) {
+    btn.textContent = '▶ Auto-scroll';
+    btn.classList.remove('gold-btn');
+    btn.classList.add('surface-2');
+  }
+}
+function onSongAutoScrollSpeedChange() {
+  _songAutoScrollLastTs = performance.now();
+}
+function toggleSongAutoScroll() {
+  const ta = document.getElementById('songLyrics');
+  if (!ta) return;
+  if (_songAutoScrollRunning) {
+    stopSongAutoScroll();
+    return;
+  }
+  if (ta.scrollHeight <= ta.clientHeight + 4) {
+    showToast('Il testo è già tutto visibile (nessuno scroll necessario).');
+    return;
+  }
+  if (ta.scrollTop + ta.clientHeight >= ta.scrollHeight - 2) {
+    ta.scrollTop = 0;
+  }
+  _songAutoScrollRunning = true;
+  _songAutoScrollLastTs = performance.now();
+  const btn = document.getElementById('songAutoScrollBtn');
+  if (btn) {
+    btn.textContent = '⏸ Stop scroll';
+    btn.classList.add('gold-btn');
+    btn.classList.remove('surface-2');
+  }
+  const step = (ts) => {
+    if (!_songAutoScrollRunning) return;
+    const speedPxPerSec = parseFloat(document.getElementById('songAutoScrollSpeed')?.value) || 32;
+    const dt = Math.max(0, (ts - _songAutoScrollLastTs) / 1000);
+    _songAutoScrollLastTs = ts;
+    ta.scrollTop += speedPxPerSec * dt;
+    if (ta.scrollTop + ta.clientHeight >= ta.scrollHeight - 1) {
+      stopSongAutoScroll();
+      return;
+    }
+    _songAutoScrollRaf = requestAnimationFrame(step);
+  };
+  _songAutoScrollRaf = requestAnimationFrame(step);
 }
 function saveState() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) { showToast('Spazio locale pieno o non disponibile.'); } }
 function uid(prefix = 'id') { return `${prefix}_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 7)}`; }
@@ -1298,8 +1554,63 @@ function buildCallSheetHTML(l) {
   return chips.length ? `<div class="callsheet-strip">${chips.map(c => `<span class="callsheet-chip">${escapeHtml(c)}</span>`).join('')}</div>` : '';
 }
 function buildLiveQuickActionsHTML(l) {
-  const contact = [l.contactName, l.contactPhone].filter(Boolean).join(' · ');
-  return contact ? `<div class="quick-actions-row"><span class="quick-action-btn">📞 ${escapeHtml(contact)}</span></div>` : '';
+  const actions = [];
+  if (l.contactPhone) {
+    const cleanPhone = String(l.contactPhone).replace(/[^\d+]/g, '');
+    const label = l.contactName ? `Chiama ${l.contactName}` : `Chiama ${l.contactPhone}`;
+    actions.push(`<a href="tel:${escapeHtml(cleanPhone)}" class="quick-action-btn inline-flex items-center gap-1 accent-emerald hover:brightness-110 transition">📞 ${escapeHtml(label)}</a>`);
+  } else if (l.contactName) {
+    actions.push(`<span class="quick-action-btn inline-flex items-center gap-1">👤 ${escapeHtml(l.contactName)}</span>`);
+  }
+  if (l.place) {
+    const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(l.place)}`;
+    actions.push(`<a href="${mapsUrl}" target="_blank" rel="noopener noreferrer" class="quick-action-btn inline-flex items-center gap-1 accent-sky hover:brightness-110 transition">🗺️ Apri Maps</a>`);
+  }
+  return actions.length ? `<div class="quick-actions-row">${actions.join('')}</div>` : '';
+}
+const DEFAULT_LIVE_GEAR = ['Chitarre', 'Pedaliera', 'Cavi XLR', 'In-ear', 'Alimentatore', 'Leggio'];
+function ensureLiveGearChecklist(l) {
+  if (!Array.isArray(l.gearChecklist) || !l.gearChecklist.length) {
+    l.gearChecklist = DEFAULT_LIVE_GEAR.map(label => ({ label, done: false }));
+  }
+  return l.gearChecklist;
+}
+function toggleLiveGearItem(liveId, idx) {
+  const l = (state.lives || []).find(x => x.id === liveId);
+  if (!l) return;
+  const list = ensureLiveGearChecklist(l);
+  if (!list[idx]) return;
+  list[idx].done = !list[idx].done;
+  saveState();
+  renderLive();
+}
+function resetLiveGearChecklist(liveId) {
+  const l = (state.lives || []).find(x => x.id === liveId);
+  if (!l) return;
+  l.gearChecklist = DEFAULT_LIVE_GEAR.map(label => ({ label, done: false }));
+  saveState();
+  renderLive();
+  showToast('Checklist attrezzatura resettata.');
+}
+function buildLiveGearChecklistHTML(l) {
+  const list = ensureLiveGearChecklist(l);
+  const doneCount = list.filter(item => item.done).length;
+  const allDone = doneCount === list.length;
+  return `<div class="surface-2 rounded-xl p-2.5 space-y-2 mt-1">
+    <div class="flex items-center justify-between gap-2">
+      <div class="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider">
+        <span class="${allDone ? 'accent-emerald' : 'accent-gold'}">Checklist Attrezzatura</span>
+        <span class="px-1.5 py-0.5 rounded-full font-mono ${allDone ? 'badge-emerald' : 'badge-gold'}">${doneCount}/${list.length} pronti</span>
+      </div>
+      <button type="button" onclick="resetLiveGearChecklist('${l.id}')" class="px-2 py-0.5 rounded-lg text-[10px] font-semibold surface hover:border-[var(--gold)] transition">Reset</button>
+    </div>
+    <div class="grid grid-cols-2 sm:grid-cols-3 gap-1.5">
+      ${list.map((item, idx) => `<label class="flex items-center gap-1.5 px-2 py-1 rounded-lg surface text-[11px] cursor-pointer select-none transition ${item.done ? 'opacity-65 line-through text-[var(--text-muted)]' : 'hover:border-[var(--gold)]'}">
+        <input type="checkbox" ${item.done ? 'checked' : ''} onchange="toggleLiveGearItem('${l.id}', ${idx})" class="accent-[var(--color-setlist)] shrink-0" />
+        <span class="truncate">${escapeHtml(item.label)}</span>
+      </label>`).join('')}
+    </div>
+  </div>`;
 }
 function showToast(msg) {
   const el = document.getElementById('toast');
@@ -1316,6 +1627,92 @@ function copyRehearsalSummary(id) {
   const r = state.rehearsals.find(x => x.id === id);
   if (r) copyTextSafe(`Prova ${getBandName(r.bandId)} - ${formatDateIt(r.date)} ${r.time || ''} ${r.place || ''}`.trim(), 'Riepilogo prova copiato!');
 }
+function escapeIcsText(str) {
+  return String(str || '').replace(/\\/g, '\\\\').replace(/\r?\n/g, '\\n').replace(/,/g, '\\,').replace(/;/g, '\\;');
+}
+function formatIcsDateTime(dateIso, timeStr) {
+  const d = String(dateIso || '').replace(/-/g, '');
+  if (!d) return '';
+  const t = String(timeStr || '20:00').replace(':', '').slice(0, 4).padEnd(4, '0');
+  return `${d}T${t}00`;
+}
+function downloadIcsEvent({ title, date, time, endTime, place, description, uidPrefix = 'sc' }) {
+  if (!date) return showToast('Data mancante per esportare nel calendario.');
+  const dtStart = formatIcsDateTime(date, time || '20:00');
+  let dtEnd = '';
+  if (endTime) {
+    dtEnd = formatIcsDateTime(date, endTime);
+  } else {
+    const startH = parseInt(String(time || '20:00').split(':')[0], 10) || 20;
+    const startM = parseInt(String(time || '20:00').split(':')[1], 10) || 0;
+    const endDate = new Date(`${date}T${String(startH).padStart(2, '0')}:${String(startM).padStart(2, '0')}:00`);
+    endDate.setHours(endDate.getHours() + 2);
+    const ey = endDate.getFullYear();
+    const em = String(endDate.getMonth() + 1).padStart(2, '0');
+    const ed = String(endDate.getDate()).padStart(2, '0');
+    const eh = String(endDate.getHours()).padStart(2, '0');
+    const emin = String(endDate.getMinutes()).padStart(2, '0');
+    dtEnd = `${ey}${em}${ed}T${eh}${emin}00`;
+  }
+  const dtStamp = new Date().toISOString().replace(/[-:]/g, '').slice(0, 15) + 'Z';
+  const ics = [
+    'BEGIN:VCALENDAR',
+    'VERSION:2.0',
+    'PRODID:-//SONG CLINIC//Agenda Musicista//IT',
+    'CALSCALE:GREGORIAN',
+    'BEGIN:VEVENT',
+    `UID:${uidPrefix}-${Date.now()}@songclinic.local`,
+    `DTSTAMP:${dtStamp}`,
+    `DTSTART:${dtStart}`,
+    `DTEND:${dtEnd}`,
+    `SUMMARY:${escapeIcsText(title)}`,
+    place ? `LOCATION:${escapeIcsText(place)}` : '',
+    description ? `DESCRIPTION:${escapeIcsText(description)}` : '',
+    'END:VEVENT',
+    'END:VCALENDAR'
+  ].filter(Boolean).join('\r\n');
+  const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  const safeName = String(title || 'evento').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40) || 'evento';
+  a.href = url;
+  a.download = `${safeName}-${date}.ics`;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  showToast('File .ics scaricato! Aprilo per aggiungerlo al calendario.');
+}
+function exportRehearsalICS(id) {
+  const r = (state.rehearsals || []).find(x => x.id === id);
+  if (!r) return;
+  downloadIcsEvent({
+    title: `Prova - ${getBandName(r.bandId)}`,
+    date: r.date,
+    time: r.time || '20:30',
+    place: r.place || '',
+    description: r.notes || '',
+    uidPrefix: `reh-${r.id}`
+  });
+}
+function exportLiveICS(id) {
+  const l = (state.lives || []).find(x => x.id === id);
+  if (!l) return;
+  const descParts = [
+    l.loadIn ? `Load-in: ${l.loadIn}` : '',
+    l.soundcheck ? `Soundcheck: ${l.soundcheck}` : '',
+    l.doors ? `Apertura: ${l.doors}` : '',
+    (l.contactName || l.contactPhone) ? `Referente: ${[l.contactName, l.contactPhone].filter(Boolean).join(' - ')}` : '',
+    l.details || ''
+  ].filter(Boolean);
+  downloadIcsEvent({
+    title: `Live - ${l.title} (${getBandName(l.ownerId)})`,
+    date: l.date,
+    time: l.time || '21:00',
+    endTime: l.end || '',
+    place: l.place || '',
+    description: descParts.join('\n'),
+    uidPrefix: `live-${l.id}`
+  });
+}
 function openModal(id) {
   const el = document.getElementById(id); if (!el) return;
   if (id === 'profileModal') { document.getElementById('profileName').value = state.profile?.name || ''; document.getElementById('profileRole').value = state.profile?.role || ''; renderProfilePhotoPreview(); }
@@ -1324,7 +1721,10 @@ function openModal(id) {
   else if (id === 'bandModal') renderNewBandLogoPreview();
   el.classList.remove('hidden');
 }
-function closeModal(id) { document.getElementById(id)?.classList.add('hidden'); }
+function closeModal(id) {
+  if (id === 'songModal') stopSongAutoScroll();
+  document.getElementById(id)?.classList.add('hidden');
+}
 function switchTab(tab) {
   currentTab = tab || 'home';
   document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('hidden', p.id !== `tab-${currentTab}`));
@@ -1399,6 +1799,67 @@ function updateAudioSetting(key, value) {
   } else state.settings[key] = value;
   saveState();
 }
+
+let _btPedalDevice = null, _pedalKeyTestActive = false;
+async function connectBluetoothPedal() {
+  const badge = document.getElementById('btPedalStatusBadge');
+  const btn = document.getElementById('btPedalConnectBtn');
+  if (_btPedalDevice && _btPedalDevice.gatt?.connected) {
+    _btPedalDevice.gatt.disconnect();
+    _btPedalDevice = null;
+    if (badge) { badge.textContent = 'Disconnesso'; badge.className = 'px-2 py-0.5 rounded-full text-[10px] font-mono surface-2 text-[var(--text-muted)]'; }
+    if (btn) btn.textContent = 'Collega Pedale Bluetooth';
+    showToast('Pedale Bluetooth disconnesso.');
+    return;
+  }
+  if (!navigator.bluetooth) {
+    showToast('Web Bluetooth non supportato da questo browser: abbina il pedale dalle impostazioni Bluetooth del dispositivo.');
+    return;
+  }
+  try {
+    if (badge) badge.textContent = 'Ricerca...';
+    const device = await navigator.bluetooth.requestDevice({
+      acceptAllDevices: true,
+      optionalServices: ['battery_service', '00001812-0000-1000-8000-00805f9b34fb']
+    });
+    _btPedalDevice = device;
+    device.addEventListener('gattserverdisconnected', () => {
+      _btPedalDevice = null;
+      if (badge) { badge.textContent = 'Disconnesso'; badge.className = 'px-2 py-0.5 rounded-full text-[10px] font-mono surface-2 text-[var(--text-muted)]'; }
+      if (btn) btn.textContent = 'Collega Pedale Bluetooth';
+    });
+    try { await device.gatt.connect(); } catch (e) {}
+    const name = device.name || 'Pedale Bluetooth';
+    if (badge) { badge.textContent = `Connesso: ${name}`; badge.className = 'px-2 py-0.5 rounded-full text-[10px] font-mono badge-emerald'; }
+    if (btn) btn.textContent = 'Disconnetti Pedale';
+    showToast(`Pedale "${name}" selezionato!`);
+  } catch (e) {
+    if (badge) { badge.textContent = 'Non connesso'; badge.className = 'px-2 py-0.5 rounded-full text-[10px] font-mono surface-2 text-[var(--text-muted)]'; }
+    if (e?.name !== 'NotFoundError') showToast('Impossibile collegare il pedale via Web Bluetooth.');
+  }
+}
+function togglePedalKeyTest() {
+  _pedalKeyTestActive = !_pedalKeyTestActive;
+  const out = document.getElementById('btPedalTestOutput');
+  const btn = document.getElementById('btPedalTestBtn');
+  if (out) {
+    out.classList.toggle('hidden', !_pedalKeyTestActive);
+    if (_pedalKeyTestActive) out.textContent = 'Premi un pedale (es. ←, →, PageUp, PageDown, Space)...';
+  }
+  if (btn) btn.textContent = _pedalKeyTestActive ? 'Stop Test' : 'Testa Tasti';
+}
+document.addEventListener('keydown', (e) => {
+  if (!_pedalKeyTestActive) return;
+  const settingsModal = document.getElementById('settingsModal');
+  if (!settingsModal || settingsModal.classList.contains('hidden')) return;
+  const out = document.getElementById('btPedalTestOutput');
+  if (out) {
+    e.preventDefault();
+    const label = e.key === ' ' ? 'Space' : e.key;
+    out.textContent = `Tasto rilevato: ${label} (code: ${e.code})`;
+  }
+});
+
 function syncSettingsUI() {
   const s = state.settings || {};
   if (document.getElementById('themeSelect')) document.getElementById('themeSelect').value = s.theme || 'dark';
@@ -1501,13 +1962,50 @@ function exportStateJSON() {
   const url = URL.createObjectURL(blob); const a = document.createElement('a'); a.href = url; a.download = `song-clinic-backup-${new Date().toISOString().slice(0, 10)}.json`; a.click();
   setTimeout(() => URL.revokeObjectURL(url), 1000); updateBackupInfoUI(); showToast('Backup JSON esportato!');
 }
+function validateBackupJSON(parsed) {
+  if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+    return 'Il file non contiene un oggetto JSON valido.';
+  }
+  const arrayKeys = ['bands', 'rehearsals', 'studios', 'setlist', 'lives', 'venues', 'customEvents', 'songs', 'fees', 'memos'];
+  const hasKnownKey = arrayKeys.some(k => k in parsed) || 'profile' in parsed || 'settings' in parsed;
+  if (!hasKnownKey) {
+    return 'Il file non sembra un backup di SONG - CLINIC.';
+  }
+  for (const k of arrayKeys) {
+    if (k in parsed && !Array.isArray(parsed[k])) {
+      return `Campo "${k}" non valido (deve essere una lista).`;
+    }
+  }
+  if ('profile' in parsed && (typeof parsed.profile !== 'object' || parsed.profile === null || Array.isArray(parsed.profile))) {
+    return 'Campo "profile" non valido.';
+  }
+  if ('settings' in parsed && (typeof parsed.settings !== 'object' || parsed.settings === null || Array.isArray(parsed.settings))) {
+    return 'Campo "settings" non valido.';
+  }
+  return null;
+}
 function importStateJSON(ev) {
   const f = ev.target?.files?.[0]; if (!f) return;
   const reader = new FileReader();
   reader.onload = () => {
     try {
       const parsed = JSON.parse(String(reader.result));
-      state = { ...structuredClone(defaultState), ...parsed, profile: { ...defaultState.profile, ...(parsed.profile || {}) }, settings: { ...defaultState.settings, ...(parsed.settings || {}), categoryColors: { ...DEFAULT_CATEGORY_COLORS, ...(parsed.settings?.categoryColors || {}) }, homeWidgets: { ...defaultState.settings.homeWidgets, ...(parsed.settings?.homeWidgets || {}) } } };
+      const err = validateBackupJSON(parsed);
+      if (err) {
+        showToast(`Importazione annullata: ${err}`);
+        return;
+      }
+      state = {
+        ...structuredClone(defaultState),
+        ...parsed,
+        profile: { ...defaultState.profile, ...(parsed.profile || {}) },
+        settings: {
+          ...defaultState.settings,
+          ...(parsed.settings || {}),
+          categoryColors: { ...DEFAULT_CATEGORY_COLORS, ...(parsed.settings?.categoryColors || {}) },
+          homeWidgets: { ...defaultState.settings.homeWidgets, ...(parsed.settings?.homeWidgets || {}) }
+        }
+      };
       saveState(); setTheme(state.settings.theme || 'dark'); updateHeaderTitle(); syncSettingsUI(); switchTab(currentTab); showToast('Backup JSON importato!');
     } catch (e) { showToast('File JSON non valido.'); }
   };
@@ -1533,92 +2031,141 @@ function renderHeroAppLogo() {
 function handleAppLogoUpload(ev) { const f = ev.target?.files?.[0]; if (!f) return; compressImageFile(f, 256, 0.85, url => { state.settings.appLogo = url; saveState(); renderHeroAppLogo(); showToast('Logo app aggiornato!'); }); ev.target.value = ''; }
 function removeAppLogo() { state.settings.appLogo = ''; saveState(); renderHeroAppLogo(); showToast('Logo app rimosso.'); }
 
+function getCountdownBadge(isoDate) {
+  if (!isoDate) return '';
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+  const target = new Date(isoDate + 'T00:00:00');
+  const diffDays = Math.round((target - today) / 86400000);
+  if (diffDays === 0) return 'Oggi';
+  if (diffDays === 1) return 'Domani';
+  if (diffDays > 1) return `Tra ${diffDays} gg`;
+  return '';
+}
+
+function renderHomeNextEvents() {
+  const wrap = document.getElementById('homeNextEventsWidget');
+  if (!wrap) return;
+  const todayIso = new Date().toISOString().slice(0, 10);
+
+  const nextLive = [...(state.lives || [])]
+    .filter(l => l.date && l.date >= todayIso && getBookingStatus(l) !== 'cancelled')
+    .sort((a, b) => (a.date + (a.time || '')).localeCompare(b.date + (b.time || '')))[0] || null;
+
+  const nextReh = [...(state.rehearsals || [])]
+    .filter(r => r.date && r.date >= todayIso)
+    .sort((a, b) => (a.date + (a.time || '')).localeCompare(b.date + (b.time || '')))[0] || null;
+
+  const liveHtml = nextLive
+    ? `<div class="surface rounded-2xl p-4 flex flex-col justify-between gap-2.5 border-l-4" style="border-left-color: var(--color-live);">
+        <div class="flex items-start justify-between gap-2">
+          <div class="min-w-0">
+            <div class="flex items-center gap-1.5 flex-wrap">
+              <span class="badge-gold px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider">Prossimo Live</span>
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold surface-2 accent-gold">${getCountdownBadge(nextLive.date)}</span>
+            </div>
+            <div class="text-base font-extrabold truncate mt-1.5">${escapeHtml(nextLive.title)}</div>
+            <div class="text-xs font-mono text-[var(--text-muted)]">${formatDateIt(nextLive.date)}${nextLive.time ? ' · ' + escapeHtml(nextLive.time) : ''}${nextLive.place ? ' · ' + escapeHtml(nextLive.place) : ''}</div>
+          </div>
+          <div class="flex flex-col gap-1 shrink-0">
+            <button type="button" onclick="openLiveModal('${nextLive.id}')" class="px-2.5 py-1 rounded-lg text-[10px] font-bold surface-2 hover:border-[var(--gold)]">Dettagli</button>
+            <button type="button" onclick="switchTab('live')" class="px-2.5 py-1 rounded-lg text-[10px] font-semibold surface-2 hover:border-[var(--gold)]">Vai a Live</button>
+          </div>
+        </div>
+      </div>`
+    : `<div class="surface rounded-2xl p-4 flex items-center justify-between gap-3 border-l-4" style="border-left-color: var(--color-live);">
+        <div>
+          <span class="badge-gold px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider">Prossimo Live</span>
+          <div class="text-xs text-[var(--text-muted)] mt-1.5">Nessun live imminente in calendario.</div>
+        </div>
+        <button type="button" onclick="openLiveModal(null)" class="px-3 py-1.5 rounded-xl text-[11px] font-bold gold-btn shrink-0">+ Live</button>
+      </div>`;
+
+  const rehHtml = nextReh
+    ? `<div class="surface rounded-2xl p-4 flex flex-col justify-between gap-2.5 border-l-4" style="border-left-color: var(--color-rehearsals);">
+        <div class="flex items-start justify-between gap-2">
+          <div class="min-w-0">
+            <div class="flex items-center gap-1.5 flex-wrap">
+              <span class="badge-sky px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider">Prossima Prova</span>
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold surface-2 accent-sky">${getCountdownBadge(nextReh.date)}</span>
+            </div>
+            <div class="text-base font-extrabold truncate mt-1.5">${escapeHtml(getBandName(nextReh.bandId))}</div>
+            <div class="text-xs font-mono text-[var(--text-muted)]">${formatDateIt(nextReh.date)}${nextReh.time ? ' · ' + escapeHtml(nextReh.time) : ''}${nextReh.place ? ' · ' + escapeHtml(nextReh.place) : ''}</div>
+          </div>
+          <div class="flex flex-col gap-1 shrink-0">
+            <button type="button" onclick="openRehearsalModal('${nextReh.id}')" class="px-2.5 py-1 rounded-lg text-[10px] font-bold surface-2 hover:border-[var(--color-rehearsals)]">Dettagli</button>
+            <button type="button" onclick="switchTab('rehearsals')" class="px-2.5 py-1 rounded-lg text-[10px] font-semibold surface-2 hover:border-[var(--color-rehearsals)]">Vai a Prove</button>
+          </div>
+        </div>
+      </div>`
+    : `<div class="surface rounded-2xl p-4 flex items-center justify-between gap-3 border-l-4" style="border-left-color: var(--color-rehearsals);">
+        <div>
+          <span class="badge-sky px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider">Prossima Prova</span>
+          <div class="text-xs text-[var(--text-muted)] mt-1.5">Nessuna prova imminente in calendario.</div>
+        </div>
+        <button type="button" onclick="openRehearsalModal(null)" class="px-3 py-1.5 rounded-xl text-[11px] font-bold surface-2 hover:border-[var(--color-rehearsals)] shrink-0">+ Prova</button>
+      </div>`;
+
+  wrap.innerHTML = liveHtml + rehHtml;
+}
+
+function renderHomeBands() {
+  const wrap = document.getElementById('homeBandsList');
+  if (!wrap) return;
+  const bands = state.bands || [];
+  if (!bands.length) {
+    wrap.innerHTML = `<div class="text-xs text-[var(--text-muted)] col-span-full">Nessuna band ancora creata. Usa "+ Band &amp; Membri" per aggiungerne una.</div>`;
+    return;
+  }
+  wrap.innerHTML = bands.map(b => {
+    const membersCount = Array.isArray(b.members) ? b.members.length : 0;
+    return `<div class="surface-2 rounded-2xl p-3.5 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        ${b.logo
+          ? `<img src="${b.logo}" alt="${escapeHtml(b.name)}" class="w-10 h-10 rounded-xl object-cover border border-[var(--gold)] shrink-0" />`
+          : `<div class="w-10 h-10 rounded-xl badge-gold flex items-center justify-center font-extrabold text-xs font-mono shrink-0">${escapeHtml((b.name || 'B').slice(0, 2).toUpperCase())}</div>`}
+        <div class="min-w-0">
+          <div class="text-sm font-extrabold truncate">${escapeHtml(b.name)}</div>
+          <div class="text-[11px] text-[var(--text-muted)] truncate">${escapeHtml(b.genre || 'Band')} · ${membersCount} ${membersCount === 1 ? 'membro' : 'membri'}</div>
+        </div>
+      </div>
+      <button type="button" onclick="openBandModal()" class="px-2.5 py-1 rounded-lg text-[10px] font-bold surface hover:border-[var(--gold)] shrink-0">Apri</button>
+    </div>`;
+  }).join('');
+}
+
 function renderHome() {
-  applyHomeSectionsOrder(); renderHeroAppLogo(); renderHomeCalendar();
-  const widgets = document.getElementById('homeWidgets');
-  if (widgets) {
-    const hw = state.settings.homeWidgets || {}, cards = [];
-    if (hw.bands !== false) cards.push({ label: 'Band', val: state.bands.length, tab: 'home', cls: 'accent-gold' });
-    if (hw.rehearsals !== false) cards.push({ label: 'Prove', val: state.rehearsals.length, tab: 'rehearsals', cls: 'accent-sky' });
-    if (hw.setlist !== false) cards.push({ label: 'Brani in Scaletta', val: state.setlist.length, tab: 'setlist', cls: 'accent-emerald' });
-    if (hw.live !== false) cards.push({ label: 'Eventi Live', val: state.lives.length, tab: 'live', cls: 'accent-gold' });
-    if (hw.songs !== false) cards.push({ label: 'Inediti', val: state.songs.length, tab: 'songs', cls: 'accent-purple' });
-    if (hw.fees !== false) { const total = (state.fees || []).reduce((a, f) => a + ((Number(f.amount) || 0) - (Number(f.expense) || 0)), 0); cards.push({ label: 'Netto Cachet', val: formatMoney(total), tab: 'area', cls: 'accent-emerald' }); }
-    widgets.innerHTML = cards.map(c => `<button type="button" onclick="switchTab('${c.tab}')" class="surface rounded-2xl p-4 text-left hover:border-[var(--gold)] transition"><div class="text-[11px] font-semibold text-[var(--text-muted)]">${c.label}</div><div class="text-2xl font-extrabold font-mono mt-1 ${c.cls}">${c.val}</div></button>`).join('');
-  }
-  const bandsEl = document.getElementById('homeBandsList');
-  if (bandsEl) {
-    bandsEl.innerHTML = state.bands.length ? state.bands.map(b => `<div class="surface-2 rounded-2xl p-3 flex items-center justify-between gap-2.5 hover:border-[var(--gold)] transition"><button type="button" onclick="openBandModal('${b.id}')" class="min-w-0 flex-1 text-left flex items-center gap-3">${b.logo ? `<img src="${b.logo}" alt="${escapeHtml(b.name)}" class="w-11 h-11 rounded-xl object-cover shrink-0 border border-[var(--gold)] bg-black/30" />` : `<div class="w-11 h-11 rounded-xl shrink-0 badge-gold flex items-center justify-center font-extrabold text-sm font-mono">${escapeHtml((b.name || 'B').trim().slice(0, 2).toUpperCase())}</div>`}<div class="min-w-0 flex-1"><div class="text-sm font-bold truncate">${escapeHtml(b.name)}</div><div class="text-[11px] text-[var(--text-muted)] truncate">${b.genre ? escapeHtml(b.genre) + ' · ' : ''}${(b.members || []).length} membri</div></div></button><div class="flex items-center gap-1 shrink-0"><button type="button" onclick="openBandModal('${b.id}')" class="px-2 py-1 rounded-lg text-[10px] font-bold surface">Modifica</button><button type="button" onclick="confirmDeleteBand('${b.id}')" class="px-2 py-1 rounded-lg text-[10px] font-bold surface accent-rose">Elimina</button></div></div>`).join('') : `<div class="text-xs text-[var(--text-muted)] col-span-full">Nessuna band creata. Clicca <strong>Gestisci Band</strong> per iniziare.</div>`;
-  }
+  applyHomeSectionsOrder();
+  const homeSection = document.getElementById('tab-home');
+  const nextWidget = document.getElementById('homeNextEventsWidget');
+  if (homeSection && nextWidget) homeSection.prepend(nextWidget);
+  renderHomeNextEvents();
+  renderHeroAppLogo();
+  renderHomeBands();
+  renderHomeCalendar();
   renderHomeEventsList();
 }
 
-let _newBandLogoDataUrl = '';
-function openBandModal(bandId = null) { if (bandId) _selectedBandId = bandId; else if (!_selectedBandId && state.bands.length) _selectedBandId = state.bands[0].id; renderBandModal(); openModal('bandModal'); }
-function selectBandInModal(bandId) { _selectedBandId = bandId; renderBandModal(); }
-function renderNewBandLogoPreview() {
-  const img = document.getElementById('newBandLogoPreview'), ph = document.getElementById('newBandLogoPlaceholder'), rmBtn = document.getElementById('newBandLogoRemoveBtn');
-  if (!img || !ph || !rmBtn) return;
-  if (_newBandLogoDataUrl) { img.src = _newBandLogoDataUrl; img.classList.remove('hidden'); ph.classList.add('hidden'); rmBtn.classList.remove('hidden'); }
-  else { img.src = ''; img.classList.add('hidden'); ph.classList.remove('hidden'); rmBtn.classList.add('hidden'); }
-}
-function handleNewBandLogoUpload(ev) { const f = ev.target?.files?.[0]; if (!f) return; compressImageFile(f, 256, 0.82, url => { _newBandLogoDataUrl = url; renderNewBandLogoPreview(); showToast('Logo pronto per la nuova band!'); }); ev.target.value = ''; }
-function removeNewBandLogo() { _newBandLogoDataUrl = ''; renderNewBandLogoPreview(); }
-function createBand() {
-  const name = (document.getElementById('bandNameInput')?.value || '').trim(), genre = (document.getElementById('bandGenreInput')?.value || '').trim();
-  if (!name) return showToast('Inserisci il nome della band.');
-  const nb = { id: uid('band'), name, genre, logo: _newBandLogoDataUrl || '', members: [] };
-  state.bands.push(nb); document.getElementById('bandNameInput').value = ''; document.getElementById('bandGenreInput').value = ''; _newBandLogoDataUrl = ''; renderNewBandLogoPreview(); _selectedBandId = nb.id;
-  saveState(); renderBandModal(); renderHome(); showToast('Band creata!');
-}
-function formatTitleCase(str) { return String(str || '').trim().replace(/\s+/g, ' ').replace(/(^|[\s\-\/])(\p{L})/gu, (m, s, c) => s + c.toUpperCase()); }
-function openMemberModal(memberId = null) {
-  _editingMemberId = memberId; const band = state.bands.find(x => x.id === _selectedBandId); const m = (memberId && band) ? (band.members || []).find(x => x.id === memberId) : null;
-  document.getElementById('memberModalTitle').textContent = m ? 'Modifica Membro' : 'Nuovo Membro';
-  document.getElementById('memName').value = m ? (m.name || '') : ''; document.getElementById('memNotes').value = m ? (m.notes || '') : '';
-  document.getElementById('memInstrument').value = m ? formatTitleCase(m.instrument || '') : ''; openModal('memberModal');
-}
-function saveMember() {
-  const b = state.bands.find(x => x.id === _selectedBandId); if (!b) return;
-  const name = (document.getElementById('memName')?.value || '').trim(); if (!name) return showToast('Inserisci il nome del membro.');
-  const instrument = formatTitleCase(document.getElementById('memInstrument')?.value || ''), notes = (document.getElementById('memNotes')?.value || '').trim();
-  b.members = b.members || [];
-  if (_editingMemberId) { const idx = b.members.findIndex(x => x.id === _editingMemberId); if (idx !== -1) b.members[idx] = { ...b.members[idx], name, instrument, notes }; showToast('Membro aggiornato!'); }
-  else { b.members.push({ id: uid('mem'), name, instrument, notes }); showToast('Membro aggiunto!'); }
-  saveState(); closeModal('memberModal'); renderBandModal(); renderHome();
-}
-function confirmDeleteMember(memberId) {
-  const b = state.bands.find(x => x.id === _selectedBandId); const m = (b?.members || []).find(x => x.id === memberId); if (!b || !m) return;
-  _confirmCallback = () => { b.members = (b.members || []).filter(x => x.id !== memberId); saveState(); renderBandModal(); renderHome(); showToast('Membro eliminato.'); };
-  document.getElementById('confirmTitle').textContent = 'Elimina Membro'; document.getElementById('confirmMessage').textContent = `Vuoi rimuovere "${m.name}" dalla band "${b.name}"?`; openModal('confirmModal');
-}
-function renderBandModal() {
-  const tabsEl = document.getElementById('bandModalTabs'), detailEl = document.getElementById('bandModalDetail'); if (!tabsEl || !detailEl) return;
-  if (!state.bands.length) { tabsEl.innerHTML = ''; detailEl.innerHTML = `<div class="surface-2 rounded-2xl p-5 text-center text-xs text-[var(--text-muted)]">Nessuna band presente.</div>`; return; }
-  if (!_selectedBandId || !state.bands.some(b => b.id === _selectedBandId)) _selectedBandId = state.bands[0].id;
-  tabsEl.innerHTML = state.bands.map(b => `<button type="button" onclick="selectBandInModal('${b.id}')" class="px-3 py-1.5 rounded-full text-xs font-bold transition ${b.id === _selectedBandId ? 'gold-btn' : 'surface-2'}">${escapeHtml(b.name)}</button>`).join('');
-  const band = state.bands.find(b => b.id === _selectedBandId); if (!band) return;
-  const members = band.members || [];
-  detailEl.innerHTML = `<div class="surface-2 rounded-2xl p-4 space-y-3"><div class="flex flex-wrap items-center justify-between gap-2"><div class="text-xs font-bold uppercase tracking-wider accent-gold">Dettagli Band</div><button type="button" onclick="confirmDeleteBand('${band.id}')" class="px-3 py-1.5 rounded-xl text-[11px] font-bold bg-rose-500/15 border border-rose-500/40 accent-rose">Elimina Band</button></div><div class="flex flex-wrap items-center gap-3">${band.logo ? `<img src="${band.logo}" alt="${escapeHtml(band.name)}" class="w-16 h-16 rounded-2xl object-cover shrink-0 border-2 border-[var(--gold)] bg-black/30" />` : `<div class="w-16 h-16 rounded-2xl shrink-0 badge-gold flex items-center justify-center font-extrabold text-lg font-mono">${escapeHtml((band.name || 'B').trim().slice(0, 2).toUpperCase())}</div>`}<div class="flex flex-wrap items-center gap-2"><label class="px-3 py-1.5 rounded-xl text-[11px] font-bold gold-btn cursor-pointer">${band.logo ? 'Cambia Logo' : '+ Carica Logo'}<input type="file" accept="image/*" onchange="handleEditBandLogoUpload(event)" class="hidden" /></label>${band.logo ? `<button type="button" onclick="removeEditBandLogo()" class="px-3 py-1.5 rounded-xl text-[11px] font-bold surface accent-rose">Rimuovi Logo</button>` : ''}</div></div><div class="grid grid-cols-1 sm:grid-cols-12 gap-2"><input id="editBandNameInput" value="${escapeHtml(band.name)}" class="sm:col-span-5 px-3 py-2 rounded-xl text-xs font-semibold surface" /><input id="editBandGenreInput" value="${escapeHtml(band.genre || '')}" class="sm:col-span-4 px-3 py-2 rounded-xl text-xs surface" /><button type="button" onclick="updateSelectedBand()" class="sm:col-span-3 px-3 py-2 rounded-xl text-xs font-bold gold-btn">Salva</button></div></div><div class="space-y-2.5"><div class="flex items-center justify-between"><div class="text-xs font-bold uppercase tracking-wider accent-gold">Membri (${members.length})</div><button type="button" onclick="openMemberModal(null)" class="px-3.5 py-1.5 rounded-xl text-xs font-bold gold-btn">+ Aggiungi Membro</button></div><div class="space-y-2">${members.length ? members.map(m => `<div class="surface-2 rounded-2xl p-3 flex items-start justify-between gap-2"><div><div class="text-sm font-bold">${escapeHtml(m.name)} ${m.instrument ? `<span class="badge-sky px-2 py-0.5 rounded-full text-[10px]">${escapeHtml(m.instrument)}</span>` : ''}</div>${m.notes ? `<div class="text-xs text-[var(--text-muted)]">${escapeHtml(m.notes)}</div>` : ''}</div><div class="flex items-center gap-1.5 shrink-0"><button type="button" onclick="openMemberModal('${m.id}')" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold surface">Modifica</button><button type="button" onclick="confirmDeleteMember('${m.id}')" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold surface accent-rose">Elimina</button></div></div>`).join('') : `<div class="text-xs text-[var(--text-muted)]">Nessun membro.</div>`}</div></div>`;
-}
-function confirmDeleteBand(bandId) {
-  const b = state.bands.find(x => x.id === bandId); if (!b) return;
-  _confirmCallback = () => { state.bands = state.bands.filter(x => x.id !== bandId); if (_selectedBandId === bandId) _selectedBandId = state.bands[0]?.id || null; saveState(); renderBandModal(); renderHome(); showToast('Band eliminata.'); };
-  document.getElementById('confirmTitle').textContent = 'Elimina Band'; document.getElementById('confirmMessage').textContent = `Vuoi eliminare la band "${b.name}" e tutti i suoi membri?`; openModal('confirmModal');
-}
-function updateSelectedBand() { const b = state.bands.find(x => x.id === _selectedBandId); if (!b) return; b.name = (document.getElementById('editBandNameInput')?.value || '').trim() || b.name; b.genre = (document.getElementById('editBandGenreInput')?.value || '').trim(); saveState(); renderBandModal(); renderHome(); showToast('Band aggiornata!'); }
-function handleEditBandLogoUpload(ev) { const f = ev.target?.files?.[0], band = state.bands.find(x => x.id === _selectedBandId); if (!f || !band) return; compressImageFile(f, 256, 0.82, url => { band.logo = url; saveState(); renderBandModal(); renderHome(); showToast('Logo band aggiornato!'); }); ev.target.value = ''; }
-function removeEditBandLogo() { const band = state.bands.find(x => x.id === _selectedBandId); if (!band) return; band.logo = ''; saveState(); renderBandModal(); renderHome(); showToast('Logo band rimosso.'); }
-
 function renderHomeCalendar() {
-  const grid = document.getElementById('homeCalGrid'), label = document.getElementById('homeCalMonthLabel'); if (!grid || !label) return;
-  const year = _homeCalDate.getFullYear(), month = _homeCalDate.getMonth();
+  const grid = document.getElementById('homeCalGrid');
+  const label = document.getElementById('homeCalMonthLabel');
+  if (!grid || !label) return;
+  const year = _homeCalDate.getFullYear();
+  const month = _homeCalDate.getMonth();
   label.textContent = _homeCalDate.toLocaleDateString('it-IT', { month: 'long', year: 'numeric' });
-  const startOffset = (new Date(year, month, 1).getDay() + 6) % 7, daysInMonth = new Date(year, month + 1, 0).getDate(), todayIso = new Date().toISOString().slice(0, 10), cells = [];
-  for (let i = 0; i < startOffset; i++) cells.push(`<div class="h-12 sm:h-14"></div>`);
+  const firstDay = new Date(year, month, 1);
+  const startWeekday = (firstDay.getDay() + 6) % 7;
+  const daysInMonth = new Date(year, month + 1, 0).getDate();
+  const todayIso = new Date().toISOString().slice(0, 10);
+  const cells = [];
+  for (let i = 0; i < startWeekday; i++) {
+    cells.push(`<div></div>`);
+  }
   for (let d = 1; d <= daysInMonth; d++) {
     const iso = `${year}-${String(month + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
-    const hasReh = state.rehearsals.some(r => r.date === iso), hasLive = state.lives.some(l => l.date === iso), hasCust = state.customEvents.some(c => c.date === iso);
+    const hasReh = (state.rehearsals || []).some(r => r.date === iso);
+    const hasLive = (state.lives || []).some(l => l.date === iso);
+    const hasCust = (state.customEvents || []).some(c => c.date === iso);
     const isSel = iso === _homeCalSelectedIso, isToday = iso === todayIso;
     const dots = [hasReh ? `<span class="w-1.5 h-1.5 rounded-full dot-rehearsals"></span>` : '', hasLive ? `<span class="w-1.5 h-1.5 rounded-full dot-live"></span>` : '', hasCust ? `<span class="w-1.5 h-1.5 rounded-full dot-notes"></span>` : ''].filter(Boolean).join('');
     cells.push(`<button type="button" onclick="selectHomeCalendarDay('${iso}')" class="h-12 sm:h-14 rounded-xl p-1 flex flex-col items-center justify-between border transition ${isSel ? 'border-[var(--gold)] bg-[var(--surface-2)]' : isToday ? 'border-[var(--gold)] surface-2' : 'border-transparent surface-2 hover:border-[var(--gold)]'}"><span class="text-xs font-mono font-bold ${isToday ? 'accent-gold' : ''}">${d}</span><div class="flex items-center gap-0.5 min-h-[6px]">${dots}</div></button>`);
@@ -1626,11 +2173,15 @@ function renderHomeCalendar() {
   grid.innerHTML = cells.join('');
   document.getElementById('homeCalSelectedDateLabel').textContent = formatDateIt(_homeCalSelectedIso);
   const evs = [
-    ...state.rehearsals.filter(r => r.date === _homeCalSelectedIso).map(r => ({ type: 'Prova', title: `${getBandName(r.bandId)}${r.time ? ' · ' + r.time : ''}`, cls: 'badge-sky' })),
-    ...state.lives.filter(l => l.date === _homeCalSelectedIso).map(l => ({ type: 'Live', title: l.title, cls: 'badge-gold' })),
-    ...state.customEvents.filter(c => c.date === _homeCalSelectedIso).map(c => ({ type: 'Nota', title: c.title, cls: 'badge-amber' }))
+    ...state.rehearsals.filter(r => r.date === _homeCalSelectedIso).map(r => ({ id: r.id, kind: 'rehearsal', type: 'Prova', title: `${getBandName(r.bandId)}${r.time ? ' · ' + r.time : ''}`, cls: 'badge-sky' })),
+    ...state.lives.filter(l => l.date === _homeCalSelectedIso).map(l => ({ id: l.id, kind: 'live', type: 'Live', title: l.title, cls: 'badge-gold' })),
+    ...state.customEvents.filter(c => c.date === _homeCalSelectedIso).map(c => ({ id: c.id, kind: 'custom', type: 'Nota', title: c.title, cls: 'badge-amber' }))
   ];
-  document.getElementById('homeCalSelectedEvents').innerHTML = evs.length ? evs.map(e => `<div class="flex items-center gap-2"><span class="${e.cls} px-2 py-0.5 rounded-full text-[10px] font-bold">${e.type}</span><span class="font-semibold">${escapeHtml(e.title)}</span></div>`).join('') : `<div class="text-[var(--text-muted)]">Nessun evento in questa data.</div>`;
+  document.getElementById('homeCalSelectedEvents').innerHTML = evs.length ? evs.map(e => {
+    const editFn = e.kind === 'rehearsal' ? `openRehearsalModal('${e.id}')` : e.kind === 'live' ? `openLiveModal('${e.id}')` : `openCustomEventModal('${e.id}')`;
+    const delFn = e.kind === 'rehearsal' ? `deleteRehearsal('${e.id}')` : e.kind === 'live' ? `deleteLiveEvent('${e.id}')` : `deleteCustomEvent('${e.id}')`;
+    return `<div class="flex flex-wrap items-center justify-between gap-2 surface rounded-xl px-2.5 py-2"><div class="flex items-center gap-2 min-w-0"><span class="${e.cls} px-2 py-0.5 rounded-full text-[10px] font-bold shrink-0">${e.type}</span><span class="font-semibold truncate">${escapeHtml(e.title)}</span></div><div class="flex items-center gap-1 shrink-0"><button type="button" onclick="${editFn}" class="px-2 py-0.5 rounded-lg text-[10px] font-bold surface-2 hover:border-[var(--gold)]">Modifica</button><button type="button" onclick="${delFn}" class="px-2 py-0.5 rounded-lg text-[10px] font-bold surface-2 accent-rose hover:border-rose-500/50">Elimina</button></div></div>`;
+  }).join('') : `<div class="text-[var(--text-muted)]">Nessun evento in questa data.</div>`;
 }
 function shiftHomeCalendarMonth(d) { _homeCalDate.setMonth(_homeCalDate.getMonth() + d); renderHomeCalendar(); }
 function goHomeCalendarToday() { _homeCalDate = new Date(); _homeCalSelectedIso = _homeCalDate.toISOString().slice(0, 10); renderHomeCalendar(); }
@@ -1650,11 +2201,15 @@ function setHomeEventFilter(f) {
 function renderHomeEventsList() {
   const wrap = document.getElementById('homeEventsList'); if (!wrap) return;
   let all = [];
-  if (_homeEventFilter === 'all' || _homeEventFilter === 'rehearsal') all.push(...state.rehearsals.map(r => ({ id: r.id, date: r.date || '', type: 'Prova', title: getBandName(r.bandId), sub: r.place || r.time || '', cls: 'badge-sky', editable: false })));
-  if (_homeEventFilter === 'all' || _homeEventFilter === 'live') all.push(...state.lives.map(l => ({ id: l.id, date: l.date || '', type: 'Live', title: l.title, sub: l.place || l.time || '', cls: 'badge-gold', editable: false })));
-  if (_homeEventFilter === 'all' || _homeEventFilter === 'custom') all.push(...state.customEvents.map(c => ({ id: c.id, date: c.date || '', type: 'Nota', title: c.title, sub: c.place || c.time || '', cls: 'badge-amber', editable: true })));
+  if (_homeEventFilter === 'all' || _homeEventFilter === 'rehearsal') all.push(...state.rehearsals.map(r => ({ id: r.id, kind: 'rehearsal', date: r.date || '', type: 'Prova', title: getBandName(r.bandId), sub: r.place || r.time || '', cls: 'badge-sky' })));
+  if (_homeEventFilter === 'all' || _homeEventFilter === 'live') all.push(...state.lives.map(l => ({ id: l.id, kind: 'live', date: l.date || '', type: 'Live', title: l.title, sub: l.place || l.time || '', cls: 'badge-gold' })));
+  if (_homeEventFilter === 'all' || _homeEventFilter === 'custom') all.push(...state.customEvents.map(c => ({ id: c.id, kind: 'custom', date: c.date || '', type: 'Nota', title: c.title, sub: c.place || c.time || '', cls: 'badge-amber' })));
   all.sort((a, b) => a.date.localeCompare(b.date));
-  wrap.innerHTML = all.length ? all.map(e => `<div class="surface-2 rounded-2xl p-3 space-y-1"><div class="flex items-center justify-between gap-2"><span class="${e.cls} px-2 py-0.5 rounded-full text-[10px] font-bold">${e.type}</span><div class="flex items-center gap-1.5"><span class="text-[11px] font-mono text-[var(--text-muted)]">${formatDateIt(e.date)}</span>${e.editable ? `<button type="button" onclick="openCustomEventModal('${e.id}')" class="px-2 py-0.5 rounded-lg text-[10px] font-bold surface">Modifica</button><button type="button" onclick="deleteCustomEvent('${e.id}')" class="px-2 py-0.5 rounded-lg text-[10px] font-bold surface accent-rose">Elimina</button>` : ''}</div></div><div class="text-sm font-bold">${escapeHtml(e.title)}</div>${e.sub ? `<div class="text-[11px] text-[var(--text-muted)]">${escapeHtml(e.sub)}</div>` : ''}</div>`).join('') : `<div class="text-xs text-[var(--text-muted)] col-span-full">Nessun evento in programma.</div>`;
+  wrap.innerHTML = all.length ? all.map(e => {
+    const editFn = e.kind === 'rehearsal' ? `openRehearsalModal('${e.id}')` : e.kind === 'live' ? `openLiveModal('${e.id}')` : `openCustomEventModal('${e.id}')`;
+    const delFn = e.kind === 'rehearsal' ? `deleteRehearsal('${e.id}')` : e.kind === 'live' ? `deleteLiveEvent('${e.id}')` : `deleteCustomEvent('${e.id}')`;
+    return `<div class="surface-2 rounded-2xl p-3 space-y-1"><div class="flex items-center justify-between gap-2"><span class="${e.cls} px-2 py-0.5 rounded-full text-[10px] font-bold">${e.type}</span><div class="flex items-center gap-1.5"><span class="text-[11px] font-mono text-[var(--text-muted)]">${formatDateIt(e.date)}</span><button type="button" onclick="${editFn}" class="px-2 py-0.5 rounded-lg text-[10px] font-bold surface hover:border-[var(--gold)]">Modifica</button><button type="button" onclick="${delFn}" class="px-2 py-0.5 rounded-lg text-[10px] font-bold surface accent-rose hover:border-rose-500/50">Elimina</button></div></div><div class="text-sm font-bold">${escapeHtml(e.title)}</div>${e.sub ? `<div class="text-[11px] text-[var(--text-muted)]">${escapeHtml(e.sub)}</div>` : ''}</div>`;
+  }).join('') : `<div class="text-xs text-[var(--text-muted)] col-span-full">Nessun evento in programma.</div>`;
 }
 
 function updateConflictBanner(bannerId, dateVal, excludeId) {
@@ -1687,9 +2242,39 @@ function clearFeePeriodFilters() { document.getElementById('feeYearFilter').valu
 function selectCurrentYearFull() { document.getElementById('feeYearFilter').value = String(new Date().getFullYear()); document.getElementById('feeMonthFilter').value = ''; renderArea(); }
 function setFeeCurrentMonthQuick() { const now = new Date(); document.getElementById('feeYearFilter').value = String(now.getFullYear()); document.getElementById('feeMonthFilter').value = String(now.getMonth() + 1).padStart(2, '0'); renderArea(); }
 function exportFeeCSV() {
-  const rows = [['Evento', 'Data', 'Anno', 'Mese', 'Lordo', 'Spese', 'Incassato'], ...(state.fees || []).map(f => [f.event, f.date || '', f.year || '', f.month || '', f.amount || 0, f.expense || 0, f.paid ? 'SI' : 'NO'])];
-  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\n')], { type: 'text/csv;charset=utf-8;' }));
-  a.download = `song-clinic-cachet-${new Date().toISOString().slice(0, 10)}.csv`; a.click(); showToast('Export CSV Cachet completato!');
+  const rows = [
+    ['Evento', 'Data', 'Anno', 'Mese', 'Lordo', 'Spese', 'Netto', 'Incassato'],
+    ...(state.fees || []).map(f => {
+      const amount = Number(f.amount) || 0;
+      const expense = Number(f.expense) || 0;
+      return [
+        f.event || '',
+        f.date || '',
+        f.year || '',
+        f.month || '',
+        amount.toFixed(2),
+        expense.toFixed(2),
+        (amount - expense).toFixed(2),
+        f.paid ? 'SI' : 'NO'
+      ];
+    })
+  ];
+  downloadCSV(rows, `song-clinic-cachet-${new Date().toISOString().slice(0, 10)}.csv`, 'Export CSV Cachet completato!');
+}
+function csvEscapeCell(value) {
+  const str = String(value ?? '').replace(/\r?\n/g, ' ');
+  return `"${str.replace(/"/g, '""')}"`;
+}
+function downloadCSV(rows, filename, okMsg = 'Export CSV completato!') {
+  const csvContent = '\uFEFF' + rows.map(r => r.map(csvEscapeCell).join(',')).join('\r\n');
+  const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = filename;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  showToast(okMsg);
 }
 
 let _editingMemoId = null;
@@ -1723,6 +2308,7 @@ function switchTool(tool) {
   if (tool === 'metronome') renderMetroBeats();
   else if (tool === 'tuner') initTunerUI();
   else if (tool === 'chords') initTheoryBookUI();
+  else if (tool === 'transpose') updateTransposeOutput();
   else if (tool === 'recorder') { initRecorderDefaults(); renderMemosList(); }
 }
 function renderMetroBeats() {
@@ -1854,93 +2440,364 @@ function renderTheoryPianoSvg(activeMidis) {
   let x = 0, html = ''; const whiteCoords = [];
   for (let oct = 0; oct < 2; oct++) for (let i = 0; i < 7; i++) { const midi = 60 + oct * 12 + whiteSemis[i], pc = ((midi % 12) + 12) % 12; html += `<rect x="${x}" y="4" width="48" height="142" rx="6" fill="${activeSet.has(pc) ? '#D4AF37' : '#f4f4f5'}" stroke="#18181b" stroke-width="2" class="piano-key" onclick="playMidiNote(${midi}, 0.8, 0)" />`; whiteCoords.push({ x, midi }); x += 50; }
   for (let oct = 0; oct < 2; oct++) [0, 1, 3, 4, 5].forEach(idx => { const base = whiteCoords[oct * 7 + idx]; if (!base) return; const midi = base.midi + 1, pc = ((midi % 12) + 12) % 12; html += `<rect x="${base.x + 33}" y="4" width="30" height="88" rx="4" fill="${activeSet.has(pc) ? '#34d399' : '#18181b'}" stroke="#09090b" stroke-width="2" class="piano-key" onclick="playMidiNote(${midi}, 0.8, 0)" />`; });
-  svg.setAttribute('viewBox', `0 0 ${x} 152`); svg.innerHTML = html;
-}
-function renderTheoryFretboardSvg(activeMidis, rootIdx) {
-  const svg = document.getElementById('theoryFretboardSvg'); if (!svg) return;
-  const openMidis = _theoryInstrument === 'guitar' ? [64, 59, 55, 50, 45, 40] : [55, 50, 45, 40], activeSet = new Set(activeMidis.map(m => ((m % 12) + 12) % 12));
-  let html = '';
-  for (let f = 0; f <= 12; f++) { const x = 60 + f * 60; html += `<line x1="${x}" y1="32" x2="${x}" y2="${32 + (openMidis.length - 1) * 28}" stroke="${f === 0 ? '#D4AF37' : '#52525b'}" stroke-width="${f === 0 ? 4 : 1.5}" />`; if (f > 0) html += `<text x="${x - 30}" y="20" fill="#a1a1aa" font-size="11" text-anchor="middle">${f}</text>`; }
-  for (let s = 0; s < openMidis.length; s++) {
-    const y = 32 + s * 28; html += `<line x1="60" y1="${y}" x2="${60 + 720}" y2="${y}" stroke="#a1a1aa" stroke-width="1.5" />`;
-    for (let f = 0; f <= 12; f++) { const midi = openMidis[s] + f, pc = ((midi % 12) + 12) % 12; if (!activeSet.has(pc)) continue; const cx = f === 0 ? 34 : 60 + f * 60 - 30; html += `<circle cx="${cx}" cy="${y}" r="9" fill="${pc === rootIdx ? '#D4AF37' : '#34d399'}" class="cursor-pointer" onclick="playMidiNote(${midi}, 0.8, 0)" /><text x="${cx}" y="${y + 3.5}" fill="#09090b" font-size="9" font-weight="700" text-anchor="middle" pointer-events="none">${THEORY_NOTES[pc]}</text>`; }
-  }
   svg.innerHTML = html;
 }
-function renderGuitarChordCards(rootIdx, label) {
-  const grid = document.getElementById('guitarChordCardsGrid'); if (!grid) return;
-  const shapes = [{ name: '1ª Posizione', frets: [null, 3, 2, 0, 1, 0], anchorPc: 0 }, { name: 'CAGED · Forma C', frets: [null, 3, 5, 5, 5, 3], anchorPc: 0 }, { name: 'CAGED · Forma A', frets: [null, 0, 2, 2, 2, 0], anchorPc: 9 }, { name: 'CAGED · Forma G', frets: [3, 2, 0, 0, 0, 3], anchorPc: 7 }, { name: 'CAGED · Forma E', frets: [0, 2, 2, 1, 0, 0], anchorPc: 4 }, { name: 'CAGED · Forma D', frets: [null, null, 0, 2, 3, 2], anchorPc: 2 }];
-  const openMidis = [40, 45, 50, 55, 59, 64];
-  grid.innerHTML = shapes.map(sh => {
-    const shift = ((rootIdx - sh.anchorPc) % 12 + 12) % 12, isOpen = sh.name === '1ª Posizione' && shift === 0, midis = sh.frets.map((f, i) => f === null ? null : openMidis[i] + f + shift).filter(m => Number.isFinite(m));
-    const svgDots = sh.frets.map((f, i) => { const x = 18 + i * 18; if (f === null) return `<text x="${x}" y="14" fill="#fb7185" font-size="10" text-anchor="middle">X</text>`; const fretPos = f + shift; if (fretPos === 0) return `<circle cx="${x}" cy="11" r="4" fill="none" stroke="#34d399" stroke-width="1.5" />`; return `<circle cx="${x}" cy="${18 + Math.min(4, Math.max(1, ((fretPos - 1) % 4) + 1)) * 15}" r="5.5" fill="#D4AF37" />`; }).join('');
-    return `<button type="button" onclick="${midis.length ? `[${midis.join(',')}].forEach(m=>playMidiNote(m,0.9,0))` : ''}" class="surface rounded-xl p-2.5 text-center hover:border-[var(--gold)] transition space-y-1"><div class="text-[10px] font-bold truncate">${escapeHtml(sh.name)}</div><svg viewBox="0 0 126 95" class="w-full h-20 mx-auto">${[0,1,2,3,4,5].map(i => `<line x1="${18+i*18}" y1="18" x2="${18+i*18}" y2="90" stroke="#71717a" stroke-width="1" />`).join('')}${[0,1,2,3,4].map(r => `<line x1="18" y1="${18+r*18}" x2="108" y2="${18+r*18}" stroke="${r===0?'#D4AF37':'#52525b'}" stroke-width="${r===0?2.5:1}" />`).join('')}${svgDots}</svg><div class="text-[9px] text-[var(--text-muted)] truncate">${escapeHtml(label)} · ${isOpen ? 'Aperta' : `+${shift} tasti`}</div></button>`;
+// === STUDI / SALE PROVE ===
+let _editingStudioId = null;
+function openStudioModal(id = null) {
+  _editingStudioId = id || null;
+  state.studios = state.studios || [];
+  const s = id ? state.studios.find(x => x.id === id) : null;
+  document.getElementById('studioModalTitle').textContent = s ? 'Modifica Studio / Sala Prove' : 'Nuovo Studio / Sala Prove';
+  document.getElementById('studioName').value = s?.name || '';
+  document.getElementById('studioAddress').value = s?.address || '';
+  document.getElementById('studioContact').value = s?.contact || '';
+  document.getElementById('studioPhone').value = s?.phone || '';
+  document.getElementById('studioNotes').value = s?.notes || '';
+  openModal('studioModal');
+}
+function saveStudio() {
+  const name = (document.getElementById('studioName')?.value || '').trim();
+  if (!name) return showToast('Inserisci il nome dello studio / sala.');
+  const payload = {
+    id: _editingStudioId || uid('std'),
+    name,
+    address: (document.getElementById('studioAddress')?.value || '').trim(),
+    contact: (document.getElementById('studioContact')?.value || '').trim(),
+    phone: (document.getElementById('studioPhone')?.value || '').trim(),
+    notes: (document.getElementById('studioNotes')?.value || '').trim()
+  };
+  state.studios = state.studios || [];
+  if (_editingStudioId) {
+    const idx = state.studios.findIndex(x => x.id === _editingStudioId);
+    if (idx !== -1) state.studios[idx] = payload;
+    else state.studios.push(payload);
+  } else {
+    state.studios.push(payload);
+  }
+  _editingStudioId = null;
+  saveState();
+  closeModal('studioModal');
+  renderStudiosDirectory();
+  showToast('Studio salvato!');
+}
+function deleteStudio(id) {
+  _confirmCallback = () => {
+    state.studios = (state.studios || []).filter(s => s.id !== id);
+    saveState();
+    renderStudiosDirectory();
+    showToast('Studio eliminato.');
+  };
+  document.getElementById('confirmTitle').textContent = 'Elimina Studio';
+  document.getElementById('confirmMessage').textContent = 'Vuoi eliminare questo studio / sala prove dalla rubrica?';
+  openModal('confirmModal');
+}
+function ensureStudioSaved(placeName) {
+  const clean = String(placeName || '').trim();
+  if (!clean) return;
+  state.studios = state.studios || [];
+  const exists = state.studios.some(s => (s.name || '').trim().toLowerCase() === clean.toLowerCase());
+  if (!exists) {
+    state.studios.push({ id: uid('std'), name: clean, address: '', contact: '', phone: '', notes: '' });
+  }
+}
+function renderStudiosDirectory() {
+  const wrap = document.getElementById('studiosDirectory');
+  if (!wrap) return;
+  const list = state.studios || [];
+  if (!list.length) {
+    wrap.innerHTML = `<div class="text-xs text-[var(--text-muted)] col-span-full">Nessuno studio salvato. Inseriscine uno qui o crea una nuova prova per memorizzarlo automaticamente.</div>`;
+    return;
+  }
+  wrap.innerHTML = list.map(s => {
+    const cleanPhone = String(s.phone || '').replace(/[^\d+]/g, '');
+    const mapsUrl = s.address ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(s.address)}` : '';
+    return `<div class="surface-2 rounded-xl p-3 space-y-1.5">
+      <div class="flex items-start justify-between gap-2">
+        <div class="min-w-0">
+          <div class="text-xs font-extrabold truncate">${escapeHtml(s.name)}</div>
+          ${s.address ? `<div class="text-[11px] text-[var(--text-muted)] truncate">📍 ${escapeHtml(s.address)}</div>` : ''}
+        </div>
+        <div class="flex gap-1 shrink-0">
+          <button type="button" onclick="openStudioModal('${s.id}')" class="px-2 py-0.5 rounded-lg text-[10px] font-bold surface hover:border-[var(--color-rehearsals)]">Modifica</button>
+          <button type="button" onclick="deleteStudio('${s.id}')" class="px-2 py-0.5 rounded-lg text-[10px] font-bold surface accent-rose hover:border-rose-500/50">Elimina</button>
+        </div>
+      </div>
+      ${(s.contact || s.phone) ? `<div class="text-[11px] font-mono text-[var(--text-muted)]">👤 ${escapeHtml(s.contact || '-')} ${s.phone ? `· <a href="tel:${escapeHtml(cleanPhone)}" class="accent-emerald hover:underline">${escapeHtml(s.phone)}</a>` : ''}</div>` : ''}
+      ${s.notes ? `<div class="text-[11px] text-[var(--text-muted)]">${escapeHtml(s.notes)}</div>` : ''}
+      ${mapsUrl ? `<div><a href="${mapsUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-[10px] font-bold accent-sky hover:underline">🗺️ Apri Maps</a></div>` : ''}
+    </div>`;
   }).join('');
 }
-
-function initRecorderDefaults() { const now = new Date(); if (document.getElementById('recDateInput') && !document.getElementById('recDateInput').value) document.getElementById('recDateInput').value = now.toISOString().slice(0, 10); if (document.getElementById('recTimeInput') && !document.getElementById('recTimeInput').value) document.getElementById('recTimeInput').value = now.toTimeString().slice(0, 5); }
-async function startMemoRecording() {
-  try {
-    const stream = await navigator.mediaDevices.getUserMedia({ audio: true }); _recChunks = []; _mediaRecorder = new MediaRecorder(stream);
-    _mediaRecorder.ondataavailable = e => { if (e.data.size > 0) _recChunks.push(e.data); };
-    _mediaRecorder.onstop = () => {
-      stream.getTracks().forEach(t => t.stop()); const reader = new FileReader();
-      reader.onload = () => {
-        const now = new Date(), title = (document.getElementById('recTitleInput')?.value || '').trim() || `Memo ${now.toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' })}`;
-        state.memos = state.memos || []; state.memos.unshift({ id: uid('memo'), title, date: document.getElementById('recDateInput')?.value || now.toISOString().slice(0, 10), time: document.getElementById('recTimeInput')?.value || now.toTimeString().slice(0, 5), audioData: String(reader.result) });
-        saveState(); renderMemosList(); showToast('Memo salvato in locale!');
-      };
-      reader.readAsDataURL(new Blob(_recChunks, { type: 'audio/webm' }));
-    };
-    _mediaRecorder.start(); _recSeconds = 0; document.getElementById('recStartBtn').disabled = true; document.getElementById('recStopBtn').disabled = false;
-    _recTimer = setInterval(() => { _recSeconds++; if (document.getElementById('recTimerLabel')) document.getElementById('recTimerLabel').textContent = `${String(Math.floor(_recSeconds / 60)).padStart(2, '0')}:${String(_recSeconds % 60).padStart(2, '0')}`; }, 1000);
-  } catch (e) { showToast('Impossibile accedere al microfono.'); }
-}
-function stopMemoRecording() { clearInterval(_recTimer); document.getElementById('recStartBtn').disabled = false; document.getElementById('recStopBtn').disabled = true; if (_mediaRecorder && _mediaRecorder.state !== 'inactive') _mediaRecorder.stop(); }
-function renderMemosList() {
-  const wrap = document.getElementById('memosList'); if (!wrap) return; const memos = state.memos || [];
-  wrap.innerHTML = memos.length ? memos.map(m => `<div class="surface-2 rounded-2xl p-3 space-y-2"><div class="flex items-center justify-between gap-2"><div><div class="text-xs font-bold">${escapeHtml(m.title || 'Memo')}</div><div class="text-[10px] font-mono text-[var(--text-muted)]">${escapeHtml(formatDateIt(m.date) || '')}${m.time ? ' · ' + escapeHtml(m.time) : ''}</div></div><div class="flex items-center gap-1.5"><button type="button" onclick="openEditMemoModal('${m.id}')" class="px-2.5 py-1 rounded-lg text-[10px] font-bold surface">Modifica</button><button type="button" onclick="deleteMemo('${m.id}')" class="px-2.5 py-1 rounded-lg text-[10px] font-bold surface accent-rose">Elimina</button></div></div>${m.audioData ? `<audio controls preload="none" src="${m.audioData}" class="w-full h-9"></audio>` : ''}</div>`).join('') : `<div class="surface-2 rounded-2xl p-4 text-xs text-[var(--text-muted)] text-center">Nessun memo registrato in locale.</div>`;
+function applySavedStudioToRehearsal(studioId) {
+  if (!studioId) return;
+  const s = (state.studios || []).find(x => x.id === studioId);
+  if (!s) return;
+  document.getElementById('rehPlace').value = s.address ? `${s.name} - ${s.address}` : s.name;
 }
 
-// === CHIAVI REMOTE & CRUD ===
-function populateRemoteBands() { const sel = document.getElementById('remoteBand'); if (sel) sel.innerHTML = [`<option value="personal">Personale</option>`, ...state.bands.map(b => `<option value="${b.id}">${escapeHtml(b.name)}</option>`)].join(''); }
-function onRemoteTypeChange() {}
-function generateRemoteKey() { const p = { type: document.getElementById('remoteType')?.value || 'rehearsal', bandId: document.getElementById('remoteBand')?.value || 'personal', musician: document.getElementById('remoteMusician')?.value || '', title: document.getElementById('remoteTitle')?.value || 'Evento', date: document.getElementById('remoteDate')?.value || '', amount: parseFloat(document.getElementById('remoteAmount')?.value) || 0 }; document.getElementById('remoteKeyOutput').value = `SC-REMOTE:${btoa(unescape(encodeURIComponent(JSON.stringify(p))))}`; showToast('Codice SC-REMOTE generato!'); }
-function shareRemoteKey() { const v = document.getElementById('remoteKeyOutput')?.value; if (v) copyTextSafe(v, 'Codice SC-REMOTE copiato!'); }
-function redeemRemoteKey() {
-  const raw = (document.getElementById('remoteKeyInput')?.value || '').trim(); if (!raw.startsWith('SC-REMOTE:')) return showToast('Codice non valido.');
-  try {
-    const p = JSON.parse(decodeURIComponent(escape(atob(raw.replace('SC-REMOTE:', '')))));
-    if (p.type === 'rehearsal') state.rehearsals.push({ id: uid('reh'), bandId: p.bandId, date: p.date, time: '', place: p.title, notes: p.musician });
-    else if (p.type === 'fee') state.fees.push({ id: uid('fee'), bandId: p.bandId, event: p.title, date: p.date, amount: p.amount, expense: 0, paid: false });
-    else if (p.type === 'live') state.lives.push({ id: uid('live'), ownerId: p.bandId, title: p.title, date: p.date, fee: p.amount, expense: 0, paid: false });
-    else state.customEvents.push({ id: uid('ev'), title: p.title, date: p.date, time: '', place: '', details: p.musician });
-    saveState(); switchTab(currentTab); showToast('Elemento importato!');
-  } catch (e) { showToast('Errore decodifica codice.'); }
+// === LOCALI LIVE ===
+let _editingVenueId = null;
+function openVenueModal(id = null) {
+  _editingVenueId = id || null;
+  state.venues = state.venues || [];
+  const v = id ? state.venues.find(x => x.id === id) : null;
+  document.getElementById('venueModalTitle').textContent = v ? 'Modifica Locale Live' : 'Nuovo Locale Live';
+  document.getElementById('venueName').value = v?.name || '';
+  document.getElementById('venueAddress').value = v?.address || '';
+  document.getElementById('venueContact').value = v?.contact || '';
+  document.getElementById('venuePhone').value = v?.phone || '';
+  document.getElementById('venueNotes').value = v?.notes || '';
+  openModal('venueModal');
+}
+function saveVenue() {
+  const name = (document.getElementById('venueName')?.value || '').trim();
+  if (!name) return showToast('Inserisci il nome del locale.');
+  const payload = {
+    id: _editingVenueId || uid('ven'),
+    name,
+    address: (document.getElementById('venueAddress')?.value || '').trim(),
+    contact: (document.getElementById('venueContact')?.value || '').trim(),
+    phone: (document.getElementById('venuePhone')?.value || '').trim(),
+    notes: (document.getElementById('venueNotes')?.value || '').trim()
+  };
+  state.venues = state.venues || [];
+  if (_editingVenueId) {
+    const idx = state.venues.findIndex(x => x.id === _editingVenueId);
+    if (idx !== -1) state.venues[idx] = payload;
+    else state.venues.push(payload);
+  } else {
+    state.venues.push(payload);
+  }
+  _editingVenueId = null;
+  saveState();
+  closeModal('venueModal');
+  renderVenuesDirectory();
+  showToast('Locale salvato!');
+}
+function deleteVenue(id) {
+  _confirmCallback = () => {
+    state.venues = (state.venues || []).filter(v => v.id !== id);
+    saveState();
+    renderVenuesDirectory();
+    showToast('Locale eliminato.');
+  };
+  document.getElementById('confirmTitle').textContent = 'Elimina Locale';
+  document.getElementById('confirmMessage').textContent = 'Vuoi eliminare questo locale dalla rubrica Live?';
+  openModal('confirmModal');
+}
+function ensureVenueSaved({ title, place, contactName, contactPhone }) {
+  const cleanName = String(title || '').trim();
+  if (!cleanName) return;
+  state.venues = state.venues || [];
+  const exists = state.venues.some(v => (v.name || '').trim().toLowerCase() === cleanName.toLowerCase());
+  if (!exists) {
+    state.venues.push({
+      id: uid('ven'),
+      name: cleanName,
+      address: String(place || '').trim(),
+      contact: String(contactName || '').trim(),
+      phone: String(contactPhone || '').trim(),
+      notes: ''
+    });
+  }
+}
+function renderVenuesDirectory() {
+  const wrap = document.getElementById('venuesDirectory');
+  if (!wrap) return;
+  const list = state.venues || [];
+  if (!list.length) {
+    wrap.innerHTML = `<div class="text-xs text-[var(--text-muted)] col-span-full">Nessun locale salvato. Inseriscine uno qui o crea un evento Live per memorizzarlo automaticamente.</div>`;
+    return;
+  }
+  wrap.innerHTML = list.map(v => {
+    const cleanPhone = String(v.phone || '').replace(/[^\d+]/g, '');
+    const mapsUrl = v.address ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(v.address)}` : '';
+    return `<div class="surface-2 rounded-xl p-3 space-y-1.5">
+      <div class="flex items-start justify-between gap-2">
+        <div class="min-w-0">
+          <div class="text-xs font-extrabold truncate">${escapeHtml(v.name)}</div>
+          ${v.address ? `<div class="text-[11px] text-[var(--text-muted)] truncate">📍 ${escapeHtml(v.address)}</div>` : ''}
+        </div>
+        <div class="flex gap-1 shrink-0">
+          <button type="button" onclick="openVenueModal('${v.id}')" class="px-2 py-0.5 rounded-lg text-[10px] font-bold surface hover:border-[var(--gold)]">Modifica</button>
+          <button type="button" onclick="deleteVenue('${v.id}')" class="px-2 py-0.5 rounded-lg text-[10px] font-bold surface accent-rose hover:border-rose-500/50">Elimina</button>
+        </div>
+      </div>
+      ${(v.contact || v.phone) ? `<div class="text-[11px] font-mono text-[var(--text-muted)]">👤 ${escapeHtml(v.contact || '-')} ${v.phone ? `· <a href="tel:${escapeHtml(cleanPhone)}" class="accent-emerald hover:underline">${escapeHtml(v.phone)}</a>` : ''}</div>` : ''}
+      ${v.notes ? `<div class="text-[11px] text-[var(--text-muted)]">${escapeHtml(v.notes)}</div>` : ''}
+      ${mapsUrl ? `<div><a href="${mapsUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-[10px] font-bold accent-sky hover:underline">🗺️ Apri Maps</a></div>` : ''}
+    </div>`;
+  }).join('');
+}
+function applySavedVenueToLive(venueId) {
+  if (!venueId) return;
+  const v = (state.venues || []).find(x => x.id === venueId);
+  if (!v) return;
+  document.getElementById('liveTitle').value = v.name || '';
+  document.getElementById('livePlace').value = v.address || '';
+  document.getElementById('liveContactName').value = v.contact || '';
+  document.getElementById('liveContactPhone').value = v.phone || '';
 }
 
-function openRehearsalModal(id) {
-  _editingRehearsalId = id || null; document.getElementById('rehBand').innerHTML = [`<option value="personal">Personale</option>`, ...state.bands.map(b => `<option value="${b.id}">${escapeHtml(b.name)}</option>`)].join('');
+// === PROVE ===
+let _rehearsalView = 'list';
+function setRehearsalView(v) {
+  _rehearsalView = v === 'calendar' ? 'calendar' : 'list';
+  document.getElementById('viewListBtn')?.classList.toggle('gold-btn', _rehearsalView === 'list');
+  document.getElementById('viewListBtn')?.classList.toggle('surface-2', _rehearsalView !== 'list');
+  document.getElementById('viewCalBtn')?.classList.toggle('gold-btn', _rehearsalView === 'calendar');
+  document.getElementById('viewCalBtn')?.classList.toggle('surface-2', _rehearsalView !== 'calendar');
+  renderRehearsals();
+}
+function openRehearsalModal(id = null) {
+  _editingRehearsalId = id || null;
+  const sel = document.getElementById('rehBand');
+  if (sel) sel.innerHTML = [`<option value="personal">Personale</option>`, ...state.bands.map(b => `<option value="${b.id}">${escapeHtml(b.name)}</option>`)].join('');
+  const stdSel = document.getElementById('rehStudioSelect');
+  if (stdSel) stdSel.innerHTML = [`<option value="">— Seleziona uno studio salvato —</option>`, ...(state.studios || []).map(s => `<option value="${s.id}">${escapeHtml(s.name)}${s.address ? ' (' + escapeHtml(s.address) + ')' : ''}</option>`)].join('');
   const r = id ? state.rehearsals.find(x => x.id === id) : null;
   document.getElementById('rehearsalModalTitle').textContent = r ? 'Modifica Prova' : 'Nuova Prova';
-  document.getElementById('rehBand').value = r ? (r.bandId || 'personal') : 'personal'; document.getElementById('rehDate').value = r ? (r.date || '') : ''; document.getElementById('rehTime').value = r ? (r.time || '') : ''; document.getElementById('rehPlace').value = r ? (r.place || '') : ''; document.getElementById('rehNotes').value = r ? (r.notes || '') : '';
-  updateConflictBanner('rehConflictBanner', r ? r.date : '', _editingRehearsalId); openModal('rehearsalModal');
+  if (sel) sel.value = r?.bandId || 'personal';
+  document.getElementById('rehDate').value = r?.date || '';
+  document.getElementById('rehTime').value = r?.time || '';
+  document.getElementById('rehPlace').value = r?.place || '';
+  document.getElementById('rehNotes').value = r?.notes || '';
+  updateConflictBanner('rehConflictBanner', r?.date || '', _editingRehearsalId);
+  openModal('rehearsalModal');
 }
-function deleteRehearsal(id) { _confirmCallback = () => { state.rehearsals = state.rehearsals.filter(r => r.id !== id); saveState(); renderRehearsals(); renderHome(); showToast('Prova eliminata.'); }; document.getElementById('confirmTitle').textContent = 'Elimina Prova'; document.getElementById('confirmMessage').textContent = 'Vuoi eliminare questa sessione di prova?'; openModal('confirmModal'); }
 function saveRehearsal() {
-  const date = document.getElementById('rehDate')?.value; if (!date) return showToast('Inserisci la data della prova.');
-  const payload = { id: _editingRehearsalId || uid('reh'), bandId: document.getElementById('rehBand')?.value || 'personal', date, time: document.getElementById('rehTime')?.value || '', place: document.getElementById('rehPlace')?.value || '', notes: document.getElementById('rehNotes')?.value || '' };
-  if (_editingRehearsalId) { const idx = state.rehearsals.findIndex(r => r.id === _editingRehearsalId); if (idx !== -1) state.rehearsals[idx] = payload; else state.rehearsals.push(payload); } else state.rehearsals.push(payload);
+  const date = document.getElementById('rehDate')?.value;
+  if (!date) return showToast('Inserisci la data della prova.');
+  const place = (document.getElementById('rehPlace')?.value || '').trim();
+  const payload = { id: _editingRehearsalId || uid('reh'), bandId: document.getElementById('rehBand')?.value || 'personal', date, time: document.getElementById('rehTime')?.value || '', place, notes: (document.getElementById('rehNotes')?.value || '').trim() };
+  if (_editingRehearsalId) { const i = state.rehearsals.findIndex(x => x.id === _editingRehearsalId); if (i !== -1) state.rehearsals[i] = payload; else state.rehearsals.push(payload); }
+  else state.rehearsals.push(payload);
+  ensureStudioSaved(place);
   _editingRehearsalId = null; saveState(); closeModal('rehearsalModal'); renderRehearsals(); renderHome(); showToast('Prova salvata!');
 }
-function setRehearsalView() { renderRehearsals(); }
+function deleteRehearsal(id) {
+  _confirmCallback = () => { state.rehearsals = state.rehearsals.filter(r => r.id !== id); saveState(); renderRehearsals(); renderHome(); showToast('Prova eliminata.'); };
+  document.getElementById('confirmTitle').textContent = 'Elimina Prova';
+  document.getElementById('confirmMessage').textContent = 'Vuoi eliminare questa sessione di prova?';
+  openModal('confirmModal');
+}
 function renderRehearsals() {
+  renderStudiosDirectory();
   const wrap = document.getElementById('rehearsalsContainer'); if (!wrap) return;
-  wrap.innerHTML = state.rehearsals.length ? state.rehearsals.map(r => `<div class="surface rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3"><div><div class="text-sm font-bold">${escapeHtml(getBandName(r.bandId))}</div><div class="text-xs font-mono text-[var(--text-muted)]">${formatDateIt(r.date)}${r.time ? ' · ' + r.time : ''}${r.place ? ' · ' + escapeHtml(r.place) : ''}</div></div><div class="flex items-center gap-1.5"><button type="button" onclick="copyRehearsalSummary('${r.id}')" class="px-3 py-1.5 rounded-xl text-xs surface-2 font-semibold">Copia</button><button type="button" onclick="openRehearsalModal('${r.id}')" class="px-3 py-1.5 rounded-xl text-xs surface-2 font-semibold">Modifica</button><button type="button" onclick="deleteRehearsal('${r.id}')" class="px-3 py-1.5 rounded-xl text-xs surface-2 font-semibold accent-rose">Elimina</button></div></div>`).join('') : `<div class="surface rounded-2xl p-6 text-center text-xs text-[var(--text-muted)]">Nessuna prova salvata.</div>`;
+  const list = [...(state.rehearsals || [])].sort((a, b) => (a.date || '').localeCompare(b.date || ''));
+  if (!list.length) { wrap.innerHTML = `<div class="surface rounded-2xl p-6 text-center text-xs text-[var(--text-muted)]">Nessuna prova in programma.</div>`; return; }
+  wrap.innerHTML = list.map(r => `<div class="surface rounded-2xl p-4 flex flex-wrap items-center justify-between gap-2"><div class="space-y-0.5"><div class="text-sm font-bold">${escapeHtml(getBandName(r.bandId))}</div><div class="text-xs font-mono text-[var(--text-muted)]">${formatDateIt(r.date)}${r.time ? ' · ' + r.time : ''}${r.place ? ' · ' + escapeHtml(r.place) : ''}</div>${r.notes ? `<div class="text-xs text-[var(--text-muted)]">${escapeHtml(r.notes)}</div>` : ''}</div><div class="flex flex-wrap items-center gap-1.5"><button type="button" onclick="exportRehearsalICS('${r.id}')" class="px-2.5 py-1 rounded-lg text-[11px] font-bold badge-sky hover:brightness-110 transition">📅 Calendario (.ics)</button><button type="button" onclick="copyRehearsalSummary('${r.id}')" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold surface-2">Copia</button><button type="button" onclick="openRehearsalModal('${r.id}')" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold surface-2">Modifica</button><button type="button" onclick="deleteRehearsal('${r.id}')" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold surface-2 accent-rose">Elimina</button></div></div>`).join('');
 }
 
-function updateBandBuffer() {}
-function printSetlistA4() { const area = document.getElementById('printSetlistArea'); if (area) area.innerHTML = `<h1 style="font-size:24px;font-weight:800;margin-bottom:12px;">SCALETTA - ${escapeHtml(state.profile?.name || 'SONG CLINIC')}</h1>` + state.setlist.map((s, i) => `<div style="padding:8px 0;border-bottom:1px solid #ccc;"><strong>${i + 1}. ${escapeHtml(s.title)}</strong> — ${escapeHtml(s.key || '')} ${s.bpm ? s.bpm + ' BPM' : ''} (${escapeHtml(s.block || '')})</div>`).join(''); window.print(); }
+// === GENERATORE DI CHIAVI REMOTO ===
+function populateRemoteBands() {
+  const sel = document.getElementById('remoteBand'); if (!sel) return;
+  sel.innerHTML = [`<option value="personal">Personale</option>`, ...state.bands.map(b => `<option value="${b.id}">${escapeHtml(b.name)}</option>`)].join('');
+  onRemoteTypeChange();
+}
+function onRemoteTypeChange() {
+  const t = document.getElementById('remoteType')?.value || 'rehearsal';
+  const amt = document.getElementById('remoteAmount');
+  if (amt) amt.classList.toggle('hidden', t !== 'fee' && t !== 'live');
+}
+function generateRemoteKey() {
+  const payload = {
+    type: document.getElementById('remoteType')?.value || 'rehearsal',
+    bandId: document.getElementById('remoteBand')?.value || 'personal',
+    musician: (document.getElementById('remoteMusician')?.value || '').trim(),
+    title: (document.getElementById('remoteTitle')?.value || '').trim() || 'Evento',
+    date: document.getElementById('remoteDate')?.value || new Date().toISOString().slice(0, 10),
+    amount: parseFloat(document.getElementById('remoteAmount')?.value) || 0
+  };
+  const code = 'SC-REMOTE:' + btoa(unescape(encodeURIComponent(JSON.stringify(payload))));
+  document.getElementById('remoteKeyOutput').value = code;
+  showToast('Codice SC-REMOTE generato!');
+}
+function shareRemoteKey() {
+  const code = (document.getElementById('remoteKeyOutput')?.value || '').trim();
+  if (!code) return showToast('Genera prima un codice.');
+  copyTextSafe(code, 'Codice SC-REMOTE copiato!');
+}
+function redeemRemoteKey() {
+  const raw = (document.getElementById('remoteKeyInput')?.value || '').trim();
+  if (!raw.startsWith('SC-REMOTE:')) return showToast('Codice non valido (deve iniziare con SC-REMOTE:).');
+  try {
+    const p = JSON.parse(decodeURIComponent(escape(atob(raw.slice(10)))));
+    if (p.type === 'rehearsal') state.rehearsals.push({ id: uid('reh'), bandId: p.bandId || 'personal', date: p.date || '', time: '', place: p.title || '', notes: p.musician ? `Da: ${p.musician}` : '' });
+    else if (p.type === 'live') state.lives.push({ id: uid('live'), ownerId: p.bandId || 'personal', bookingStatus: 'confirmed', title: p.title || 'Live', date: p.date || '', fee: Number(p.amount) || 0, expense: 0, paid: false });
+    else if (p.type === 'fee') state.fees.push({ id: uid('fee'), bandId: p.bandId || 'personal', type: p.bandId && p.bandId !== 'personal' ? 'band' : 'personal', event: p.title || 'Cachet', date: p.date || '', year: (p.date || '').slice(0, 4) || String(new Date().getFullYear()), month: (p.date || '').slice(5, 7) || '01', amount: Number(p.amount) || 0, expense: 0, paid: false });
+    else state.customEvents.push({ id: uid('ev'), title: p.title || 'Nota', date: p.date || '', time: '', place: '', details: p.musician ? `Da: ${p.musician}` : '' });
+    saveState(); document.getElementById('remoteKeyInput').value = ''; switchTab(currentTab); showToast('Codice importato!');
+  } catch (e) { showToast('Errore nella lettura del codice.'); }
+}
+
+function formatDurationTotal(totalMin) {
+  const rounded = Math.max(0, Math.round((Number(totalMin) || 0) * 10) / 10);
+  if (rounded >= 60) {
+    const h = Math.floor(rounded / 60);
+    const m = Math.round(rounded % 60);
+    return `${h}h ${String(m).padStart(2, '0')}m`;
+  }
+  return `${rounded.toFixed(1)} min`;
+}
+function getFilteredSetlistItems() {
+  const bandKey = document.getElementById('setlistBandFilter')?.value || 'all';
+  return (state.setlist || []).filter(s => bandKey === 'all' || (s.bandId || 'personal') === bandKey);
+}
+function moveSetlistItem(id, delta) {
+  const filtered = getFilteredSetlistItems();
+  const pos = filtered.findIndex(x => x.id === id);
+  const targetPos = pos + delta;
+  if (pos === -1 || targetPos < 0 || targetPos >= filtered.length) return;
+  const globalA = state.setlist.findIndex(x => x.id === filtered[pos].id);
+  const globalB = state.setlist.findIndex(x => x.id === filtered[targetPos].id);
+  if (globalA === -1 || globalB === -1) return;
+  [state.setlist[globalA], state.setlist[globalB]] = [state.setlist[globalB], state.setlist[globalA]];
+  saveState();
+  renderSetlist();
+}
+function duplicateSetlist() {
+  const items = getFilteredSetlistItems();
+  if (!items.length) return showToast('Scaletta vuota: niente da duplicare.');
+  const sourceBandKey = document.getElementById('setlistBandFilter')?.value || 'all';
+  const copies = items.map(s => ({
+    ...s,
+    id: uid('set'),
+    title: `${s.title} (Copia)`
+  }));
+  state.setlist = [...(state.setlist || []), ...copies];
+  state.settings.bandBuffers = state.settings.bandBuffers || {};
+  const srcBuffer = getActiveBandBuffer();
+  state.settings.bandBuffers[sourceBandKey] = srcBuffer;
+  saveState();
+  renderSetlist();
+  showToast(`Duplicate ${copies.length} tracce in Scaletta!`);
+}
+function copySetlistForWhatsApp() {
+  const items = getFilteredSetlistItems();
+  if (!items.length) return showToast('Scaletta vuota.');
+  const buffer = getActiveBandBuffer();
+  const songsMin = items.reduce((acc, s) => acc + (Number(s.duration) || 0), 0);
+  const bufferMin = Math.max(0, items.length - 1) * buffer;
+  const text = `SCALETTA - ${state.profile?.name || 'SONG CLINIC'}\n` +
+    items.map((s, i) => `${i + 1}. ${s.title}${s.key ? ' (' + s.key + ')' : ''}${s.bpm ? ' - ' + s.bpm + ' BPM' : ''}${s.duration ? ' [' + s.duration + 'm]' : ''}${s.notes ? ' {' + s.notes + '}' : ''}`).join('\n') +
+    `\n\nDurata brani: ${formatDurationTotal(songsMin)} | Buffer cambi: ${formatDurationTotal(bufferMin)} | Totale: ${formatDurationTotal(songsMin + bufferMin)}`;
+  copyTextSafe(text, 'Scaletta copiata per WhatsApp!');
+}
+function printSetlistA4() {
+  const area = document.getElementById('printSetlistArea');
+  const items = getFilteredSetlistItems();
+  const buffer = getActiveBandBuffer();
+  const songsMin = items.reduce((acc, s) => acc + (Number(s.duration) || 0), 0);
+  const bufferMin = Math.max(0, items.length - 1) * buffer;
+  if (area) {
+    area.innerHTML = `<h1 style="font-size:24px;font-weight:800;margin-bottom:6px;">SCALETTA - ${escapeHtml(state.profile?.name || 'SONG CLINIC')}</h1>` +
+      `<div style="font-size:13px;color:#444;margin-bottom:14px;">Brani: ${items.length} · Durata brani: ${formatDurationTotal(songsMin)} · Buffer cambi: ${formatDurationTotal(bufferMin)} · <strong>Totale: ${formatDurationTotal(songsMin + bufferMin)}</strong></div>` +
+      items.map((s, i) => `<div style="padding:8px 0;border-bottom:1px solid #ccc;"><strong>${i + 1}. ${escapeHtml(s.title)}</strong> — ${escapeHtml(s.key || '')} ${s.bpm ? s.bpm + ' BPM' : ''} · ${s.duration || 3.5} min (${escapeHtml(s.block || '')})${s.notes ? `<div style="font-size:12px;color:#555;margin-top:2px;">Note: ${escapeHtml(s.notes)}</div>` : ''}</div>`).join('');
+  }
+  window.print();
+}
 let _editingSetlistId = null;
 function openSetlistModal(id = null) {
   _editingSetlistId = id || null; const bandSel = document.getElementById('setBand');
@@ -1948,37 +2805,190 @@ function openSetlistModal(id = null) {
   const item = id ? (state.setlist || []).find(x => x.id === id) : null;
   document.getElementById('setlistModalTitle').textContent = item ? 'Modifica Brano in Scaletta' : 'Nuovo Brano in Scaletta';
   if (bandSel) bandSel.value = item ? (item.bandId || 'personal') : 'personal';
-  document.getElementById('setBlock').value = item ? (item.block || 'Set 2 (Live)') : 'Set 2 (Live)'; document.getElementById('setTitle').value = item ? (item.title || '') : ''; document.getElementById('setDuration').value = item ? (item.duration ?? 3.5) : 3.5; document.getElementById('setKey').value = item ? (item.key || '') : ''; document.getElementById('setBpm').value = item ? (item.bpm || '') : ''; openModal('setlistModal');
+  document.getElementById('setBlock').value = item ? (item.block || 'Set 2 (Live)') : 'Set 2 (Live)';
+  document.getElementById('setTitle').value = item ? (item.title || '') : '';
+  document.getElementById('setDuration').value = item ? (item.duration ?? 3.5) : 3.5;
+  document.getElementById('setKey').value = item ? (item.key || '') : '';
+  document.getElementById('setBpm').value = item ? (item.bpm || '') : '';
+  document.getElementById('setNotes').value = item ? (item.notes || '') : '';
+  openModal('setlistModal');
 }
 function saveSetlistItem() {
   const title = (document.getElementById('setTitle')?.value || '').trim(); if (!title) return showToast('Inserisci il titolo del brano.');
-  const payload = { id: _editingSetlistId || uid('set'), bandId: document.getElementById('setBand')?.value || 'personal', block: document.getElementById('setBlock')?.value || 'Set 2 (Live)', title, duration: parseFloat(document.getElementById('setDuration')?.value) || 3.5, key: (document.getElementById('setKey')?.value || '').trim(), bpm: (document.getElementById('setBpm')?.value || '').trim() };
+  const payload = {
+    id: _editingSetlistId || uid('set'),
+    bandId: document.getElementById('setBand')?.value || 'personal',
+    block: document.getElementById('setBlock')?.value || 'Set 2 (Live)',
+    title,
+    duration: parseFloat(document.getElementById('setDuration')?.value) || 3.5,
+    key: (document.getElementById('setKey')?.value || '').trim(),
+    bpm: (document.getElementById('setBpm')?.value || '').trim(),
+    notes: (document.getElementById('setNotes')?.value || '').trim()
+  };
   state.setlist = state.setlist || [];
   if (_editingSetlistId) { const idx = state.setlist.findIndex(x => x.id === _editingSetlistId); if (idx !== -1) state.setlist[idx] = payload; else state.setlist.push(payload); } else state.setlist.push(payload);
   _editingSetlistId = null; saveState(); closeModal('setlistModal'); renderSetlist(); renderHome(); showToast('Brano salvato in scaletta!');
 }
 function deleteSetlistItem(id) { _confirmCallback = () => { state.setlist = (state.setlist || []).filter(s => s.id !== id); saveState(); renderSetlist(); renderHome(); showToast('Brano rimosso dalla scaletta.'); }; document.getElementById('confirmTitle').textContent = 'Elimina Brano'; document.getElementById('confirmMessage').textContent = 'Vuoi rimuovere questo brano dalla scaletta?'; openModal('confirmModal'); }
+let _stageWakeLock = null;
+function updateWakeLockBadge(statusText, toneClass) {
+  const badge = document.getElementById('wakeLockBadge');
+  if (!badge) return;
+  badge.textContent = statusText;
+  badge.className = `px-2.5 py-1 rounded-full text-[10px] font-mono border ${toneClass}`;
+}
+async function requestStageWakeLock() {
+  if (!('wakeLock' in navigator)) {
+    updateWakeLockBadge('Wake Lock: Non supportato', 'bg-zinc-900 border-zinc-700 text-zinc-400');
+    return;
+  }
+  try {
+    _stageWakeLock = await navigator.wakeLock.request('screen');
+    updateWakeLockBadge('Wake Lock: Attivo', 'bg-emerald-950/70 border-emerald-500/60 text-emerald-300');
+    _stageWakeLock.addEventListener('release', () => {
+      if (_stageWakeLock === null) return;
+      _stageWakeLock = null;
+      const overlay = document.getElementById('stageOverlay');
+      if (overlay && !overlay.classList.contains('hidden')) {
+        updateWakeLockBadge('Wake Lock: In pausa', 'bg-amber-950/70 border-amber-500/60 text-amber-300');
+      }
+    });
+  } catch (e) {
+    updateWakeLockBadge('Wake Lock: Non attivo', 'bg-rose-950/70 border-rose-500/60 text-rose-300');
+  }
+}
+async function releaseStageWakeLock() {
+  if (!_stageWakeLock) return;
+  try {
+    const lock = _stageWakeLock;
+    _stageWakeLock = null;
+    await lock.release();
+  } catch (e) {}
+  updateWakeLockBadge('Wake Lock: Rilasciato', 'bg-zinc-900 border-zinc-700 text-zinc-400');
+}
+document.addEventListener('visibilitychange', () => {
+  const overlay = document.getElementById('stageOverlay');
+  if (document.visibilityState === 'visible' && overlay && !overlay.classList.contains('hidden')) {
+    requestStageWakeLock();
+  }
+});
 function openStageMode() {
   document.getElementById('stageOverlay')?.classList.remove('hidden'); _stageStartTime = Date.now(); renderStageContent(); clearInterval(_stageClockInterval);
+  requestStageWakeLock();
   _stageClockInterval = setInterval(() => {
     const now = new Date(); if (document.getElementById('stageClock')) document.getElementById('stageClock').textContent = now.toTimeString().slice(0, 8);
     if (document.getElementById('stageElapsed') && _stageStartTime) { const sec = Math.floor((Date.now() - _stageStartTime) / 1000); document.getElementById('stageElapsed').textContent = `Live: ${String(Math.floor(sec / 60)).padStart(2, '0')}:${String(sec % 60).padStart(2, '0')}`; }
   }, 1000);
 }
-function closeStageMode() { document.getElementById('stageOverlay')?.classList.add('hidden'); clearInterval(_stageClockInterval); }
+function closeStageMode() { document.getElementById('stageOverlay')?.classList.add('hidden'); clearInterval(_stageClockInterval); releaseStageWakeLock(); }
 function toggleStageVisualClick() { _stageVisualClickOn = !_stageVisualClickOn; document.getElementById('stageClickBtn').textContent = `Click Visivo: ${_stageVisualClickOn ? 'ON' : 'OFF'}`; document.getElementById('stageBeatDot').classList.toggle('running', _stageVisualClickOn); }
 function stageStepSong(delta) { if (!state.setlist.length) return; _stageActiveIndex = (_stageActiveIndex + delta + state.setlist.length) % state.setlist.length; renderStageContent(); }
-function renderStageContent() { const wrap = document.getElementById('stageContent'); if (!wrap) return; wrap.innerHTML = state.setlist.length ? state.setlist.map((s, i) => `<button type="button" onclick="_stageActiveIndex=${i};renderStageContent()" class="w-full text-left p-5 rounded-2xl border transition ${i === _stageActiveIndex ? 'bg-zinc-900 border-[var(--gold)] accent-gold' : 'bg-zinc-950 border-zinc-800 text-zinc-300'}"><div class="text-2xl sm:text-3xl font-extrabold">${i + 1}. ${escapeHtml(s.title)}</div><div class="text-sm font-mono opacity-80 mt-1">${escapeHtml(s.key || '-')} · ${s.bpm || '-'} BPM · ${escapeHtml(s.block || '')}</div></button>`).join('') : `<div class="text-center text-zinc-400 py-10">Scaletta vuota.</div>`; }
+function renderStageContent() {
+  const wrap = document.getElementById('stageContent'); if (!wrap) return;
+  const cueBar = document.getElementById('stageCueBar');
+  const cueText = document.getElementById('stageCueText');
+  const cueSong = document.getElementById('stageCueSongLabel');
+  const current = state.setlist[_stageActiveIndex] || null;
+  if (cueBar && cueText && cueSong) {
+    if (current && (current.notes || '').trim()) {
+      cueText.textContent = current.notes.trim();
+      cueSong.textContent = `#${_stageActiveIndex + 1} ${current.title}`;
+      cueBar.classList.remove('hidden');
+    } else {
+      cueBar.classList.add('hidden');
+    }
+  }
+  wrap.innerHTML = state.setlist.length ? state.setlist.map((s, i) => `<button type="button" data-stage-idx="${i}" onclick="_stageActiveIndex=${i};renderStageContent()" class="w-full text-left p-5 rounded-2xl border transition ${i === _stageActiveIndex ? 'bg-zinc-900 border-[var(--gold)] accent-gold' : 'bg-zinc-950 border-zinc-800 text-zinc-300'}"><div class="text-2xl sm:text-3xl font-extrabold">${i + 1}. ${escapeHtml(s.title)}</div><div class="text-sm font-mono opacity-80 mt-1">${escapeHtml(s.key || '-')} · ${s.bpm || '-'} BPM · ${escapeHtml(s.block || '')}</div>${s.notes ? `<div class="mt-2 inline-block px-3 py-1 rounded-xl text-xs font-mono bg-zinc-800/90 border border-[var(--gold)]/40 text-amber-200">🎸 ${escapeHtml(s.notes)}</div>` : ''}</button>`).join('') : `<div class="text-center text-zinc-400 py-10">Scaletta vuota.</div>`;
+  const activeEl = wrap.querySelector(`[data-stage-idx="${_stageActiveIndex}"]`);
+  if (activeEl) activeEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+document.addEventListener('keydown', (e) => {
+  const overlay = document.getElementById('stageOverlay');
+  if (!overlay || overlay.classList.contains('hidden')) return;
+  const tag = (e.target?.tagName || '').toUpperCase();
+  if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+  if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') {
+    e.preventDefault();
+    stageStepSong(1);
+  } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+    e.preventDefault();
+    stageStepSong(-1);
+  } else if (e.key === 'Escape') {
+    e.preventDefault();
+    closeStageMode();
+  } else if (e.key === 'c' || e.key === 'C') {
+    e.preventDefault();
+    toggleStageVisualClick();
+  }
+});
 function renderSetlist() {
   const wrap = document.getElementById('setlistItems'); if (!wrap) return; const fSel = document.getElementById('setlistBandFilter');
   if (fSel) { const prev = fSel.value || 'all'; fSel.innerHTML = [`<option value="all">Tutte le Band</option>`, `<option value="personal">Personale</option>`, ...state.bands.map(b => `<option value="${b.id}">${escapeHtml(b.name)}</option>`)].join(''); fSel.value = Array.from(fSel.options).some(o => o.value === prev) ? prev : 'all'; }
-  const filtered = (state.setlist || []).filter(s => (fSel?.value || 'all') === 'all' || (s.bandId || 'personal') === fSel.value);
+  const buffer = getActiveBandBuffer();
+  const bufferInput = document.getElementById('bufferInput');
+  if (bufferInput) bufferInput.value = buffer;
+  const filtered = getFilteredSetlistItems();
   const statsEl = document.getElementById('setlistStats');
-  if (statsEl) { const totalMin = filtered.reduce((acc, s) => acc + (Number(s.duration) || 0), 0); statsEl.innerHTML = `<div class="surface rounded-2xl p-3.5"><div class="text-[11px] text-[var(--text-muted)]">Brani</div><div class="text-xl font-extrabold font-mono accent-gold">${filtered.length}</div></div><div class="surface rounded-2xl p-3.5"><div class="text-[11px] text-[var(--text-muted)]">Durata Stimata</div><div class="text-xl font-extrabold font-mono accent-emerald">${totalMin.toFixed(1)} min</div></div><div class="surface rounded-2xl p-3.5"><div class="text-[11px] text-[var(--text-muted)]">Blocchi / Set</div><div class="text-xl font-extrabold font-mono accent-sky">${new Set(filtered.map(s => s.block || 'Set')).size}</div></div>`; }
-  wrap.innerHTML = filtered.length ? filtered.map((s, i) => `<div class="surface rounded-2xl p-3.5 flex flex-wrap items-center justify-between gap-2"><div class="flex items-center gap-3"><span class="w-7 h-7 rounded-lg badge-gold flex items-center justify-center text-xs font-mono font-bold">${i + 1}</span><div><div class="text-sm font-bold">${escapeHtml(s.title)}</div><div class="text-[11px] font-mono text-[var(--text-muted)]">${escapeHtml(s.key || '-')} · ${s.bpm || '-'} BPM · ${s.duration || 3.5} min</div></div></div><div class="flex items-center gap-1.5"><span class="text-[11px] surface-2 px-2 py-1 rounded-lg">${escapeHtml(s.block || '')}</span><button type="button" onclick="openSetlistModal('${s.id}')" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold surface-2">Modifica</button><button type="button" onclick="deleteSetlistItem('${s.id}')" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold surface-2 accent-rose">Elimina</button></div></div>`).join('') : `<div class="surface rounded-2xl p-6 text-center text-xs text-[var(--text-muted)]">Scaletta vuota.</div>`;
+  if (statsEl) {
+    const songsMin = filtered.reduce((acc, s) => acc + (Number(s.duration) || 0), 0);
+    const bufferMin = Math.max(0, filtered.length - 1) * buffer;
+    const totalMin = songsMin + bufferMin;
+    statsEl.innerHTML = `<div class="surface rounded-2xl p-3.5"><div class="text-[11px] text-[var(--text-muted)]">Brani</div><div class="text-xl font-extrabold font-mono accent-gold">${filtered.length}</div></div><div class="surface rounded-2xl p-3.5"><div class="text-[11px] text-[var(--text-muted)]">Durata Totale (incl. buffer)</div><div class="text-xl font-extrabold font-mono accent-emerald">${formatDurationTotal(totalMin)}</div><div class="text-[10px] font-mono text-[var(--text-muted)]">Brani: ${formatDurationTotal(songsMin)} · Cambi: ${formatDurationTotal(bufferMin)}</div></div><div class="surface rounded-2xl p-3.5"><div class="text-[11px] text-[var(--text-muted)]">Blocchi / Set</div><div class="text-xl font-extrabold font-mono accent-sky">${new Set(filtered.map(s => s.block || 'Set')).size}</div></div>`;
+  }
+  if (!filtered.length) {
+    wrap.innerHTML = `<div class="surface rounded-2xl p-6 text-center text-xs text-[var(--text-muted)]">Scaletta vuota.</div>`;
+    return;
+  }
+  const blockOrder = [];
+  const groups = {};
+  filtered.forEach((s, globalIdx) => {
+    const blockName = s.block || 'Set';
+    if (!groups[blockName]) {
+      groups[blockName] = [];
+      blockOrder.push(blockName);
+    }
+    groups[blockName].push({ item: s, globalIdx });
+  });
+  wrap.innerHTML = blockOrder.map(blockName => {
+    const entries = groups[blockName];
+    const blockSongsMin = entries.reduce((acc, e) => acc + (Number(e.item.duration) || 0), 0);
+    const blockBufferMin = Math.max(0, entries.length - 1) * buffer;
+    const blockTotalMin = blockSongsMin + blockBufferMin;
+    return `<div class="space-y-2">
+      <div class="surface-2 rounded-2xl px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 border-l-4" style="border-left-color: var(--color-setlist);">
+        <div class="flex items-center gap-2">
+          <span class="text-xs font-extrabold uppercase tracking-wider accent-emerald">${escapeHtml(blockName)}</span>
+          <span class="px-2 py-0.5 rounded-full text-[10px] font-mono surface">${entries.length} ${entries.length === 1 ? 'brano' : 'brani'}</span>
+        </div>
+        <div class="text-[11px] font-mono text-[var(--text-muted)]">
+          Durata Set: <strong class="accent-gold">${formatDurationTotal(blockTotalMin)}</strong>
+          <span class="hidden sm:inline">(brani ${formatDurationTotal(blockSongsMin)} · cambi ${formatDurationTotal(blockBufferMin)})</span>
+        </div>
+      </div>
+      <div class="space-y-2 pl-0 sm:pl-2">
+        ${entries.map(({ item: s, globalIdx }) => `<div class="surface rounded-2xl p-3.5 flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-3 min-w-0">
+            <span class="w-7 h-7 rounded-lg badge-gold flex items-center justify-center text-xs font-mono font-bold shrink-0">${globalIdx + 1}</span>
+            <div class="min-w-0">
+              <div class="text-sm font-bold truncate">${escapeHtml(s.title)}</div>
+              <div class="text-[11px] font-mono text-[var(--text-muted)]">${escapeHtml(s.key || '-')} · ${s.bpm || '-'} BPM · ${s.duration || 3.5} min</div>
+              ${s.notes ? `<div class="mt-1 inline-flex items-center gap-1 px-2 py-0.5 rounded-lg text-[10px] font-mono badge-amber">🎸 ${escapeHtml(s.notes)}</div>` : ''}
+            </div>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button type="button" onclick="moveSetlistItem('${s.id}', -1)" ${globalIdx === 0 ? 'disabled' : ''} title="Sposta su" class="px-2 py-1 rounded-lg text-xs font-bold surface-2 hover:border-[var(--gold)] disabled:opacity-35">↑</button>
+            <button type="button" onclick="moveSetlistItem('${s.id}', 1)" ${globalIdx === filtered.length - 1 ? 'disabled' : ''} title="Sposta giù" class="px-2 py-1 rounded-lg text-xs font-bold surface-2 hover:border-[var(--gold)] disabled:opacity-35">↓</button>
+            <button type="button" onclick="openSetlistModal('${s.id}')" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold surface-2">Modifica</button>
+            <button type="button" onclick="deleteSetlistItem('${s.id}')" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold surface-2 accent-rose">Elimina</button>
+          </div>
+        </div>`).join('')}
+      </div>
+    </div>`;
+  }).join('');
 }
 
 function renderLive() {
+  renderVenuesDirectory();
   const listEl = document.getElementById('liveList'), statsEl = document.getElementById('liveStats'), lives = [...(state.lives || [])].sort((a, b) => (a.date || '').localeCompare(b.date || ''));
   if (statsEl) {
     const active = lives.filter(l => getBookingStatus(l) !== 'cancelled'), netTotal = active.reduce((acc, l) => acc + ((Number(l.fee) || 0) - (Number(l.expense) || 0)), 0), paidTotal = active.filter(l => l.paid).reduce((acc, l) => acc + ((Number(l.fee) || 0) - (Number(l.expense) || 0)), 0);
@@ -1987,15 +2997,32 @@ function renderLive() {
   if (!listEl) return;
   listEl.innerHTML = lives.length ? lives.map(l => {
     const net = (Number(l.fee) || 0) - (Number(l.expense) || 0), shareText = l.splitMode === 'split' && (Number(l.splitCount) || 0) > 1 ? ` · Quota: ${formatMoney(Math.max(0, net) / Number(l.splitCount))}` : '';
-    return `<div class="surface rounded-2xl p-4 space-y-2"><div class="flex items-start justify-between gap-2"><div><div class="flex flex-wrap items-center gap-1.5"><span class="text-sm font-extrabold">${escapeHtml(l.title)}</span>${renderBookingStatusBadge(l)}<span class="text-[10px] px-2 py-0.5 rounded-full ${l.paid ? 'badge-emerald' : 'badge-gold'} font-bold">${l.paid ? 'Incassato' : 'Da incassare'}</span></div><div class="text-xs font-mono text-[var(--text-muted)] mt-0.5">${formatDateIt(l.date)}${l.time ? ' · ' + l.time : ''} · ${escapeHtml(getBandName(l.ownerId))}</div></div><div class="flex items-center gap-1.5 shrink-0"><button type="button" onclick="openLiveModal('${l.id}')" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold surface-2">Modifica</button><button type="button" onclick="deleteLiveEvent('${l.id}')" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold surface-2 accent-rose">Elimina</button></div></div>${l.place ? `<div class="text-xs text-[var(--text-muted)]">📍 ${escapeHtml(l.place)}</div>` : ''}${buildCallSheetHTML(l)}<div class="flex flex-wrap items-center justify-between gap-2 text-xs font-mono pt-1"><span>Cachet: <strong>${formatMoney(l.fee)}</strong> · Spese: <strong>${formatMoney(l.expense)}</strong></span><span class="accent-gold font-bold">Netto: ${formatMoney(net)}${shareText}</span></div>${l.details ? `<div class="text-xs text-[var(--text-muted)]">${escapeHtml(l.details)}</div>` : ''}${buildLiveQuickActionsHTML(l)}</div>`;
+    const linkedBand = l.setlistBandId || '';
+    const linkedCount = linkedBand ? (state.setlist || []).filter(s => linkedBand === 'all' || (s.bandId || 'personal') === linkedBand).length : 0;
+    const setlistLinkHtml = (linkedBand || l.setlistNote)
+      ? `<div class="flex flex-wrap items-center justify-between gap-2 surface-2 rounded-xl px-3 py-2 text-[11px]"><div class="min-w-0">${linkedBand ? `<span class="font-bold accent-emerald">Scaletta: ${escapeHtml(linkedBand === 'all' ? 'Tutte le Band' : getBandName(linkedBand))} (${linkedCount} brani)</span>` : ''}${l.setlistNote ? `<span class="text-[var(--text-muted)]">${linkedBand ? ' · ' : ''}${escapeHtml(l.setlistNote)}</span>` : ''}</div>${linkedBand ? `<button type="button" onclick="openSetlistForBand('${linkedBand}')" class="px-2 py-0.5 rounded-lg text-[10px] font-bold surface hover:border-[var(--color-setlist)] shrink-0">Apri Scaletta →</button>` : ''}</div>`
+      : '';
+    return `<div class="surface rounded-2xl p-4 space-y-2"><div class="flex items-start justify-between gap-2"><div><div class="flex flex-wrap items-center gap-1.5"><span class="text-sm font-extrabold">${escapeHtml(l.title)}</span>${renderBookingStatusBadge(l)}<span class="text-[10px] px-2 py-0.5 rounded-full ${l.paid ? 'badge-emerald' : 'badge-gold'} font-bold">${l.paid ? 'Incassato' : 'Da incassare'}</span></div><div class="text-xs font-mono text-[var(--text-muted)] mt-0.5">${formatDateIt(l.date)}${l.time ? ' · ' + l.time : ''} · ${escapeHtml(getBandName(l.ownerId))}</div></div><div class="flex flex-wrap items-center justify-end gap-1.5 shrink-0"><button type="button" onclick="exportLiveICS('${l.id}')" class="px-2.5 py-1 rounded-lg text-[11px] font-bold badge-gold hover:brightness-110 transition">📅 Calendario (.ics)</button><button type="button" onclick="openLiveModal('${l.id}')" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold surface-2">Modifica</button><button type="button" onclick="deleteLiveEvent('${l.id}')" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold surface-2 accent-rose">Elimina</button></div></div>${l.place ? `<div class="text-xs text-[var(--text-muted)]">📍 ${escapeHtml(l.place)}</div>` : ''}${buildCallSheetHTML(l)}${setlistLinkHtml}<div class="flex flex-wrap items-center justify-between gap-2 text-xs font-mono pt-1"><span>Cachet: <strong>${formatMoney(l.fee)}</strong> · Spese: <strong>${formatMoney(l.expense)}</strong></span><span class="accent-gold font-bold">Netto: ${formatMoney(net)}${shareText}</span></div>${l.details ? `<div class="text-xs text-[var(--text-muted)]">${escapeHtml(l.details)}</div>` : ''}${buildLiveGearChecklistHTML(l)}${buildLiveQuickActionsHTML(l)}</div>`;
   }).join('') : `<div class="surface rounded-2xl p-6 text-center text-xs text-[var(--text-muted)] col-span-full">Nessun evento Live salvato.</div>`;
 }
+function openSetlistForBand(bandKey) {
+  switchTab('setlist');
+  const fSel = document.getElementById('setlistBandFilter');
+  if (fSel && Array.from(fSel.options).some(o => o.value === bandKey)) {
+    fSel.value = bandKey;
+    renderSetlist();
+  }
+}
 function openLiveModal(id) {
-  _editingLiveId = id || null; document.getElementById('liveOwner').innerHTML = [`<option value="personal">Personale</option>`, ...state.bands.map(b => `<option value="${b.id}">${escapeHtml(b.name)}</option>`)].join('');
+  _editingLiveId = id || null;
+  document.getElementById('liveOwner').innerHTML = [`<option value="personal">Personale</option>`, ...state.bands.map(b => `<option value="${b.id}">${escapeHtml(b.name)}</option>`)].join('');
+  document.getElementById('liveSetlistBand').innerHTML = [`<option value="">Nessuna scaletta collegata</option>`, `<option value="all">Tutte le Band</option>`, `<option value="personal">Personale</option>`, ...state.bands.map(b => `<option value="${b.id}">${escapeHtml(b.name)}</option>`)].join('');
+  const vSel = document.getElementById('liveVenueSelect');
+  if (vSel) vSel.innerHTML = [`<option value="">— Seleziona un locale salvato —</option>`, ...(state.venues || []).map(v => `<option value="${v.id}">${escapeHtml(v.name)}${v.address ? ' (' + escapeHtml(v.address) + ')' : ''}</option>`)].join('');
   const l = id ? state.lives.find(x => x.id === id) : null;
   document.getElementById('liveModalTitle').textContent = l ? 'Modifica Evento Live' : 'Nuovo Evento Live';
-  ['liveOwner','liveBookingStatus','liveTitle','livePlace','liveDate','liveTime','liveLoadIn','liveSoundcheck','liveDoors','liveEnd','liveContactName','liveContactPhone','liveFee','liveExpense','liveSplitMode','liveSplitCount'].forEach(k => {
-    const map = { liveOwner: l?.ownerId||'personal', liveBookingStatus: l?.bookingStatus||'confirmed', liveTitle: l?.title||'', livePlace: l?.place||'', liveDate: l?.date||'', liveTime: l?.time||'', liveLoadIn: l?.loadIn||'', liveSoundcheck: l?.soundcheck||'', liveDoors: l?.doors||'', liveEnd: l?.end||'', liveContactName: l?.contactName||'', liveContactPhone: l?.contactPhone||'', liveFee: l?.fee??'', liveExpense: l?.expense??'', liveSplitMode: l?.splitMode||'single', liveSplitCount: l?.splitCount||4 };
+  ['liveOwner','liveBookingStatus','liveTitle','livePlace','liveDate','liveTime','liveLoadIn','liveSoundcheck','liveDoors','liveEnd','liveContactName','liveContactPhone','liveFee','liveExpense','liveSplitMode','liveSplitCount','liveDetails','liveSetlistBand','liveSetlistNote'].forEach(k => {
+    const map = { liveOwner: l?.ownerId||'personal', liveBookingStatus: l?.bookingStatus||'confirmed', liveTitle: l?.title||'', livePlace: l?.place||'', liveDate: l?.date||'', liveTime: l?.time||'', liveLoadIn: l?.loadIn||'', liveSoundcheck: l?.soundcheck||'', liveDoors: l?.doors||'', liveEnd: l?.end||'', liveContactName: l?.contactName||'', liveContactPhone: l?.contactPhone||'', liveFee: l?.fee??'', liveExpense: l?.expense??'', liveSplitMode: l?.splitMode||'single', liveSplitCount: l?.splitCount||4, liveDetails: l?.details||'', liveSetlistBand: l?.setlistBandId||'', liveSetlistNote: l?.setlistNote||'' };
     document.getElementById(k).value = map[k];
   });
   document.getElementById('livePaid').checked = l ? !!l.paid : false;
@@ -2004,14 +3031,30 @@ function openLiveModal(id) {
 function deleteLiveEvent(id) { _confirmCallback = () => { state.lives = state.lives.filter(l => l.id !== id); saveState(); renderLive(); renderHome(); showToast('Evento Live eliminato.'); }; document.getElementById('confirmTitle').textContent = 'Elimina Evento Live'; document.getElementById('confirmMessage').textContent = 'Vuoi eliminare questo evento Live?'; openModal('confirmModal'); }
 function saveLiveEvent() {
   const title = (document.getElementById('liveTitle')?.value || '').trim(), date = document.getElementById('liveDate')?.value; if (!title || !date) return showToast('Inserisci titolo e data del Live.');
-  const payload = { id: _editingLiveId || uid('live'), ownerId: document.getElementById('liveOwner')?.value || 'personal', bookingStatus: document.getElementById('liveBookingStatus')?.value || 'confirmed', title, place: document.getElementById('livePlace')?.value || '', date, time: document.getElementById('liveTime')?.value || '', loadIn: document.getElementById('liveLoadIn')?.value || '', soundcheck: document.getElementById('liveSoundcheck')?.value || '', doors: document.getElementById('liveDoors')?.value || '', end: document.getElementById('liveEnd')?.value || '', contactName: document.getElementById('liveContactName')?.value || '', contactPhone: document.getElementById('liveContactPhone')?.value || '', fee: parseFloat(document.getElementById('liveFee')?.value) || 0, expense: parseFloat(document.getElementById('liveExpense')?.value) || 0, splitMode: document.getElementById('liveSplitMode')?.value || 'single', splitCount: Math.max(1, parseInt(document.getElementById('liveSplitCount')?.value, 10) || 4), paid: !!document.getElementById('livePaid')?.checked };
+  const existing = _editingLiveId ? state.lives.find(l => l.id === _editingLiveId) : null;
+  const payload = { id: _editingLiveId || uid('live'), ownerId: document.getElementById('liveOwner')?.value || 'personal', bookingStatus: document.getElementById('liveBookingStatus')?.value || 'confirmed', title, place: document.getElementById('livePlace')?.value || '', date, time: document.getElementById('liveTime')?.value || '', loadIn: document.getElementById('liveLoadIn')?.value || '', soundcheck: document.getElementById('liveSoundcheck')?.value || '', doors: document.getElementById('liveDoors')?.value || '', end: document.getElementById('liveEnd')?.value || '', contactName: document.getElementById('liveContactName')?.value || '', contactPhone: document.getElementById('liveContactPhone')?.value || '', fee: parseFloat(document.getElementById('liveFee')?.value) || 0, expense: parseFloat(document.getElementById('liveExpense')?.value) || 0, splitMode: document.getElementById('liveSplitMode')?.value || 'single', splitCount: Math.max(1, parseInt(document.getElementById('liveSplitCount')?.value, 10) || 4), details: document.getElementById('liveDetails')?.value || '', setlistBandId: document.getElementById('liveSetlistBand')?.value || '', setlistNote: (document.getElementById('liveSetlistNote')?.value || '').trim(), paid: !!document.getElementById('livePaid')?.checked, gearChecklist: existing ? ensureLiveGearChecklist(existing) : DEFAULT_LIVE_GEAR.map(label => ({ label, done: false })) };
   if (_editingLiveId) { const idx = state.lives.findIndex(l => l.id === _editingLiveId); if (idx !== -1) state.lives[idx] = payload; else state.lives.push(payload); } else state.lives.push(payload);
+  ensureVenueSaved({ title: payload.title, place: payload.place, contactName: payload.contactName, contactPhone: payload.contactPhone });
   _editingLiveId = null; saveState(); closeModal('liveModal'); renderLive(); renderHome(); showToast('Evento Live salvato!');
 }
 function exportLiveCSV() {
-  const rows = [['Data', 'Titolo', 'Luogo', 'Cachet', 'Spese', 'Stato'], ...state.lives.map(l => [l.date, l.title, l.place || '', l.fee || 0, l.expense || 0, getBookingStatus(l)])];
-  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\n')], { type: 'text/csv;charset=utf-8;' }));
-  a.download = `song-clinic-live-${new Date().toISOString().slice(0, 10)}.csv`; a.click(); showToast('Export CSV Live completato!');
+  const rows = [
+    ['Data', 'Titolo', 'Luogo', 'Cachet', 'Spese', 'Netto', 'Stato'],
+    ...(state.lives || []).map(l => {
+      const fee = Number(l.fee) || 0;
+      const expense = Number(l.expense) || 0;
+      return [
+        l.date || '',
+        l.title || '',
+        l.place || '',
+        fee.toFixed(2),
+        expense.toFixed(2),
+        (fee - expense).toFixed(2),
+        getBookingStatus(l)
+      ];
+    })
+  ];
+  downloadCSV(rows, `song-clinic-live-${new Date().toISOString().slice(0, 10)}.csv`, 'Export CSV Live completato!');
 }
 
 let _editingCustomEventId = null;
@@ -2030,27 +3073,90 @@ function saveCustomEvent() {
 }
 
 let _editingSongId = null;
+const SONG_STATUS_META = {
+  idea: { label: '💡 Idea', cls: 'badge-amber' },
+  draft: { label: '📝 Bozza', cls: 'badge-purple' },
+  rehearsing: { label: '🎧 In prova', cls: 'badge-sky' },
+  ready: { label: '🟢 Pronto Live', cls: 'badge-emerald' },
+  recorded: { label: '🎙️ Registrato', cls: 'badge-gold' }
+};
+function renderSongStatusBadge(status) {
+  const meta = SONG_STATUS_META[status] || SONG_STATUS_META.idea;
+  return `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${meta.cls}">${meta.label}</span>`;
+}
 function openSongModal(id = null) {
   _editingSongId = id || null; const bandSel = document.getElementById('songBand');
   if (bandSel) bandSel.innerHTML = [`<option value="personal">Personale</option>`, ...state.bands.map(b => `<option value="${b.id}">${escapeHtml(b.name)}</option>`)].join('');
   const s = id ? state.songs.find(x => x.id === id) : null;
   document.getElementById('songModalTitle').textContent = s ? 'Modifica Inedito' : 'Nuovo Inedito';
   if (bandSel) bandSel.value = s?.bandId || 'personal';
+  if (document.getElementById('songStatus')) document.getElementById('songStatus').value = s?.status || 'idea';
   document.getElementById('songTitle').value = s?.title || ''; document.getElementById('songMinutes').value = s?.minutes || ''; document.getElementById('songKey').value = s?.key || ''; document.getElementById('songBpm').value = s?.bpm || ''; document.getElementById('songTimeSig').value = s?.timeSig || '4/4'; document.getElementById('songLyrics').value = s?.lyrics || ''; openModal('songModal');
 }
 function saveSong() {
   const title = (document.getElementById('songTitle')?.value || '').trim(); if (!title) return showToast('Inserisci il titolo dell\'inedito.');
-  const payload = { id: _editingSongId || uid('song'), bandId: document.getElementById('songBand')?.value || 'personal', title, minutes: (document.getElementById('songMinutes')?.value || '').trim(), key: (document.getElementById('songKey')?.value || '').trim(), bpm: (document.getElementById('songBpm')?.value || '').trim(), timeSig: document.getElementById('songTimeSig')?.value || '4/4', lyrics: document.getElementById('songLyrics')?.value || '' };
+  const payload = { id: _editingSongId || uid('song'), bandId: document.getElementById('songBand')?.value || 'personal', status: document.getElementById('songStatus')?.value || 'idea', title, minutes: (document.getElementById('songMinutes')?.value || '').trim(), key: (document.getElementById('songKey')?.value || '').trim(), bpm: (document.getElementById('songBpm')?.value || '').trim(), timeSig: document.getElementById('songTimeSig')?.value || '4/4', lyrics: document.getElementById('songLyrics')?.value || '' };
   if (_editingSongId) { const idx = state.songs.findIndex(x => x.id === _editingSongId); if (idx !== -1) state.songs[idx] = payload; else state.songs.push(payload); } else state.songs.push(payload);
   _editingSongId = null; saveState(); closeModal('songModal'); renderSongs(); renderHome(); showToast('Inedito salvato!');
 }
 function deleteSong(id) { _confirmCallback = () => { state.songs = state.songs.filter(s => s.id !== id); saveState(); renderSongs(); renderHome(); showToast('Inedito eliminato.'); }; document.getElementById('confirmTitle').textContent = 'Elimina Inedito'; document.getElementById('confirmMessage').textContent = 'Vuoi eliminare questo inedito?'; openModal('confirmModal'); }
+function parseMinutesString(raw) {
+  const str = String(raw || '').trim();
+  if (!str) return 3.5;
+  const mmss = str.match(/^(\d+):(\d{1,2})$/);
+  if (mmss) return Math.max(0.5, Number(mmss[1]) + Number(mmss[2]) / 60);
+  const num = parseFloat(str.replace(',', '.'));
+  return Number.isFinite(num) && num > 0 ? num : 3.5;
+}
+function addSongToSetlist(songId) {
+  const s = (state.songs || []).find(x => x.id === songId);
+  if (!s) return;
+  state.setlist = state.setlist || [];
+  state.setlist.push({
+    id: uid('set'),
+    bandId: s.bandId || 'personal',
+    block: 'Set 2 (Live)',
+    title: s.title,
+    duration: Math.round(parseMinutesString(s.minutes) * 10) / 10,
+    key: s.key || '',
+    bpm: s.bpm || '',
+    sourceSongId: s.id
+  });
+  saveState();
+  showToast(`"${s.title}" aggiunto alla Scaletta!`);
+  if (currentTab === 'setlist') renderSetlist();
+}
+function transposeSongModal(delta) {
+  const keyEl = document.getElementById('songKey');
+  const lyricsEl = document.getElementById('songLyrics');
+  if (keyEl && keyEl.value.trim()) {
+    keyEl.value = transposeChordText(keyEl.value, delta, 'auto');
+  }
+  if (lyricsEl && lyricsEl.value.trim()) {
+    lyricsEl.value = transposeChordText(lyricsEl.value, delta, 'auto');
+  }
+  showToast(`Trasposto di ${delta > 0 ? '+' : ''}${delta} semitono`);
+}
+function transposeSongCard(songId, delta) {
+  const s = (state.songs || []).find(x => x.id === songId);
+  if (!s) return;
+  if (s.key && s.key.trim()) {
+    s.key = transposeChordText(s.key, delta, 'auto');
+  }
+  if (s.lyrics && s.lyrics.trim()) {
+    s.lyrics = transposeChordText(s.lyrics, delta, 'auto');
+  }
+  saveState();
+  renderSongs();
+  showToast(`"${s.title}" trasposto di ${delta > 0 ? '+' : ''}${delta} semitono`);
+}
 function renderSongs() {
   const wrap = document.getElementById('songsList'); if (!wrap) return; const bSel = document.getElementById('songsBandFilter');
   if (bSel) { const prev = bSel.value || 'all'; bSel.innerHTML = [`<option value="all">Tutte le Band</option>`, `<option value="personal">Personale</option>`, ...state.bands.map(b => `<option value="${b.id}">${escapeHtml(b.name)}</option>`)].join(''); bSel.value = Array.from(bSel.options).some(o => o.value === prev) ? prev : 'all'; }
+  const statusFilter = document.getElementById('songsStatusFilter')?.value || 'all';
   const query = (document.getElementById('songsSearchInput')?.value || '').trim().toLowerCase();
-  const filtered = (state.songs || []).filter(s => ((bSel?.value || 'all') === 'all' || (s.bandId || 'personal') === bSel.value) && (!query || `${s.title || ''} ${s.key || ''} ${s.lyrics || ''}`.toLowerCase().includes(query)));
-  wrap.innerHTML = filtered.length ? filtered.map(s => `<div class="surface rounded-2xl p-4 space-y-1.5"><div class="flex items-start justify-between gap-2"><div><div class="text-sm font-bold">${escapeHtml(s.title)}</div><div class="text-[11px] font-mono text-[var(--text-muted)]">${escapeHtml(getBandName(s.bandId))} · ${escapeHtml(s.key || '-')} · ${s.bpm || '-'} BPM</div></div><div class="flex items-center gap-1.5 shrink-0"><button type="button" onclick="openSongModal('${s.id}')" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold surface-2">Modifica</button><button type="button" onclick="deleteSong('${s.id}')" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold surface-2 accent-rose">Elimina</button></div></div>${s.lyrics ? `<pre class="text-[11px] font-mono text-[var(--text-muted)] whitespace-pre-wrap mt-2">${escapeHtml(s.lyrics)}</pre>` : ''}</div>`).join('') : `<div class="surface rounded-2xl p-6 text-center text-xs text-[var(--text-muted)] col-span-full">Nessun inedito trovato.</div>`;
+  const filtered = (state.songs || []).filter(s => ((bSel?.value || 'all') === 'all' || (s.bandId || 'personal') === bSel.value) && (statusFilter === 'all' || (s.status || 'idea') === statusFilter) && (!query || `${s.title || ''} ${s.key || ''} ${s.lyrics || ''}`.toLowerCase().includes(query)));
+  wrap.innerHTML = filtered.length ? filtered.map(s => `<div class="surface rounded-2xl p-4 space-y-1.5"><div class="flex items-start justify-between gap-2"><div class="min-w-0"><div class="flex flex-wrap items-center gap-1.5"><span class="text-sm font-bold">${escapeHtml(s.title)}</span>${renderSongStatusBadge(s.status)}</div><div class="text-[11px] font-mono text-[var(--text-muted)] mt-0.5">${escapeHtml(getBandName(s.bandId))} · ${escapeHtml(s.key || '-')} · ${s.bpm || '-'} BPM${s.minutes ? ' · ' + escapeHtml(s.minutes) : ''}</div></div><div class="flex flex-wrap items-center justify-end gap-1.5 shrink-0"><div class="inline-flex items-center gap-0.5 rounded-lg surface-2 p-0.5" title="Trasponi semitoni"><button type="button" onclick="transposeSongCard('${s.id}', -1)" class="px-1.5 py-0.5 rounded text-[11px] font-extrabold hover:bg-[var(--surface)] transition">−</button><button type="button" onclick="transposeSongCard('${s.id}', 1)" class="px-1.5 py-0.5 rounded text-[11px] font-extrabold hover:bg-[var(--surface)] transition">+</button></div><button type="button" onclick="addSongToSetlist('${s.id}')" class="px-2.5 py-1 rounded-lg text-[11px] font-bold badge-emerald hover:brightness-110 transition">+ Scaletta</button><button type="button" onclick="openSongModal('${s.id}')" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold surface-2">Modifica</button><button type="button" onclick="deleteSong('${s.id}')" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold surface-2 accent-rose">Elimina</button></div></div>${s.lyrics ? `<pre class="text-[11px] font-mono text-[var(--text-muted)] whitespace-pre-wrap mt-2">${escapeHtml(s.lyrics)}</pre>` : ''}</div>`).join('') : `<div class="surface rounded-2xl p-6 text-center text-xs text-[var(--text-muted)] col-span-full">Nessun inedito trovato.</div>`;
 }
 
 let _editingFeeId = null;
@@ -2102,7 +3208,7 @@ function renderArea() {
     }
   }
   const list = document.getElementById('feesList');
-  if (list) list.innerHTML = filtered.length ? filtered.map(f => `<div class="surface-2 rounded-2xl p-3 flex items-center justify-between gap-2 text-xs"><div><div class="font-bold">${escapeHtml(f.event)}</div><div class="font-mono text-[var(--text-muted)]">${formatDateIt(f.date) || `${f.month}/${f.year}`} · ${escapeHtml(getBandName(f.bandId))}</div></div><div class="flex items-center gap-2"><span class="font-mono font-bold ${f.paid ? 'accent-emerald' : 'accent-gold'}">${formatMoney(f.amount - f.expense)}</span>${!f.isLive ? `<button type="button" onclick="openFeeModal('${f.id}')" class="px-2 py-1 rounded-lg surface text-[10px] font-bold">Modifica</button><button type="button" onclick="deleteFee('${f.id}')" class="px-2 py-1 rounded-lg surface text-[10px] font-bold accent-rose">Elimina</button>` : ''}</div></div>`).join('') : `<div class="text-xs text-[var(--text-muted)]">Nessun cachet registrato per i filtri selezionati.</div>`;
+  if (list) list.innerHTML = filtered.length ? filtered.map(f => `<div class="surface-2 rounded-2xl p-3 flex flex-wrap items-center justify-between gap-2 text-xs"><div><div class="font-bold">${escapeHtml(f.event)}</div><div class="font-mono text-[var(--text-muted)]">${formatDateIt(f.date) || `${f.month}/${f.year}`} · ${escapeHtml(getBandName(f.bandId))}</div></div><div class="flex items-center gap-2"><span class="font-mono font-bold ${f.paid ? 'accent-emerald' : 'accent-gold'}">${formatMoney(f.amount - f.expense)}</span><button type="button" onclick="${f.isLive ? `openLiveModal('${f.id}')` : `openFeeModal('${f.id}')`}" class="px-2 py-1 rounded-lg surface text-[10px] font-bold hover:border-[var(--gold)]">Modifica</button><button type="button" onclick="${f.isLive ? `deleteLiveEvent('${f.id}')` : `deleteFee('${f.id}')`}" class="px-2 py-1 rounded-lg surface text-[10px] font-bold accent-rose hover:border-rose-500/50">Elimina</button></div></div>`).join('') : `<div class="text-xs text-[var(--text-muted)]">Nessun cachet registrato per i filtri selezionati.</div>`;
 }
 
 document.addEventListener('DOMContentLoaded', () => {
